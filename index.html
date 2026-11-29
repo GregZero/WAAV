@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WAAV — WhatsApp Archive Viewer v2.4.2
+  WAAV — WhatsApp Archive Viewer v2.4.3
   Copyright (C) 2026 R&R (Régori & Rabrielle)
 
   Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier
@@ -19,7 +19,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAAV v2.4.2</title>
+<title>WAAV v2.4.3</title>
 <script>(function(){try{var p=localStorage.getItem('waav_theme')||'dark';var l=p==='light'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');document.documentElement.setAttribute('data-font',localStorage.getItem('waav_font')==='system'?'system':'jakarta');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 /* ── POLICES INTÉGRÉES (v2.1.0) — aucun chargement externe ── */
@@ -482,7 +482,8 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 .ai-switch input:focus-visible+.sw{outline:2px solid var(--green);outline-offset:2px;}
 .ai-scope select{background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.7rem;padding:3px 6px;}
 .ai-chip .cc{color:var(--text3);font-size:.68rem;margin-left:2px;}
-.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} .st-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);flex-shrink:0;} .st-card h3{margin:0 0 8px;font-size:.9rem;color:var(--green);} .st-sub{margin:10px 0 3px;font-size:.72rem;font-weight:700;color:var(--text2);} .st-row{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;font-size:.74rem;margin:3px 0;color:var(--text);} .st-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .st-row>span:last-child{text-align:right;color:var(--text2);} .st-bar{height:9px;border-radius:5px;background:var(--green-dim);} .st-table{border-collapse:collapse;font-size:.74rem;width:100%;color:var(--text);} .st-table td,.st-table th{padding:3px 8px;border-bottom:1px solid var(--border);text-align:right;} .st-table td:first-child,.st-table th:first-child{text-align:left;} .st-note{font-size:.72rem;color:var(--text2);margin:4px 0;} .st-note select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:inherit;} .st-q{display:flex;gap:6px;} .st-q input{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.74rem;} .st-q button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:4px 10px;font-family:inherit;cursor:pointer;}
+.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} #kw-panel{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #kw-panel .kw-title{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:5px;} #kw-panel textarea{width:100%;box-sizing:border-box;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.72rem;} .kw-act{display:flex;gap:5px;margin:5px 0;flex-wrap:wrap;} .kw-act button,.kw-add button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-act button:disabled{opacity:.45;cursor:default;} .kw-note{font-size:.64rem;color:var(--text3);margin:4px 0;line-height:1.4;} .kw-err{font-size:.68rem;color:#ff8a80;margin:4px 0;} .kw-add{display:flex;gap:5px;margin-top:6px;} .kw-add input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .ai-ctxl{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--text2);cursor:pointer;}
+ .st-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);flex-shrink:0;} .st-card h3{margin:0 0 8px;font-size:.9rem;color:var(--green);} .st-sub{margin:10px 0 3px;font-size:.72rem;font-weight:700;color:var(--text2);} .st-row{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;font-size:.74rem;margin:3px 0;color:var(--text);} .st-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .st-row>span:last-child{text-align:right;color:var(--text2);} .st-bar{height:9px;border-radius:5px;background:var(--green-dim);} .st-table{border-collapse:collapse;font-size:.74rem;width:100%;color:var(--text);} .st-table td,.st-table th{padding:3px 8px;border-bottom:1px solid var(--border);text-align:right;} .st-table td:first-child,.st-table th:first-child{text-align:left;} .st-note{font-size:.72rem;color:var(--text2);margin:4px 0;} .st-note select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:inherit;} .st-q{display:flex;gap:6px;} .st-q input{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.74rem;} .st-q button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:4px 10px;font-family:inherit;cursor:pointer;}
 .ai-sugrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;font-size:.7rem;color:var(--text3);}
 .ai-chip.sug{background:transparent;border-style:dashed;cursor:pointer;color:var(--text2);padding:2px 9px;font-family:inherit;}
 .ai-chip.sug:hover{background:var(--green-glow);}
@@ -551,7 +552,14 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     </div>
     <div class="changelog-body">
       <div class="cl-version current">
-        <div class="cl-ver-label">v2.4.2 <span>recherche et statistiques sans IA</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-ver-label">v2.4.3 <span>aide à la recherche déplacée dans la recherche</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-items">
+          <div class="cl-item">Nouveau bouton « ✨ Mots » sous le champ de recherche : l'IA (demander, compléter) ou le sens proposent des mots-clés avec leur nombre de messages ; mots très fréquents grisés ; les mots actifs s'écrivent dans la recherche et le résultat s'affiche tout de suite</div>
+          <div class="cl-item">Espace IA : l'interrupteur « Recherche ciblée » devient « Extraits de ma sélection » : l'IA reçoit les messages de la recherche (±2 messages de contexte en option) ; plus d'étape de mots-clés ni de choix de source dans l'espace IA ; meilleurs passages classés par le sens quand l'index existe</div>
+        </div>
+      </div>
+      <div class="cl-version">
+        <div class="cl-ver-label">v2.4.2 <span>recherche et statistiques sans IA</span></div>
         <div class="cl-items">
           <div class="cl-item">Recherche par mots avancée, sans IA : casse, mot entier, jokers * et ?, ET / OU / SAUF, « expression exacte », /regex/ ; insensible aux accents par défaut ; la recherche ne porte plus sur le nom de l'auteur ; ligne « N messages trouvés » avec « Analyser avec l'IA » et « Statistiques »</div>
           <div class="cl-item">Nouvel onglet « 📊 Stats » : qui lance la discussion (silence réglable), premier message du jour, temps de réponse, activité par heure, comptage d'une expression par personne et par année</div>
@@ -883,7 +891,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <div class="help-item"><b>Pourquoi WAAV découpe.</b> Une IA ne peut lire qu'une quantité limitée de texte à la fois (sa « fenêtre de contexte », comme la taille d'une table de travail). Si la sélection est trop longue, WAAV procède comme pour relire un livre : <b>1.</b> il découpe les messages en parties ; <b>2.</b> il fait résumer chaque partie séparément ; <b>3.</b> il rassemble ces petits résumés et les fait fusionner, par étapes s'il y en a beaucoup, jusqu'à obtenir une seule réponse. Plus la période est longue, plus le résultat final est général : pour du détail, choisissez une période plus courte.</div>
         <div class="help-item"><b>Limites de vitesse.</b> Certains services, surtout leurs offres gratuites, limitent le nombre de requêtes ou de jetons par minute. WAAV espace donc ses envois et patiente automatiquement (un compte à rebours s'affiche) : une très longue période peut prendre plusieurs minutes. En cas d'échec, les résumés déjà obtenus sont conservés : le bouton « ↻ Reprendre » continue là où ça s'est arrêté, sans tout refaire. « ⏹ Annuler » interrompt la demande. Pendant l'attente, la bulle de réponse affiche l'étape en cours, une barre de progression, le temps écoulé et une estimation du temps restant (approximative, elle s'affine au fil des étapes).</div>
         <div class="help-item"><b>Recherche par le sens (option).</b> Dans ⚙ Réglages → « Recherche par le sens », vous pouvez activer une recherche qui trouve des messages par leur <b>sens</b>, pas seulement par leurs mots : « voyage » peut trouver « on part en vacances ». Principe : un petit modèle transforme chaque groupe d'environ 5 messages en une « empreinte » numérique ; chercher revient à comparer l'empreinte de votre phrase à toutes les autres. Étapes : <b>1.</b> « Activer… » : une fenêtre indique exactement ce qui est téléchargé (le moteur transformers.js depuis cdn.jsdelivr.net et le modèle depuis huggingface.co, avec leurs tailles) ; aucun message n'est envoyé ; <b>2.</b> « Tester le modèle » : vérifie que tout fonctionne et estime la durée de l'indexation sur votre ordinateur ; <b>3.</b> « Indexer » : calcule les empreintes de l'archive (de quelques minutes à plusieurs heures, avec pause et reprise ; l'index est enregistré dans une base séparée et à refaire seulement si l'archive change). Ensuite : la zone de recherche propose « Mots | Sens » (Entrée lance la recherche par le sens, résultats classés avec un pourcentage de proximité, dans la période et les participants sélectionnés, sans IA de langage), et la Recherche ciblée peut utiliser « Sens » ou « Les deux » comme source de passages. Limites : le classement est approximatif et ne permet pas de compter (« combien de fois ? » reste le rôle des mots-clés) ; la qualité dépend du modèle ; l'indexation de très grosses archives est longue sur un ordinateur ancien.</div>
-        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Recherche ciblée (grosses archives).</b> Sous le bouton « Envoyer », l'interrupteur « Recherche ciblée » (éteint : les messages de la sélection sont envoyés à l'IA, par parties si besoin ; allumé : WAAV cherche d'abord et n'envoie que ce qui compte). Une fois allumé, « Source des passages » propose « Mots-clés », « Sens » ou « Les deux » (les deux dernières demandent la recherche par le sens, voir ci-dessus). Déroulement : <b>1.</b> l'IA propose des mots-clés à partir de votre question seule (vos messages ne sont pas envoyés) et vous les modifiez à votre guise ; à côté de chaque mot, WAAV affiche le nombre de messages qui le contiennent (un mot à 0 est inutile), nettoie les propositions de l'IA (ponctuation, mots vides, verbes courants, pluriels) et grise les mots présents dans plus de 5 % des messages (cliquez sur un mot pour le mettre de côté ou le réactiver) ; « Compléter avec l'IA » demande de nouveaux mots du même thème ; avec la recherche par le sens, WAAV propose aussi des « mots trouvés dans les passages proches par le sens » (tirés de votre conversation, rien n'est envoyé) ; les « fautes de frappe possibles » sont les formes proches et plus rares réellement présentes dans l'archive ; après la recherche, WAAV propose les « mots souvent associés » ; <b>2.</b> WAAV cherche lui-même, de façon exacte, dans la sélection et affiche les nombres (par mot-clé, par participant, par mois) : c'est la réponse sûre à « combien de fois ? » ; <b>3.</b> les messages trouvés sont envoyés avec 2 messages de contexte autour ; s'il y en a trop pour une requête, WAAV vous demande de garder les meilleurs, de tout traiter ou d'affiner ; <b>4.</b> l'IA répond et cite des dates sur lesquelles vous pouvez cliquer pour ouvrir le jour. « Mots-clés à la main » saute l'étape de l'IA. Rappel : l'IA ne voit que les passages trouvés, pas toute la conversation : si un sujet n'apparaît pas, c'est peut-être que le mot-clé manque.</div>
+        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Aide à la recherche et envoi à l'IA (2.4.3).</b> Sous le champ de recherche, « ✨ Mots » ouvre l'aide : saisissez une question ou un sujet ; l'IA (« Demander à l'IA », puis « Compléter ») ou le sens (« Par le sens », si l'index existe) propose des mots, avec le nombre de messages de chacun ; les mots présents dans plus de 5 % des messages sont grisés ; cliquez un mot pour le mettre de côté ou le réactiver. Les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>) : vous voyez tout de suite les messages trouvés. Seule la question est envoyée à l'IA. Ensuite, dans l'espace IA, « Extraits de ma sélection » envoie à l'IA les messages de votre recherche, avec ±2 messages de contexte (option) ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs (classés par le sens quand l'index existe, répartis dans le temps) ou de tout traiter par parties. Rappel : l'IA ne voit que ces passages, pas toute la conversation.</div>
         <div class="help-item"><b>Suspendre et reprendre.</b> Pour une très grosse demande, « ⏸ Suspendre » termine l'étape en cours puis s'arrête. Chaque étape terminée est enregistrée dans le navigateur au fur et à mesure : si vous éteignez l'ordinateur, fermez l'onglet ou manquez de quota, seule l'étape en cours est perdue. Au retour, une carte « Demande en pause » affiche l'avancement, avec « ↻ Reprendre » (qui ne refait pas ce qui est fait), « Exporter l'état » et « Supprimer la demande ». WAAV ne travaille que page ouverte : suspendre n'exécute rien en arrière-plan. Une seule demande en pause à la fois. « Exporter l'état » enregistre la demande (parties et résultats déjà obtenus) dans un zip, que « Importer un état » peut recharger plus tard, y compris sur un autre ordinateur.</div>
         <div class="help-item"><b>Réglages avancés.</b> « Fenêtre de contexte » : taille maximale lisible par le modèle (elle détermine la taille des parties). « Quota mensuel de référence » : simple repère pour la jauge (par exemple l'offre gratuite d'un service). « Limite de jetons par minute » et « Délai minimal entre requêtes » : pour respecter les limites du service. Ces valeurs sont des repères modifiables, à ajuster selon votre modèle.</div>
         <div class="help-item"><b>Recherche.</b> La zone de recherche se trouve maintenant sous la période et les participants. Elle continue de filtrer les messages affichés, et donc aussi ceux que l'IA reçoit.</div>
@@ -962,7 +970,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <h3>✨ Crédits</h3>
         <div class="help-item">Concept original : <span class="rr-link" onclick="startEasterEgg()" title="…">R&amp;R</span> (Régori &amp; Rabrielle)</div>
         <div class="help-item">Développement : Claude (Anthropic)</div>
-        <div class="help-item">WAAV v2.4.2 — WhatsApp Archive Viewer</div>
+        <div class="help-item">WAAV v2.4.3 — WhatsApp Archive Viewer</div>
       </div>
 
     </div>
@@ -1153,7 +1161,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <h1>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" onclick="openHelp()" style="cursor:pointer;flex-shrink:0;" title="Aide à l'utilisation"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       WAAV
-      <span class="version-badge" onclick="openChangelog()">v2.4.2</span>
+      <span class="version-badge" onclick="openChangelog()">v2.4.3</span>
       <button class="settings-btn" type="button" onclick="openSettings()" title="Réglages" aria-label="Réglages">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -1227,9 +1235,21 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <div class="search-opts" id="search-opts"><button type="button" id="so-cs" title="Respecter les majuscules et les accents" onclick="searchOptToggle('cs')">Aa</button><button type="button" id="so-ww" title="Mot entier seulement" onclick="searchOptToggle('ww')">Mot entier</button><button type="button" title="Aide de la recherche" onclick="searchHelpToggle()">?</button></div>
+    <div class="search-opts" id="search-opts"><button type="button" id="so-cs" title="Respecter les majuscules et les accents" onclick="searchOptToggle('cs')">Aa</button><button type="button" id="so-ww" title="Mot entier seulement" onclick="searchOptToggle('ww')">Mot entier</button><button type="button" id="so-kw" title="Trouver des mots à chercher (IA ou sens)" onclick="kwToggle()">✨ Mots</button><button type="button" title="Aide de la recherche" onclick="searchHelpToggle()">?</button></div>
     <div id="search-help" style="display:none"><b>mot1 mot2</b> : les deux mots · <b>mot1 | mot2</b> ou <b>mot1 OU mot2</b> : l'un ou l'autre · <b>-mot</b> ou <b>SAUF mot</b> : sans ce mot · <b>"expression exacte"</b> · <b>vac*</b> : commence par vac · <b>v?ndre</b> : une lettre quelconque · <b>/expr/</b> : expression régulière · <b>Aa</b> : majuscules et accents respectés.</div>
     <div id="search-sum" style="display:none"></div>
+    <div id="kw-panel" style="display:none">
+      <div class="kw-title">Aide à la recherche</div>
+      <textarea id="kw-q" rows="2" oninput="kwRender()" placeholder="Votre question ou sujet (ex. : avons-nous déjà été voir un concert ?)"></textarea>
+      <div class="kw-act"><button type="button" id="kw-btn-ai" onclick="kwAsk()">✨ Demander à l'IA</button><button type="button" id="kw-btn-sem" onclick="kwSem()">Par le sens</button></div>
+      <div class="kw-note">Seule votre question est envoyée à l'IA, jamais vos messages.</div>
+      <div id="kw-err" class="kw-err" style="display:none"></div>
+      <div id="kw-chips" class="ai-chips"></div>
+      <div id="kw-offnote" class="kw-note" style="display:none"></div>
+      <div id="kw-sug"></div>
+      <div class="kw-add"><input id="kw-add" type="text" placeholder="Ajouter un mot ou une « expression »" onkeydown="if(event.key==='Enter')kwAddInput()"><button type="button" onclick="kwAddInput()">+</button></div>
+      <div class="kw-note">Les mots actifs s'écrivent dans le champ de recherche (<b>mot1 | mot2</b>). Cliquez un mot pour le mettre de côté.</div>
+    </div>
     <div class="sem-mode" id="sem-mode" style="display:none" role="group" aria-label="Type de recherche">
       <button type="button" id="sm-kw" class="on" onclick="semSetMode('kw')">Mots</button>
       <button type="button" id="sm-sem" onclick="semSetMode('sem')" title="Recherche par le sens (Entrée pour lancer)">Sens</button>
@@ -1329,12 +1349,10 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
       <label for="ai-input" class="sr">Votre consigne ou question</label>
       <textarea id="ai-input" placeholder="Votre consigne ou question sur la sélection…"></textarea>
       <div class="ai-actions"><button type="button" id="ai-btn-ask" onclick="aiRun()">➤ Envoyer</button>
-        <label class="ai-switch" title="WAAV cherche d'abord (mots-clés et/ou sens) et n'envoie à l'IA que les passages trouvés"><input type="checkbox" id="ai-scope-sw" onchange="aiSetScope(this.checked?'tgt':'sel')"><span class="sw"></span><span>Recherche ciblée</span></label></div>
+        <label class="ai-switch" title="N'envoie à l'IA que les messages de votre recherche (colonne de gauche), avec leur contexte"><input type="checkbox" id="ai-scope-sw" onchange="aiSetScope(this.checked?'tgt':'sel')"><span class="sw"></span><span>Extraits de ma sélection</span></label></div>
     </div>
     <div class="ai-scope" id="ai-tgt-opts" style="display:none">
-      <span>Source des passages :</span>
-      <select id="ai-src" onchange="aiSetSrc(this.value)" aria-label="Source des passages"><option value="kw">Mots-clés</option><option value="sem">Sens (embeddings)</option><option value="both">Les deux</option></select>
-      <button type="button" id="ai-btn-manual" onclick="aiTargetManual()" title="Saisir soi-même les mots-clés, sans demander à l'IA">Mots-clés à la main</button>
+      <label class="ai-switch ai-ctxl"><input type="checkbox" id="ai-selctx" onchange="aiSetCtx(this.checked)"><span class="sw"></span><span>avec le contexte (±2 messages autour de chaque résultat)</span></label>
 </div>
   </div>
 </div>
@@ -1818,6 +1836,126 @@ function stCount(){
 function stLooksCalc(q){
   const n=aiNorm(q);
   return /\b(qui|lequel|laquelle)\b.*\b(le plus|le moins|plus souvent|moins souvent|en premier|commence|initie|lance)\b|combien (de fois|de messages|de jours|d'?heures)|a quelle heure|en moyenne|\bstatistiques?\b|\bplus souvent\b|\bnombre de (messages|fois|jours)\b|temps de reponse/.test(n);
+}
+
+// ═══════════════════════════════════════════════════════════
+// AIDE À LA RECHERCHE (v2.4.3) — mots-clés par l'IA ou par le sens, dans la colonne de recherche
+// ═══════════════════════════════════════════════════════════
+const KW_SYS=`Tu aides à retrouver des passages dans une conversation WhatsApp informelle entre proches. À partir de la question, propose 10 à 20 mots-clés à chercher dans les messages. Ce sont des NOMS CONCRETS du thème (objets, lieux, personnes, activités, événements) et des synonymes simples, en langage de conversation, courts, au singulier ou sous forme de racine (« voyag » couvre voyage, voyager, voyagé). Pas de variantes de ponctuation, jamais de mot vide ni de verbe courant (être, aller, voir, faire, avoir, dire, prendre…), et ne reprends pas les mots de liaison de la question (déjà, nous, avons…). Exemple : question « avons-nous déjà été voir un concert ? » → ["concert","spectacle","festival","musique","groupe","chanteur","billet","place","salle","scène","live"]. Réponds uniquement par un tableau JSON de chaînes, sans commentaire.`;
+const KW_SYS_MORE=`Tu aides à retrouver des passages dans une conversation WhatsApp informelle entre proches. On te donne une question et des mots-clés déjà gardés. Propose UNIQUEMENT de nouveaux mots-clés du même thème (10 au maximum), absents de la liste : noms concrets (objets, lieux, personnes, activités, événements), synonymes simples, langage de conversation, mots courts ou racines. Pas de ponctuation, pas de mot vide, pas de verbe courant (être, aller, voir, faire, avoir, dire, prendre…). Réponds uniquement par un tableau JSON de chaînes, sans commentaire.`;
+let _kw={q:'',kws:[],cnt:{},sim:{},off:new Set(),seen:new Set(),nmsg:0,bk:'',semSug:undefined,semBusy:false,semErr:null,busy:false,ac:null,err:null,run:0};
+let _kwBaseKey='',_kwBaseArr=[],_kwApplyT=null,_searchStale=false;
+function kwBase(){   // messages de la période (participants masqués exclus), sans le filtre de recherche
+  const base=selectedDays?calBase():(periodIndex[selectedPeriod]||periodIndex.all||[]);
+  const key=base.length+'|'+(base[0]||0)+'|'+(base[base.length-1]||0)+'|'+[...mutedSenders].join(',')+'|'+allMessages.length;
+  if(key===_kwBaseKey)return _kwBaseArr;
+  semMarkIdx();_kwBaseArr=[];for(const i of base){const m=allMessages[i];if(!mutedSenders.has(m.sender))_kwBaseArr.push(m);}
+  _kwBaseKey=key;return _kwBaseArr;
+}
+async function kwCount(kw,msgs){
+  const ph=/^["«“].+["»”]$/.test(kw.trim()),tm=stTerm(kw.trim().replace(/^["«“]|["»”]$/g,''),ph,false);let c=0;
+  for(let i=0;i<msgs.length;i++){const m=msgs[i];if(m.isDup)continue;if(tm.test(m))c++;if(i%30000===29999)await new Promise(r=>setTimeout(r,0));}
+  return c;
+}
+function kwActive(){return _kw.kws.filter(k=>!_kw.off.has(aiNorm(k)));}
+function kwExpr(){return kwActive().map(k=>{k=k.trim();if(/^["«“].+["»”]$/.test(k))return '"'+k.slice(1,-1)+'"';return /\s/.test(k)?'"'+k+'"':k;}).join(' | ');}
+function kwApply(now){
+  clearTimeout(_kwApplyT);
+  const run=()=>{
+    const expr=kwExpr(),input=document.getElementById('search-input');
+    input.value=expr;updateSearchClear();
+    if(expr===searchQuery)return;
+    searchQuery=expr;computeFiltered();
+    const lvl=expr?searchWarningLevel(filteredMsgs.length):null;
+    if(lvl||viewMode!=='conv'){_searchStale=true;}
+    else{_searchStale=false;if(rendered)renderMessages(true);}
+  };
+  if(now)run();else _kwApplyT=setTimeout(run,350);
+}
+function kwToggle(){
+  const p=document.getElementById('kw-panel'),open=p.style.display==='none';
+  p.style.display=open?'block':'none';document.getElementById('so-kw').classList.toggle('on',open);
+  if(open){const q=document.getElementById('kw-q');if(!q.value)q.value=_kw.q||document.getElementById('ai-input').value||'';kwRender();}
+}
+function kwRender(){
+  const ch=document.getElementById('kw-chips');if(!ch)return;ch.innerHTML='';
+  _kw.kws.forEach((k,i)=>{
+    const nk=aiNorm(k),s=document.createElement('span');
+    s.className='ai-chip'+(_kw.cnt[k]===0?' zero':'')+(_kw.off.has(nk)?' off':'');s.dataset.k=k;s.title=aiKwChipTitle(_kw,k);
+    s.onclick=ev=>{if(ev.target.tagName!=='BUTTON')kwFlip(k);};
+    s.appendChild(document.createTextNode(k));
+    const cc=document.createElement('span');cc.className='cc';cc.textContent=_kw.cnt[k]===undefined?'…':_kw.cnt[k].toLocaleString('fr-FR');s.appendChild(cc);
+    const x=document.createElement('button');x.type='button';x.textContent='×';x.title='Retirer';x.setAttribute('aria-label','Retirer '+k);x.onclick=()=>{_kw.kws.splice(i,1);kwRender();kwApply();};s.appendChild(x);
+    ch.appendChild(s);
+  });
+  const e=document.getElementById('kw-err');e.style.display=_kw.err?'':'none';e.textContent=_kw.err||'';
+  const n=_kw.kws.filter(k=>_kw.off.has(aiNorm(k))).length,o=document.getElementById('kw-offnote');
+  o.style.display=n?'':'none';o.textContent=n?n+' mot'+(n>1?'s':'')+' très fréquent'+(n>1?'s':'')+' mis de côté (grisé'+(n>1?'s':'')+', plus de '+Math.round(AI_KWTH.pct*100)+' % des messages) : non cherché'+(n>1?'s':'')+'. Cliquez dessus pour '+(n>1?'les':'le')+' réactiver.':'';
+  const q=document.getElementById('kw-q').value.trim(),more=_kw.kws.length>0&&q===_kw.q,ba=document.getElementById('kw-btn-ai');
+  ba.textContent=_kw.busy?'L\'IA cherche…':(more?'✨ Compléter avec l\'IA':'✨ Demander à l\'IA');ba.disabled=_kw.busy;
+  const sb=document.getElementById('kw-btn-sem'),ok=semReady();sb.disabled=!ok||_kw.semBusy;sb.title=ok?'Mots trouvés dans les passages de votre conversation proches du sujet':'Recherche par le sens non activée (réglages ⚙)';
+  kwSug();
+}
+function kwSug(){
+  const box=document.getElementById('kw-sug');if(!box)return;box.innerHTML='';
+  const have=new Set(_kw.kws.map(k=>aiNorm(k)));
+  const row=(label,items,title)=>{const r=document.createElement('div');r.className='ai-sugrow';const l=document.createElement('span');l.textContent=label;r.appendChild(l);
+    (items||[]).forEach(([w,c])=>{const b=document.createElement('button');b.type='button';b.className='ai-chip sug';b.textContent=w+' · '+c.toLocaleString('fr-FR')+' +';b.title=title;b.onclick=()=>kwAdd(w);r.appendChild(b);});box.appendChild(r);};
+  if(_kw.semBusy)row('Recherche de mots dans les passages proches par le sens…');
+  else if(_kw.semSug){const it=_kw.semSug.filter(x=>!have.has(x[0]));row(it.length?'Mots trouvés dans les passages proches par le sens :':'Aucun mot supplémentaire trouvé par le sens.',it,'Mot trouvé dans votre conversation, près du sujet : ajouter');}
+  if(_kw.semErr)row('Suggestion par le sens impossible : '+_kw.semErr);
+  const seen=new Set(),sim=[];
+  for(const k of _kw.kws)for(const [w,c] of (_kw.sim[k]||[])){if(have.has(w)||seen.has(w))continue;seen.add(w);sim.push([w,c]);}
+  if(sim.length)row('Fautes de frappe possibles :',sim,'Forme proche, plus rare, trouvée dans vos messages : ajouter');
+}
+function kwFlip(k){const nk=aiNorm(k);if(_kw.off.has(nk))_kw.off.delete(nk);else _kw.off.add(nk);_kw.seen.add(nk);kwRender();kwApply();}
+function kwAdd(w){
+  w=String(w||'').trim();if(!w)return;
+  if(_kw.kws.length>=30){showToast('30 mots-clés au maximum');return;}
+  _kw.seen.add(aiNorm(w));if(!_kw.kws.some(k=>aiNorm(k)===aiNorm(w)))_kw.kws.push(w);
+  kwRender();kwEnrich();
+}
+function kwAddInput(){const i=document.getElementById('kw-add');kwAdd(i.value);i.value='';}
+async function kwEnrich(){
+  const base=kwBase(),run=++_kw.run;
+  if(_kw.bk!==_kwBaseKey){_kw.cnt={};_kw.sim={};_kw.nmsg=0;_kw.bk=_kwBaseKey;}
+  for(const k of _kw.kws.slice()){
+    if(run!==_kw.run)return;
+    if(_kw.cnt[k]===undefined){
+      _kw.cnt[k]=await kwCount(k,base);
+      if(!_kw.nmsg)_kw.nmsg=base.reduce((a,m)=>a+(m.isDup?0:1),0);
+      const nk=aiNorm(k);if(!_kw.seen.has(nk)){_kw.seen.add(nk);if(aiKwCommon(_kw,_kw.cnt[k]))_kw.off.add(nk);}
+      kwRender();
+    }
+    if(_kw.sim[k]===undefined){_kw.sim[k]=await aiSimilarWords(k,base);kwRender();}
+  }
+  if(run===_kw.run)kwApply(true);
+}
+async function kwAsk(){
+  if(_kw.busy)return;
+  const q=document.getElementById('kw-q').value.trim();if(!q){showToast('Saisissez une question ou un sujet');return;}
+  if(!aiCfg.on){showToast('IA désactivée — à activer dans les réglages');return;}
+  if(aiCfg.provider!=='ollama'&&!_aiKeyMem){showToast('Clé d\'API manquante — voir les réglages');return;}
+  const more=_kw.kws.length>0&&q===_kw.q;
+  _kw.q=q;_kw.busy=true;_kw.err=null;_kw.ac=new AbortController();kwRender();
+  try{
+    const r=await aiCallRetry(more?KW_SYS_MORE:KW_SYS,more?'Question : '+q+'\nMots déjà gardés : '+JSON.stringify(_kw.kws):'Question : '+q,_kw.ac.signal,()=>{});
+    aiUsageAdd(r.tokens);
+    const add=aiCleanKw(aiParseKw(r.text),more?_kw.kws:[]);
+    if(!more){_kw.kws=add;_kw.cnt={};_kw.sim={};_kw.off=new Set();_kw.seen=new Set();_kw.nmsg=0;_kw.semSug=undefined;}
+    else{const n=Math.min(add.length,30-_kw.kws.length);add.slice(0,n).forEach(w=>_kw.kws.push(w));if(!n)_kw.err='L\'IA n\'a proposé aucun nouveau mot utile.';}
+    if(!_kw.kws.length)_kw.err='Aucun mot-clé exploitable dans la réponse de l\'IA : ajoutez-les à la main.';
+  }catch(e){_kw.err=e.name==='AbortError'?'Demande annulée.':e.message;}
+  _kw.busy=false;_kw.ac=null;kwRender();kwEnrich();
+}
+async function kwSem(){
+  if(_kw.semBusy)return;
+  if(!semReady()){showToast('Recherche par le sens non prête : activez-la et indexez l\'archive dans les réglages ⚙');return;}
+  const q=document.getElementById('kw-q').value.trim();if(!q){showToast('Saisissez une question ou un sujet');return;}
+  _kw.q=q;_kw.semBusy=true;_kw.semErr=null;kwRender();
+  try{const base=kwBase(),wins=await semQueryWins(q,base,base);await aiVocab(base);_kw.semSug=aiAssocWords(_kw,wins,base);}
+  catch(e){_kw.semErr=e.message;}
+  _kw.semBusy=false;kwRender();
 }
 function computeFiltered(){
   const base=selectedDays?calBase():(periodIndex[selectedPeriod]||periodIndex.all||[]);
@@ -3125,7 +3263,7 @@ async function exportSQLite(){
 // Jamais concernés : base IndexedDB 'wa_archive' (versions 1.8 → 1.9.x) et clés 'waav_*' (réglages)
 // Une page ne peut voir que le stockage de SON origine : voir « Stockage lié à » dans ⚙ Réglages.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION='2.4.2';
+const APP_VERSION='2.4.3';
 // ═══════════════════════════════════════════════════════════
 // IA (v2.4.0) — optionnelle, désactivée par défaut
 // ═══════════════════════════════════════════════════════════
@@ -3237,7 +3375,7 @@ function setViewMode(m){
   const ms=document.getElementById('mode-stats');if(ms)ms.classList.toggle('on',m==='stats');
   if(m==='ai'){aiRefreshPanel();aiRenderThread();}
   else if(m==='stats')stRender();
-  else requestAnimationFrame(()=>{ma.style.scrollBehavior='auto';ma.scrollTop=_convScroll;ma.style.scrollBehavior='';});
+  else{if(_searchStale){_searchStale=false;applySearch(searchQuery,true);}requestAnimationFrame(()=>{ma.style.scrollBehavior='auto';ma.scrollTop=_convScroll;ma.style.scrollBehavior='';});}
   if(window.innerWidth<=600&&document.body.classList.contains('sidebar-visible'))toggleSidebar();
 }
 function openAI(){setViewMode('ai');}
@@ -3553,14 +3691,15 @@ function aiHistDel(id){_aiHist=_aiHist.filter(x=>x.id!==id);aiHistSave();aiRende
 // ═══════════════════════════════════════════════════════════
 let _aiScope='sel',_aiSrc='kw',_aiTarget=null,_vocab=null;
 try{_aiScope=localStorage.getItem('waav_ai_scope')==='tgt'?'tgt':'sel';const s=localStorage.getItem('waav_ai_src');if(s==='kw'||s==='sem'||s==='both')_aiSrc=s;}catch(e){}
+var _aiCtx=true;try{_aiCtx=localStorage.getItem('waav_ai_ctx')!=='0';}catch(e){}
+function aiSetCtx(v){_aiCtx=!!v;try{localStorage.setItem('waav_ai_ctx',v?'1':'0');}catch(e){}}
 function aiSetScope(s){_aiScope=s;try{localStorage.setItem('waav_ai_scope',s);}catch(e){}aiScopeUI();}
 function aiSetSrc(s){_aiSrc=s;try{localStorage.setItem('waav_ai_src',s);}catch(e){}aiScopeUI();}
 function aiScopeUI(){
   const sw=document.getElementById('ai-scope-sw');if(!sw)return;
   sw.checked=_aiScope==='tgt';document.getElementById('ai-tgt-opts').style.display=_aiScope==='tgt'?'':'none';
-  document.getElementById('ai-src').value=_aiSrc;{const o=document.getElementById('ai-src').options,ok=semReady();o[1].disabled=!ok;o[2].disabled=!ok;o[1].text='Sens (embeddings)'+(ok?'':' — à activer dans les réglages');o[2].text='Les deux'+(ok?'':' — à activer dans les réglages');}
-  document.getElementById('ai-btn-manual').style.display=(_aiScope==='tgt'&&_aiSrc!=='sem')?'':'none';
-  document.getElementById('ai-input').placeholder=_aiScope==='tgt'?'Votre question sur l\'archive (ex. : quand a-t-on parlé du budget ?)':'Votre consigne ou question sur la sélection…';
+  const cx=document.getElementById('ai-selctx');if(cx)cx.checked=_aiCtx;
+  document.getElementById('ai-input').placeholder=_aiScope==='tgt'?'Votre question sur les messages de votre recherche…':'Votre consigne ou question sur la sélection…';
 }
 function aiNorm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function aiKwRegex(kw){
@@ -3592,7 +3731,8 @@ function aiCleanKw(list,have){
 }
 function aiLine(m){const pad=n=>String(n).padStart(2,'0'),d=m.date;return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+' '+m.sender+': '+m.text;}
 function aiDateFr(d){const pad=n=>String(n).padStart(2,'0');return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();}
-function aiWinText(w){const out=[];for(let j=w.a;j<=w.b;j++){const m=filteredMsgs[j];if(!m.isDup)out.push(aiLine(m));}return '— Passage du '+aiDateFr(filteredMsgs[w.a].date)+' —\n'+out.join('\n');}
+function aiMsgs(){return (_aiTarget&&_aiTarget.msgs)||filteredMsgs;}
+function aiWinText(w){const MS=aiMsgs(),out=[];for(let j=w.a;j<=w.b;j++){const m=MS[j];if(!m.isDup)out.push(aiLine(m));}return '— Passage du '+aiDateFr(MS[w.a].date)+' —\n'+out.join('\n');}
 function aiGroupWins(wins,chunk){const g=[];let cur=[],len=0;for(const w of wins){if(cur.length&&len+w.len>chunk){g.push(cur);cur=[];len=0;}cur.push(w);len+=w.len;}if(cur.length)g.push(cur);return g;}
 function aiPickWindows(wins,budget){
   const byM=new Map();for(const w of wins){let a=byM.get(w.mk);if(!a){a=[];byM.set(w.mk,a);}a.push(w);}
@@ -3609,8 +3749,8 @@ function aiLinkDates(html){
 const AI_STOP=new Set('le la les un une des de du et en au aux ce cet cette ces je tu il elle on nous vous ils elles me te se lui leur mon ma mes ton ta tes son sa ses notre votre nos vos leurs que qui quoi dont ne pas plus pour par sur sous dans avec sans mais ou donc car si oui non cela est sont suis sommes etes ete etre avoir ai as avons avez ont fait faire fais tres tout tous toute toutes bien aussi comme alors encore deja juste puis peu moi toi eux bon ok voila quand quoi faut vais vas va vont veux peut peux'.split(' '));
 // v2.4.1 : verbes très courants (formes normalisées, sans accents) : jamais de bons mots-clés
 'etais etait etaient serai sera seront serais serait soit soyez sois fut ete etant aller alle allee alles allez allons allais allait irai ira iront voir vu vue vus vois voit voyons voyez faisait faisons faites ferai fera feront fit dire dit dis dites disais prendre pris prise prends prend prenez mettre mis mise mets met venir venu viens vient venez avait avais avaient aura auras auront eu eue eus ait aie ayant pouvoir pu peuvent pouvait pourrait pourrais voulait vouloir voulu veulent devoir dois doit doivent devait falloir fallu savoir su sais sait savez'.split(' ').forEach(w=>AI_STOP.add(w));
-async function aiVocab(){
-  const msgs=filteredMsgs;if(_vocab&&_vocab.src===msgs&&_vocab.n===msgs.length)return _vocab;
+async function aiVocab(msgsArg){
+  const msgs=msgsArg||filteredMsgs;if(_vocab&&_vocab.src===msgs&&_vocab.n===msgs.length)return _vocab;
   const map=new Map();
   for(let i=0;i<msgs.length;i++){const m=msgs[i];if(m.isDup)continue;const nt=m._n||(m._n=aiNorm(m.text||'')),w=nt.match(/[a-z0-9]{3,}/g);if(w)for(const x of w)map.set(x,(map.get(x)||0)+1);if(i%25000===24999)await new Promise(r=>setTimeout(r,0));}
   _vocab={src:msgs,n:msgs.length,map:map};return _vocab;
@@ -3621,10 +3761,10 @@ function aiLev(a,b,max){
   for(let i=1;i<=la;i++){const cur=[i];for(let j=1;j<=lb;j++){let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,pp[j-2]+1);cur.push(v);}pp=prev;prev=cur;}
   return prev[lb];
 }
-async function aiSimilarWords(kw){
+async function aiSimilarWords(kw,msgs){
   // v2.4.1 : vraies fautes de frappe seulement (≥ 6 lettres, 3 premières lettres identiques, distance ≤ 1 ou 2, forme plus rare)
   const k=aiNorm(kw.replace(/^["«“]|["»”]$/g,'')).trim();if(!/^[a-z0-9]{6,}$/.test(k))return [];
-  const V=await aiVocab(),max=k.length>=9?2:1,k3=k.slice(0,3),cand=[];let pref=0;
+  const V=await aiVocab(msgs),max=k.length>=9?2:1,k3=k.slice(0,3),cand=[];let pref=0;
   for(const [w,c] of V.map){
     if(w===k||c<2)continue;
     if(w.startsWith(k)){if(c>pref)pref=c;continue;}
@@ -3694,9 +3834,9 @@ async function aiSemSuggest(T){
   catch(e){T.semErr=e.message;}
   T.semBusy=false;if(_aiTarget===T)aiKwFillSug(T);
 }
-function aiAssocWords(T,wins){
+function aiAssocWords(T,wins,msgs){
   const cnt=new Map(),V=_vocab&&_vocab.map;
-  for(const w of wins){for(let j=w.a;j<=w.b;j++){const m=filteredMsgs[j];if(m.isDup)continue;const nt=m._n||(m._n=aiNorm(m.text||'')),ws=nt.match(/[a-z0-9]{4,}/g);if(ws)for(const x of ws){if(AI_STOP.has(x))continue;cnt.set(x,(cnt.get(x)||0)+1);}}}
+  for(const w of wins){for(let j=w.a;j<=w.b;j++){const m=(msgs||filteredMsgs)[j];if(m.isDup)continue;const nt=m._n||(m._n=aiNorm(m.text||'')),ws=nt.match(/[a-z0-9]{4,}/g);if(ws)for(const x of ws){if(AI_STOP.has(x))continue;cnt.set(x,(cnt.get(x)||0)+1);}}}
   const kn=T.kws.map(k=>aiNorm(k.replace(/^["«“]|["»”]$/g,''))),out=[];
   for(const [w,c] of cnt){if(c<3||kn.some(k=>w.startsWith(k)||k.startsWith(w)))continue;const base=(V&&V.get(w))||c,lift=c/base;out.push([w,c,c*Math.log(1+lift*10)]);}
   return out.sort((a,b)=>b[2]-a[2]).slice(0,10).map(x=>[x[0],x[1]]);
@@ -3707,15 +3847,12 @@ async function aiTargetStart(manual){
   if(!q){showToast('Saisissez une question');return;}
   if(_aiRunning){showToast('Une demande est en cours : suspendez-la ou attendez sa fin');return;}
   if(!filteredMsgs.length){showToast('Aucun message dans la sélection');return;}
-  const src=_aiSrc;
-  if(src!=='kw'&&!semReady()){showToast('Recherche par le sens non prête : activez-la et indexez l\'archive dans les réglages ⚙');return;}
-  if(src!=='sem'&&!manual&&aiCfg.provider!=='ollama'&&!_aiKeyMem){showToast('Clé d\'API manquante — voir les réglages');return;}
+  const src='sel';
+  if(!searchQuery){showToast('Cherchez d\'abord (colonne de gauche) : seuls les messages de votre recherche sont envoyés à l\'IA');return;}
   if(_aiTarget&&_aiTarget.ac)_aiTarget.ac.abort();
-  _aiTarget={q:q,src:src,stage:(manual||src==='sem')?'kw':'kwload',kws:[],err:null,ac:null,res:null,cnt:{},sim:{},off:new Set(),seen:new Set(),parked:[],nmsg:0};
+  _aiTarget={q:q,src:src,sq:searchQuery,stage:'search',kws:[],err:null,ac:null,res:null,cnt:{},sim:{},off:new Set(),seen:new Set(),parked:[],nmsg:0};
   aiRenderThread();
-  if(src==='sem'){await aiTargetSearch();return;}
-  if(manual){aiKwEnrich(_aiTarget);return;}
-  await aiTargetKeywords();
+  await aiTargetSearch();
 }
 async function aiTargetKeywords(){
   const T=_aiTarget;if(!T)return;
@@ -3753,8 +3890,32 @@ function aiMergeWins(list){
   }
   if(cur)out.push(cur);return out;
 }
+function aiSelBack(){aiTargetClose();setViewMode('conv');const i=document.getElementById('search-input');if(i)i.focus();}
+async function aiSelSearch(T){
+  T.stage='search';T.err=null;aiRenderThread();await new Promise(r=>setTimeout(r,30));
+  const ctx=_aiCtx?2:0,msgs=kwBase(),n=msgs.length,pos=new Map();
+  msgs.forEach((m,i)=>pos.set(m._i,i));T.msgs=msgs;
+  const perS={},perM={},mkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),list=[];let found=0;
+  for(const m of filteredMsgs){
+    if(m.isDup)continue;const p=pos.get(m._i);if(p===undefined)continue;
+    found++;perS[m.sender]=(perS[m.sender]||0)+1;const k=mkey(m.date);perM[k]=(perM[k]||0)+1;
+    list.push({a:Math.max(0,p-ctx),b:Math.min(n-1,p+ctx),mask:1,hits:1});
+  }
+  let semN=0,useSem=false;
+  if(semReady()&&found){
+    try{const sw=await semQueryWins(T.q,msgs);if(_aiTarget!==T)return;useSem=true;semN=sw.length;for(const w of sw)list.push({a:w.a,b:w.b,mask:0,hits:0,sim:w.sim,sem:true});}catch(e){}
+  }
+  if(_aiTarget!==T)return;
+  const wins=aiMergeWins(list);let total=0;
+  for(const w of wins){let len=0;for(let j=w.a;j<=w.b;j++)len+=(msgs[j].text||'').length+28;w.len=len+40;total+=w.len;w.mk=mkey(msgs[w.a].date);w.score=w.hits*100+(w.sim||0)*1000;}
+  const chunk=Math.max(2000,aiChunkChars()-600),groups=aiGroupWins(wins,chunk),keep=aiPickWindows(wins,chunk);
+  T.res={found:found,total:msgs.filter(m=>!m.isDup).length,perKw:[],perS:perS,perM:perM,wins:wins,nwin:wins.length,chars:total,fits:groups.length<=1,nparts:groups.length,keepN:keep.length,keepChars:keep.reduce((a,w)=>a+w.len,0),useKw:false,useSem:useSem,semN:semN,assoc:[],sel:true,ctx:ctx>0};
+  T.stage='results';aiRenderThread();
+  if(wins.length&&T.res.fits)aiTargetSend('all');
+}
 async function aiTargetSearch(){
   const T=_aiTarget;if(!T)return;
+  if(T.src==='sel')return aiSelSearch(T);
   const useKw=T.src!=='sem',useSem=T.src!=='kw';
   const act=T.kws.filter(k=>!T.off.has(aiNorm(k)));
   if(useKw&&!useSem&&!act.length)return;
@@ -3806,10 +3967,11 @@ async function aiTargetSend(mode){
   const kwtxt=T.kws.map(k=>'« '+k+' »').join(', '),per=T.kws.map((k,i)=>'« '+k+' » : '+R.perKw[i]).join(' ; '),ps=Object.keys(R.perS).sort((a,b)=>R.perS[b]-R.perS[a]).map(s=>s+' : '+R.perS[s]).join(' ; ');
   let facts;
   if(R.useKw&&T.kws.length)facts='Faits calculés par WAAV sur la sélection ('+R.total.toLocaleString('fr-FR')+' messages) : '+R.found+' message(s) contiennent au moins un mot-clé ('+per+') ; par participant : '+ps+'. Mots-clés cherchés : '+kwtxt+'.'+(R.useSem?' Des passages proches par le sens (approximatif) ont aussi été ajoutés.':'');
+  else if(T.src==='sel')facts='La recherche de l\'utilisateur « '+T.sq+' » a trouvé '+R.found.toLocaleString('fr-FR')+' message(s) sur '+R.total.toLocaleString('fr-FR')+' dans la période (par participant : '+ps+'). Chaque passage contient un ou plusieurs de ces messages avec leur contexte.'+(wins.length<R.nwin?' Seule une partie des passages a été retenue.':'')+(R.useSem?' Les passages ont été classés aussi par proximité de sens avec la question (approximatif).':'');
   else facts='Aucun comptage exact n\'est disponible : les passages ont été choisis par proximité de sens avec la question (approximatif).';
-  const sys='Tu analyses des passages extraits d\'une conversation WhatsApp (format « JJ/MM/AAAA HH:MM Nom: message »). Les passages sont des messages trouvés autour de mots-clés ou par proximité de sens, pas toute la conversation : ne conclus jamais à l\'absence d\'un sujet. Réponds en français, de façon factuelle, uniquement d\'après ces passages et les faits fournis, sans rien inventer. Cite les dates (JJ/MM/AAAA) des passages sur lesquels tu t\'appuies. Mets en forme en Markdown simple : titres avec ##, listes à puces, **gras** pour les points clés.'+(wins.length<R.nwin?' ATTENTION : seuls '+wins.length.toLocaleString('fr-FR')+' passages sur '+R.nwin.toLocaleString('fr-FR')+' ont été retenus (extrait) : n\'en tire aucune conclusion de fréquence, de proportion ou de "le plus souvent" sur toute la conversation, et dis-le clairement dans ta réponse.':'');
-  const srcl=T.src==='sem'?'sens':(T.src==='both'?'mots-clés + sens':'mots-clés');
-  const sel='Recherche ciblée ('+srcl+') : '+(T.kws.length?kwtxt+' · '+R.found.toLocaleString('fr-FR')+' messages trouvés · ':'')+wins.length.toLocaleString('fr-FR')+' passages envoyés'+(wins.length<R.nwin?' sur '+R.nwin.toLocaleString('fr-FR'):'');
+  const sys='Tu analyses des passages extraits d\'une conversation WhatsApp (format « JJ/MM/AAAA HH:MM Nom: message »). Les passages sont des messages '+(T.src==='sel'?'issus de la recherche de l\'utilisateur (avec leur contexte)':'trouvés autour de mots-clés ou par proximité de sens')+', pas toute la conversation : ne conclus jamais à l\'absence d\'un sujet. Réponds en français, de façon factuelle, uniquement d\'après ces passages et les faits fournis, sans rien inventer. Cite les dates (JJ/MM/AAAA) des passages sur lesquels tu t\'appuies. Mets en forme en Markdown simple : titres avec ##, listes à puces, **gras** pour les points clés.'+(wins.length<R.nwin?' ATTENTION : seuls '+wins.length.toLocaleString('fr-FR')+' passages sur '+R.nwin.toLocaleString('fr-FR')+' ont été retenus (extrait) : n\'en tire aucune conclusion de fréquence, de proportion ou de "le plus souvent" sur toute la conversation, et dis-le clairement dans ta réponse.':'');
+  const srcl=T.src==='sel'?('recherche « '+(T.sq||'')+' »'):(T.src==='sem'?'sens':(T.src==='both'?'mots-clés + sens':'mots-clés'));
+  const sel='Recherche ciblée ('+srcl+') : '+((T.kws.length||T.src==='sel')?(T.kws.length?kwtxt+' · ':'')+R.found.toLocaleString('fr-FR')+' messages trouvés · ':'')+wins.length.toLocaleString('fr-FR')+' passages envoyés'+(wins.length<R.nwin?' sur '+R.nwin.toLocaleString('fr-FR'):'');
   _aiJob={q:T.q,sys:sys,task:'Question : '+T.q+'\n'+facts+'\nRéponds uniquement d\'après ces passages ; si les passages ne permettent pas de répondre, dis-le.',parts:parts,partials:[],level:null,batches:null,out:[],used:0,done:0,total:pl.reqs,secs0:pl.secs,cache:[],seq:0,chunk:aiChunkChars(),files:aiFileNames(),provider:aiCfg.provider,model:aiCfg.model,created:Date.now(),sel:sel,
     tgt:{kws:T.kws.slice(),found:R.found,sent:wins.length,windows:R.nwin,mode:mode,src:T.src}};
   _aiTarget=null;document.getElementById('ai-input').value='';
@@ -3825,7 +3987,8 @@ function aiTargetAddKw(v){
 async function aiTargetAddRun(w){const T=_aiTarget;if(!T)return;if(!T.kws.some(k=>aiNorm(k)===aiNorm(w)))T.kws.push(w);await aiTargetSearch();}
 function aiStatsEl(T,mk){
   const R=T.res,box=mk('ai-stats'),fr=x=>x.toLocaleString('fr-FR');
-  if(R.useKw)box.appendChild(mk('ai-stat-l1',fr(R.found)+' message'+(R.found>1?'s':'')+' trouvé'+(R.found>1?'s':'')+' sur '+fr(R.total)+' dans la sélection · '+fr(R.nwin)+' passage'+(R.nwin>1?'s':'')+' (±2 messages de contexte)'+(R.useSem?' dont '+fr(R.semN)+' proche'+(R.semN>1?'s':'')+' par le sens (approximatif)':'')));
+  if(R.sel)box.appendChild(mk('ai-stat-l1',fr(R.found)+' message'+(R.found>1?'s':'')+' de votre recherche « '+T.sq+' » sur '+fr(R.total)+' dans la période · '+fr(R.nwin)+' passage'+(R.nwin>1?'s':'')+(R.ctx?' (±2 messages de contexte)':'')+(R.useSem?' · classés aussi par proximité de sens (approximatif)':'')));
+  else if(R.useKw)box.appendChild(mk('ai-stat-l1',fr(R.found)+' message'+(R.found>1?'s':'')+' trouvé'+(R.found>1?'s':'')+' sur '+fr(R.total)+' dans la sélection · '+fr(R.nwin)+' passage'+(R.nwin>1?'s':'')+' (±2 messages de contexte)'+(R.useSem?' dont '+fr(R.semN)+' proche'+(R.semN>1?'s':'')+' par le sens (approximatif)':'')));
   else box.appendChild(mk('ai-stat-l1',fr(R.nwin)+' passage'+(R.nwin>1?'s':'')+' proche'+(R.nwin>1?'s':'')+' par le sens de votre question (classement approximatif, sans comptage exact)'));
   const mx=Math.max(1,...R.perKw);
   T.kws.forEach((k,i)=>{if(!R.useKw)return;const row=mk('ai-kw-row'),b=mk('ai-kw-b');b.innerHTML='<i style="width:'+Math.max(R.perKw[i]?3:0,Math.round(R.perKw[i]/mx*100))+'%"></i>';row.append(mk('ai-kw-n',k),b,mk('ai-kw-c',fr(R.perKw[i]||0)));box.appendChild(row);});
@@ -3839,7 +4002,7 @@ function aiStatsEl(T,mk){
 }
 function aiRenderTarget(el,mk){
   const T=_aiTarget;if(!T)return;
-  const c=aiCard('Recherche ciblée — '+T.q,{}),B=c.body;
+  const c=aiCard('Extraits de ma sélection — '+T.q,{}),B=c.body;
   const btn=(tx,fn,pri,dis)=>{const b=document.createElement('button');b.type='button';b.className='ai-actbtn'+(pri?' pri':'');b.textContent=tx;b.onclick=fn;if(dis)b.disabled=true;return b;};
   const acts=mk('ai-pend-acts');
   if(T.stage==='kwload'){B.appendChild(mk('ai-pend-lab','Recherche des mots-clés par l\'IA…'));B.appendChild(mk('ai-note2','Seule votre question est envoyée à l\'IA, pas vos messages.'));acts.append(btn('Annuler',aiTargetClose));B.appendChild(acts);}
@@ -3862,12 +4025,12 @@ function aiRenderTarget(el,mk){
   else if(T.stage==='search'){B.appendChild(mk('ai-pend-lab','Recherche dans '+filteredMsgs.length.toLocaleString('fr-FR')+' messages…'));}
   else if(T.stage==='results'){
     B.appendChild(aiStatsEl(T,mk));const R=T.res;
-    if(!R.nwin){B.appendChild(mk('ai-pend-lab','Aucun passage trouvé.'));acts.append(btn('Modifier les mots-clés',()=>aiKwBack(T),true),btn('Fermer',aiTargetClose));}
-    else if(R.fits){acts.append(btn('✨ Envoyer à l\'IA (1 requête)',()=>aiTargetSend('all'),true),btn('Modifier les mots-clés',()=>aiKwBack(T)),btn('Fermer',aiTargetClose));}
+    if(!R.nwin){B.appendChild(mk('ai-pend-lab','Aucun passage trouvé.'));acts.append(btn('Modifier la recherche',aiSelBack,true),btn('Fermer',aiTargetClose));}
+    else if(R.fits){acts.append(btn('✨ Envoyer à l\'IA (1 requête)',()=>aiTargetSend('all'),true),btn('Modifier la recherche',aiSelBack),btn('Fermer',aiTargetClose));}
     else{
       B.appendChild(mk('ai-pend-lab',R.nwin.toLocaleString('fr-FR')+' passages trouvés : ils ne tiennent pas en une seule requête.'));
       const pl=aiPlanP(aiGroupWins(R.wins,Math.max(2000,aiChunkChars()-600)).map(g=>'x'.repeat(Math.min(g.reduce((a,w)=>a+w.len,0),aiChunkChars()))));
-      acts.append(btn('Garder les '+R.keepN.toLocaleString('fr-FR')+' meilleurs (1 requête)',()=>aiTargetSend('best'),true),btn('Tout traiter (≈ '+R.nparts+' parties, ≈ '+pl.reqs+' requêtes'+(pl.secs>=45?', ≈ '+aiDur(pl.secs):'')+')',()=>aiTargetSend('all')),btn('Affiner les mots-clés',()=>aiKwBack(T)),btn('Fermer',aiTargetClose));
+      acts.append(btn('Garder les '+R.keepN.toLocaleString('fr-FR')+' meilleurs (1 requête)',()=>aiTargetSend('best'),true),btn('Tout traiter (≈ '+R.nparts+' parties, ≈ '+pl.reqs+' requêtes'+(pl.secs>=45?', ≈ '+aiDur(pl.secs):'')+')',()=>aiTargetSend('all')),btn('Modifier la recherche',aiSelBack),btn('Fermer',aiTargetClose));
     }
     B.appendChild(acts);
   }
@@ -3985,19 +4148,19 @@ async function semLoadIdx(){
   for(const b of arr){A.set(b.a,p);B.set(b.b,p);V.set(b.v,p*dim);p+=b.a.length;}
   semIdxData={fp:semMeta.fp,n:n,dim:dim,A:A,B:B,V:V};return semIdxData;
 }
-async function semRank(q,K){
+async function semRank(q,K,rankMsgs){
   if(!semValid())throw new Error('l\'index n\'est pas prêt ou ne correspond plus à l\'archive');
   const be=await semEnsureLoaded(),M=SEM_MODELS[semCfg.model],idx=await semLoadIdx();
   const r=await be.embed([M.qp+q]),qv=r.vecs[0];
   if(r.dim!==idx.dim)throw new Error('la dimension du modèle diffère de celle de l\'index : refaites l\'index');
-  semMarkIdx();const sel=new Set();for(const m of filteredMsgs)sel.add(m._i);
+  semMarkIdx();const sel=new Set();for(const m of (rankMsgs||filteredMsgs))sel.add(m._i);
   const n=idx.n,dim=idx.dim,V=idx.V,A=idx.A,sc=new Float32Array(n),keep=[];
   for(let i=0;i<n;i++){if(!sel.has(A[i]))continue;let s=0;const o=i*dim;for(let d=0;d<dim;d++)s+=V[o+d]*qv[d];sc[i]=s/127;keep.push(i);}
   keep.sort((x,y)=>sc[y]-sc[x]);
   return keep.slice(0,K).map(i=>({a:idx.A[i],b:idx.B[i],sim:sc[i]}));
 }
-async function semQueryWins(q){
-  const top=await semRank(q,200),pos=new Map();filteredMsgs.forEach((m,i)=>pos.set(m._i,i));
+async function semQueryWins(q,msgs,rankMsgs){
+  const top=await semRank(q,200,rankMsgs),pos=new Map();(msgs||filteredMsgs).forEach((m,i)=>pos.set(m._i,i));
   const out=[];for(const w of top){let lo=-1,hi=-1;for(let j=w.a;j<=w.b;j++){const p=pos.get(j);if(p!==undefined){if(lo<0)lo=p;hi=p;}}if(lo>=0)out.push({a:lo,b:hi,sim:w.sim});}
   return out;
 }
