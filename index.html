@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WAAV — WhatsApp Archive Viewer v2.4.3
+  WAAV — WhatsApp Archive Viewer v2.4.4
   Copyright (C) 2026 R&R (Régori & Rabrielle)
 
   Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier
@@ -19,7 +19,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAAV v2.4.3</title>
+<title>WAAV v2.4.4</title>
 <script>(function(){try{var p=localStorage.getItem('waav_theme')||'dark';var l=p==='light'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');document.documentElement.setAttribute('data-font',localStorage.getItem('waav_font')==='system'?'system':'jakarta');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 /* ── POLICES INTÉGRÉES (v2.1.0) — aucun chargement externe ── */
@@ -482,7 +482,8 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 .ai-switch input:focus-visible+.sw{outline:2px solid var(--green);outline-offset:2px;}
 .ai-scope select{background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.7rem;padding:3px 6px;}
 .ai-chip .cc{color:var(--text3);font-size:.68rem;margin-left:2px;}
-.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} #kw-panel{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #kw-panel .kw-title{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:5px;} #kw-panel textarea{width:100%;box-sizing:border-box;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.72rem;} .kw-act{display:flex;gap:5px;margin:5px 0;flex-wrap:wrap;} .kw-act button,.kw-add button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-act button:disabled{opacity:.45;cursor:default;} .kw-note{font-size:.64rem;color:var(--text3);margin:4px 0;line-height:1.4;} .kw-err{font-size:.68rem;color:#ff8a80;margin:4px 0;} .kw-add{display:flex;gap:5px;margin-top:6px;} .kw-add input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .ai-ctxl{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--text2);cursor:pointer;}
+.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} .search-row{display:flex;gap:6px;align-items:stretch;} .search-row .search-inner{flex:1;min-width:0;} .search-adv-btn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);border-radius:10px;cursor:pointer;padding:0;} .search-adv-btn:hover{color:var(--text);} .search-adv-btn.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);} #search-adv{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #search-adv .sem-mode{margin-top:0;} #search-adv .search-opts{margin-top:8px;} .sa-title{font-size:.68rem;font-weight:700;color:var(--green);margin:10px 0 4px;} .kw-sem{display:flex;gap:5px;margin-top:6px;} .kw-sem input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .kw-sem button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-sem button:disabled{opacity:.45;cursor:default;} .ai-chip.common{border-color:#d9a441;}
+ #kw-panel{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #kw-panel .kw-title{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:5px;} #kw-panel textarea{width:100%;box-sizing:border-box;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.72rem;} .kw-act{display:flex;gap:5px;margin:5px 0;flex-wrap:wrap;} .kw-act button,.kw-add button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-act button:disabled{opacity:.45;cursor:default;} .kw-note{font-size:.64rem;color:var(--text3);margin:4px 0;line-height:1.4;} .kw-err{font-size:.68rem;color:#ff8a80;margin:4px 0;} .kw-add{display:flex;gap:5px;margin-top:6px;} .kw-add input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .ai-ctxl{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--text2);cursor:pointer;}
  .st-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);flex-shrink:0;} .st-card h3{margin:0 0 8px;font-size:.9rem;color:var(--green);} .st-sub{margin:10px 0 3px;font-size:.72rem;font-weight:700;color:var(--text2);} .st-row{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;font-size:.74rem;margin:3px 0;color:var(--text);} .st-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .st-row>span:last-child{text-align:right;color:var(--text2);} .st-bar{height:9px;border-radius:5px;background:var(--green-dim);} .st-table{border-collapse:collapse;font-size:.74rem;width:100%;color:var(--text);} .st-table td,.st-table th{padding:3px 8px;border-bottom:1px solid var(--border);text-align:right;} .st-table td:first-child,.st-table th:first-child{text-align:left;} .st-note{font-size:.72rem;color:var(--text2);margin:4px 0;} .st-note select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:inherit;} .st-q{display:flex;gap:6px;} .st-q input{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.74rem;} .st-q button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:4px 10px;font-family:inherit;cursor:pointer;}
 .ai-sugrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;font-size:.7rem;color:var(--text3);}
 .ai-chip.sug{background:transparent;border-style:dashed;cursor:pointer;color:var(--text2);padding:2px 9px;font-family:inherit;}
@@ -552,7 +553,15 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     </div>
     <div class="changelog-body">
       <div class="cl-version current">
-        <div class="cl-ver-label">v2.4.3 <span>aide à la recherche déplacée dans la recherche</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-ver-label">v2.4.4 <span>recherche sans IA, options avancées</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-items">
+          <div class="cl-item">Plus aucune IA dans la recherche : le panneau « ✨ Mots » (demander / compléter avec l'IA) est supprimé</div>
+          <div class="cl-item">Nouveau bouton d'options à droite du champ de recherche : type Mots / Sens, « Aa », « Mot entier », aide de la syntaxe et « mots ciblés » (pastilles avec nombre de messages, mots très fréquents signalés, fautes de frappe, mots proches par le sens)</div>
+          <div class="cl-item">Les résultats de la recherche restent envoyables à l'IA (« Analyser avec l'IA » puis « Extraits de ma sélection »)</div>
+        </div>
+      </div>
+      <div class="cl-version">
+        <div class="cl-ver-label">v2.4.3 <span>aide à la recherche déplacée dans la recherche</span></div>
         <div class="cl-items">
           <div class="cl-item">Nouveau bouton « ✨ Mots » sous le champ de recherche : l'IA (demander, compléter) ou le sens proposent des mots-clés avec leur nombre de messages ; mots très fréquents grisés ; les mots actifs s'écrivent dans la recherche et le résultat s'affiche tout de suite</div>
           <div class="cl-item">Espace IA : l'interrupteur « Recherche ciblée » devient « Extraits de ma sélection » : l'IA reçoit les messages de la recherche (±2 messages de contexte en option) ; plus d'étape de mots-clés ni de choix de source dans l'espace IA ; meilleurs passages classés par le sens quand l'index existe</div>
@@ -891,7 +900,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <div class="help-item"><b>Pourquoi WAAV découpe.</b> Une IA ne peut lire qu'une quantité limitée de texte à la fois (sa « fenêtre de contexte », comme la taille d'une table de travail). Si la sélection est trop longue, WAAV procède comme pour relire un livre : <b>1.</b> il découpe les messages en parties ; <b>2.</b> il fait résumer chaque partie séparément ; <b>3.</b> il rassemble ces petits résumés et les fait fusionner, par étapes s'il y en a beaucoup, jusqu'à obtenir une seule réponse. Plus la période est longue, plus le résultat final est général : pour du détail, choisissez une période plus courte.</div>
         <div class="help-item"><b>Limites de vitesse.</b> Certains services, surtout leurs offres gratuites, limitent le nombre de requêtes ou de jetons par minute. WAAV espace donc ses envois et patiente automatiquement (un compte à rebours s'affiche) : une très longue période peut prendre plusieurs minutes. En cas d'échec, les résumés déjà obtenus sont conservés : le bouton « ↻ Reprendre » continue là où ça s'est arrêté, sans tout refaire. « ⏹ Annuler » interrompt la demande. Pendant l'attente, la bulle de réponse affiche l'étape en cours, une barre de progression, le temps écoulé et une estimation du temps restant (approximative, elle s'affine au fil des étapes).</div>
         <div class="help-item"><b>Recherche par le sens (option).</b> Dans ⚙ Réglages → « Recherche par le sens », vous pouvez activer une recherche qui trouve des messages par leur <b>sens</b>, pas seulement par leurs mots : « voyage » peut trouver « on part en vacances ». Principe : un petit modèle transforme chaque groupe d'environ 5 messages en une « empreinte » numérique ; chercher revient à comparer l'empreinte de votre phrase à toutes les autres. Étapes : <b>1.</b> « Activer… » : une fenêtre indique exactement ce qui est téléchargé (le moteur transformers.js depuis cdn.jsdelivr.net et le modèle depuis huggingface.co, avec leurs tailles) ; aucun message n'est envoyé ; <b>2.</b> « Tester le modèle » : vérifie que tout fonctionne et estime la durée de l'indexation sur votre ordinateur ; <b>3.</b> « Indexer » : calcule les empreintes de l'archive (de quelques minutes à plusieurs heures, avec pause et reprise ; l'index est enregistré dans une base séparée et à refaire seulement si l'archive change). Ensuite : la zone de recherche propose « Mots | Sens » (Entrée lance la recherche par le sens, résultats classés avec un pourcentage de proximité, dans la période et les participants sélectionnés, sans IA de langage), et la Recherche ciblée peut utiliser « Sens » ou « Les deux » comme source de passages. Limites : le classement est approximatif et ne permet pas de compter (« combien de fois ? » reste le rôle des mots-clés) ; la qualité dépend du modèle ; l'indexation de très grosses archives est longue sur un ordinateur ancien.</div>
-        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Aide à la recherche et envoi à l'IA (2.4.3).</b> Sous le champ de recherche, « ✨ Mots » ouvre l'aide : saisissez une question ou un sujet ; l'IA (« Demander à l'IA », puis « Compléter ») ou le sens (« Par le sens », si l'index existe) propose des mots, avec le nombre de messages de chacun ; les mots présents dans plus de 5 % des messages sont grisés ; cliquez un mot pour le mettre de côté ou le réactiver. Les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>) : vous voyez tout de suite les messages trouvés. Seule la question est envoyée à l'IA. Ensuite, dans l'espace IA, « Extraits de ma sélection » envoie à l'IA les messages de votre recherche, avec ±2 messages de contexte (option) ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs (classés par le sens quand l'index existe, répartis dans le temps) ou de tout traiter par parties. Rappel : l'IA ne voit que ces passages, pas toute la conversation.</div>
+        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Par le sens » propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis « Extraits de ma sélection » dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
         <div class="help-item"><b>Suspendre et reprendre.</b> Pour une très grosse demande, « ⏸ Suspendre » termine l'étape en cours puis s'arrête. Chaque étape terminée est enregistrée dans le navigateur au fur et à mesure : si vous éteignez l'ordinateur, fermez l'onglet ou manquez de quota, seule l'étape en cours est perdue. Au retour, une carte « Demande en pause » affiche l'avancement, avec « ↻ Reprendre » (qui ne refait pas ce qui est fait), « Exporter l'état » et « Supprimer la demande ». WAAV ne travaille que page ouverte : suspendre n'exécute rien en arrière-plan. Une seule demande en pause à la fois. « Exporter l'état » enregistre la demande (parties et résultats déjà obtenus) dans un zip, que « Importer un état » peut recharger plus tard, y compris sur un autre ordinateur.</div>
         <div class="help-item"><b>Réglages avancés.</b> « Fenêtre de contexte » : taille maximale lisible par le modèle (elle détermine la taille des parties). « Quota mensuel de référence » : simple repère pour la jauge (par exemple l'offre gratuite d'un service). « Limite de jetons par minute » et « Délai minimal entre requêtes » : pour respecter les limites du service. Ces valeurs sont des repères modifiables, à ajuster selon votre modèle.</div>
         <div class="help-item"><b>Recherche.</b> La zone de recherche se trouve maintenant sous la période et les participants. Elle continue de filtrer les messages affichés, et donc aussi ceux que l'IA reçoit.</div>
@@ -970,7 +979,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <h3>✨ Crédits</h3>
         <div class="help-item">Concept original : <span class="rr-link" onclick="startEasterEgg()" title="…">R&amp;R</span> (Régori &amp; Rabrielle)</div>
         <div class="help-item">Développement : Claude (Anthropic)</div>
-        <div class="help-item">WAAV v2.4.3 — WhatsApp Archive Viewer</div>
+        <div class="help-item">WAAV v2.4.4 — WhatsApp Archive Viewer</div>
       </div>
 
     </div>
@@ -1161,7 +1170,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <h1>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" onclick="openHelp()" style="cursor:pointer;flex-shrink:0;" title="Aide à l'utilisation"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       WAAV
-      <span class="version-badge" onclick="openChangelog()">v2.4.3</span>
+      <span class="version-badge" onclick="openChangelog()">v2.4.4</span>
       <button class="settings-btn" type="button" onclick="openSettings()" title="Réglages" aria-label="Réglages">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -1228,6 +1237,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
   <div id="participants-legend"></div>
 
   <div id="search-wrap">
+    <div class="search-row">
     <div class="search-inner">
       <svg class="search-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="text" id="search-input" placeholder="Rechercher… (Entrée ou clic ailleurs)" onkeydown="handleSearchKey(event)" oninput="updateSearchClear()" onblur="handleSearchBlur(this.value)">
@@ -1235,24 +1245,23 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <div class="search-opts" id="search-opts"><button type="button" id="so-cs" title="Respecter les majuscules et les accents" onclick="searchOptToggle('cs')">Aa</button><button type="button" id="so-ww" title="Mot entier seulement" onclick="searchOptToggle('ww')">Mot entier</button><button type="button" id="so-kw" title="Trouver des mots à chercher (IA ou sens)" onclick="kwToggle()">✨ Mots</button><button type="button" title="Aide de la recherche" onclick="searchHelpToggle()">?</button></div>
-    <div id="search-help" style="display:none"><b>mot1 mot2</b> : les deux mots · <b>mot1 | mot2</b> ou <b>mot1 OU mot2</b> : l'un ou l'autre · <b>-mot</b> ou <b>SAUF mot</b> : sans ce mot · <b>"expression exacte"</b> · <b>vac*</b> : commence par vac · <b>v?ndre</b> : une lettre quelconque · <b>/expr/</b> : expression régulière · <b>Aa</b> : majuscules et accents respectés.</div>
-    <div id="search-sum" style="display:none"></div>
-    <div id="kw-panel" style="display:none">
-      <div class="kw-title">Aide à la recherche</div>
-      <textarea id="kw-q" rows="2" oninput="kwRender()" placeholder="Votre question ou sujet (ex. : avons-nous déjà été voir un concert ?)"></textarea>
-      <div class="kw-act"><button type="button" id="kw-btn-ai" onclick="kwAsk()">✨ Demander à l'IA</button><button type="button" id="kw-btn-sem" onclick="kwSem()">Par le sens</button></div>
-      <div class="kw-note">Seule votre question est envoyée à l'IA, jamais vos messages.</div>
-      <div id="kw-err" class="kw-err" style="display:none"></div>
-      <div id="kw-chips" class="ai-chips"></div>
-      <div id="kw-offnote" class="kw-note" style="display:none"></div>
-      <div id="kw-sug"></div>
-      <div class="kw-add"><input id="kw-add" type="text" placeholder="Ajouter un mot ou une « expression »" onkeydown="if(event.key==='Enter')kwAddInput()"><button type="button" onclick="kwAddInput()">+</button></div>
-      <div class="kw-note">Les mots actifs s'écrivent dans le champ de recherche (<b>mot1 | mot2</b>). Cliquez un mot pour le mettre de côté.</div>
+    <button type="button" id="so-toggle" class="search-adv-btn" title="Options de recherche avancées" aria-label="Options de recherche avancées" aria-expanded="false" aria-controls="search-adv" onclick="searchAdvToggle()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--bg)"/><circle cx="15" cy="12" r="2" fill="var(--bg)"/><circle cx="8" cy="18" r="2" fill="var(--bg)"/></svg></button>
     </div>
-    <div class="sem-mode" id="sem-mode" style="display:none" role="group" aria-label="Type de recherche">
+    <div id="search-sum" style="display:none"></div>
+    <div id="search-adv" style="display:none">
+      <div class="sem-mode" id="sem-mode" style="display:none" role="group" aria-label="Type de recherche">
       <button type="button" id="sm-kw" class="on" onclick="semSetMode('kw')">Mots</button>
       <button type="button" id="sm-sem" onclick="semSetMode('sem')" title="Recherche par le sens (Entrée pour lancer)">Sens</button>
+    </div>
+      <div class="search-opts" id="search-opts"><button type="button" id="so-cs" title="Respecter les majuscules et les accents" onclick="searchOptToggle('cs')">Aa</button><button type="button" id="so-ww" title="Mot entier seulement" onclick="searchOptToggle('ww')">Mot entier</button><button type="button" title="Aide de la recherche" onclick="searchHelpToggle()">? Aide</button></div>
+      <div id="search-help" style="display:none"><b>mot1 mot2</b> : les deux mots · <b>mot1 | mot2</b> ou <b>mot1 OU mot2</b> : l'un ou l'autre · <b>-mot</b> ou <b>SAUF mot</b> : sans ce mot · <b>"expression exacte"</b> · <b>vac*</b> : commence par vac · <b>v?ndre</b> : une lettre quelconque · <b>/expr/</b> : expression régulière · <b>Aa</b> : majuscules et accents respectés.</div>
+      <div class="sa-title">Mots ciblés</div>
+      <div class="kw-add"><input id="kw-add" type="text" placeholder="Ajouter un mot ou une « expression »" onkeydown="if(event.key==='Enter')kwAddInput()"><button type="button" onclick="kwAddInput()">+</button></div>
+      <div id="kw-chips" class="ai-chips"></div>
+      <div id="kw-offnote" class="kw-note" style="display:none"></div>
+      <div class="kw-sem"><input id="kw-q" type="text" placeholder="Sujet (pour trouver des mots proches par le sens)" onkeydown="if(event.key==='Enter')kwSem()"><button type="button" id="kw-btn-sem" onclick="kwSem()">Par le sens</button></div>
+      <div id="kw-sug"></div>
+      <div class="kw-note">Les mots actifs s'écrivent dans le champ de recherche (<b>mot1 | mot2</b>) ; cliquez un mot pour le mettre de côté. Rien n'est envoyé à l'IA.</div>
     </div>
   </div>
 
@@ -1748,7 +1757,7 @@ function searchOptsUI(){
 }
 function searchOptToggle(k){
   searchOpts[k]=!searchOpts[k];try{localStorage.setItem('waav_searchopts',JSON.stringify(searchOpts));}catch(e){}
-  searchOptsUI();if(searchQuery)applySearch(searchQuery,true);
+  searchOptsUI();searchAdvBadge();if(searchQuery)applySearch(searchQuery,true);
 }
 searchOptsUI();
 function searchHelpToggle(){const e=document.getElementById('search-help');e.style.display=e.style.display==='none'?'block':'none';}
@@ -1839,11 +1848,9 @@ function stLooksCalc(q){
 }
 
 // ═══════════════════════════════════════════════════════════
-// AIDE À LA RECHERCHE (v2.4.3) — mots-clés par l'IA ou par le sens, dans la colonne de recherche
+// OPTIONS DE RECHERCHE AVANCÉES (v2.4.4) — mots ciblés, sans IA (la 2.4.3 passait par l'IA)
 // ═══════════════════════════════════════════════════════════
-const KW_SYS=`Tu aides à retrouver des passages dans une conversation WhatsApp informelle entre proches. À partir de la question, propose 10 à 20 mots-clés à chercher dans les messages. Ce sont des NOMS CONCRETS du thème (objets, lieux, personnes, activités, événements) et des synonymes simples, en langage de conversation, courts, au singulier ou sous forme de racine (« voyag » couvre voyage, voyager, voyagé). Pas de variantes de ponctuation, jamais de mot vide ni de verbe courant (être, aller, voir, faire, avoir, dire, prendre…), et ne reprends pas les mots de liaison de la question (déjà, nous, avons…). Exemple : question « avons-nous déjà été voir un concert ? » → ["concert","spectacle","festival","musique","groupe","chanteur","billet","place","salle","scène","live"]. Réponds uniquement par un tableau JSON de chaînes, sans commentaire.`;
-const KW_SYS_MORE=`Tu aides à retrouver des passages dans une conversation WhatsApp informelle entre proches. On te donne une question et des mots-clés déjà gardés. Propose UNIQUEMENT de nouveaux mots-clés du même thème (10 au maximum), absents de la liste : noms concrets (objets, lieux, personnes, activités, événements), synonymes simples, langage de conversation, mots courts ou racines. Pas de ponctuation, pas de mot vide, pas de verbe courant (être, aller, voir, faire, avoir, dire, prendre…). Réponds uniquement par un tableau JSON de chaînes, sans commentaire.`;
-let _kw={q:'',kws:[],cnt:{},sim:{},off:new Set(),seen:new Set(),nmsg:0,bk:'',semSug:undefined,semBusy:false,semErr:null,busy:false,ac:null,err:null,run:0};
+let _kw={kws:[],cnt:{},sim:{},off:new Set(),nmsg:0,bk:'',q:'',semSug:undefined,semBusy:false,semErr:null,run:0,owns:false};
 let _kwBaseKey='',_kwBaseArr=[],_kwApplyT=null,_searchStale=false;
 function kwBase(){   // messages de la période (participants masqués exclus), sans le filtre de recherche
   const base=selectedDays?calBase():(periodIndex[selectedPeriod]||periodIndex.all||[]);
@@ -1863,38 +1870,48 @@ function kwApply(now){
   clearTimeout(_kwApplyT);
   const run=()=>{
     const expr=kwExpr(),input=document.getElementById('search-input');
+    if(!expr&&!_kw.owns)return;          // ne jamais effacer une recherche saisie à la main
+    _kw.owns=!!expr;
+    if(typeof semMode!=='undefined'&&semMode==='sem')semSetMode('kw');
     input.value=expr;updateSearchClear();
-    if(expr===searchQuery)return;
+    if(expr===searchQuery){searchAdvBadge();return;}
     searchQuery=expr;computeFiltered();
     const lvl=expr?searchWarningLevel(filteredMsgs.length):null;
     if(lvl||viewMode!=='conv'){_searchStale=true;}
     else{_searchStale=false;if(rendered)renderMessages(true);}
+    searchAdvBadge();
   };
   if(now)run();else _kwApplyT=setTimeout(run,350);
 }
-function kwToggle(){
-  const p=document.getElementById('kw-panel'),open=p.style.display==='none';
-  p.style.display=open?'block':'none';document.getElementById('so-kw').classList.toggle('on',open);
-  if(open){const q=document.getElementById('kw-q');if(!q.value)q.value=_kw.q||document.getElementById('ai-input').value||'';kwRender();}
+function searchAdvBadge(){
+  const b=document.getElementById('so-toggle'),p=document.getElementById('search-adv');if(!b||!p)return;
+  const act=searchOpts.cs||searchOpts.ww||_kw.kws.length>0||(typeof semMode!=='undefined'&&semMode==='sem');
+  b.classList.toggle('on',p.style.display!=='none'||!!act);
+}
+function searchAdvToggle(force){
+  const p=document.getElementById('search-adv'),open=force!==undefined?force:p.style.display==='none';
+  p.style.display=open?'block':'none';document.getElementById('so-toggle').setAttribute('aria-expanded',String(open));
+  searchAdvBadge();if(open)kwRender();
+}
+function kwTitle(k){
+  const c=_kw.cnt[k];if(c===undefined)return '';const off=_kw.off.has(aiNorm(k)),pc=_kw.nmsg?Math.round(c/_kw.nmsg*100):0;
+  return (c?c.toLocaleString('fr-FR')+' message(s) sur la période ('+pc+' %)':'Aucun message ne contient ce mot sur la période')+(aiKwCommon(_kw,c)?' · mot très fréquent, peu discriminant':'')+' · cliquer pour '+(off?'le réactiver':'le mettre de côté');
 }
 function kwRender(){
-  const ch=document.getElementById('kw-chips');if(!ch)return;ch.innerHTML='';
+  const ch=document.getElementById('kw-chips');if(!ch)return;ch.innerHTML='';let common=0;
   _kw.kws.forEach((k,i)=>{
-    const nk=aiNorm(k),s=document.createElement('span');
-    s.className='ai-chip'+(_kw.cnt[k]===0?' zero':'')+(_kw.off.has(nk)?' off':'');s.dataset.k=k;s.title=aiKwChipTitle(_kw,k);
+    const nk=aiNorm(k),s=document.createElement('span'),cm=_kw.cnt[k]!==undefined&&aiKwCommon(_kw,_kw.cnt[k])&&!_kw.off.has(nk);if(cm)common++;
+    s.className='ai-chip'+(_kw.cnt[k]===0?' zero':'')+(_kw.off.has(nk)?' off':'')+(cm?' common':'');s.dataset.k=k;s.title=kwTitle(k);
     s.onclick=ev=>{if(ev.target.tagName!=='BUTTON')kwFlip(k);};
     s.appendChild(document.createTextNode(k));
     const cc=document.createElement('span');cc.className='cc';cc.textContent=_kw.cnt[k]===undefined?'…':_kw.cnt[k].toLocaleString('fr-FR');s.appendChild(cc);
     const x=document.createElement('button');x.type='button';x.textContent='×';x.title='Retirer';x.setAttribute('aria-label','Retirer '+k);x.onclick=()=>{_kw.kws.splice(i,1);kwRender();kwApply();};s.appendChild(x);
     ch.appendChild(s);
   });
-  const e=document.getElementById('kw-err');e.style.display=_kw.err?'':'none';e.textContent=_kw.err||'';
-  const n=_kw.kws.filter(k=>_kw.off.has(aiNorm(k))).length,o=document.getElementById('kw-offnote');
-  o.style.display=n?'':'none';o.textContent=n?n+' mot'+(n>1?'s':'')+' très fréquent'+(n>1?'s':'')+' mis de côté (grisé'+(n>1?'s':'')+', plus de '+Math.round(AI_KWTH.pct*100)+' % des messages) : non cherché'+(n>1?'s':'')+'. Cliquez dessus pour '+(n>1?'les':'le')+' réactiver.':'';
-  const q=document.getElementById('kw-q').value.trim(),more=_kw.kws.length>0&&q===_kw.q,ba=document.getElementById('kw-btn-ai');
-  ba.textContent=_kw.busy?'L\'IA cherche…':(more?'✨ Compléter avec l\'IA':'✨ Demander à l\'IA');ba.disabled=_kw.busy;
-  const sb=document.getElementById('kw-btn-sem'),ok=semReady();sb.disabled=!ok||_kw.semBusy;sb.title=ok?'Mots trouvés dans les passages de votre conversation proches du sujet':'Recherche par le sens non activée (réglages ⚙)';
-  kwSug();
+  const o=document.getElementById('kw-offnote');o.style.display=common?'':'none';
+  o.textContent=common?common+' mot'+(common>1?'s':'')+' très fréquent'+(common>1?'s':'')+' (plus de '+Math.round(AI_KWTH.pct*100)+' % des messages, bordure orange) : peu utile'+(common>1?'s':'')+' pour cibler. Cliquez dessus pour '+(common>1?'les':'le')+' mettre de côté.':'';
+  const sb=document.getElementById('kw-btn-sem'),ok=semReady();sb.disabled=_kw.semBusy;sb.title=ok?'Mots trouvés dans les passages de votre conversation proches du sujet (calcul local, rien n\'est envoyé)':'Recherche par le sens non activée (réglages ⚙)';
+  kwSug();searchAdvBadge();
 }
 function kwSug(){
   const box=document.getElementById('kw-sug');if(!box)return;box.innerHTML='';
@@ -1908,11 +1925,11 @@ function kwSug(){
   for(const k of _kw.kws)for(const [w,c] of (_kw.sim[k]||[])){if(have.has(w)||seen.has(w))continue;seen.add(w);sim.push([w,c]);}
   if(sim.length)row('Fautes de frappe possibles :',sim,'Forme proche, plus rare, trouvée dans vos messages : ajouter');
 }
-function kwFlip(k){const nk=aiNorm(k);if(_kw.off.has(nk))_kw.off.delete(nk);else _kw.off.add(nk);_kw.seen.add(nk);kwRender();kwApply();}
+function kwFlip(k){const nk=aiNorm(k);if(_kw.off.has(nk))_kw.off.delete(nk);else _kw.off.add(nk);kwRender();kwApply();}
 function kwAdd(w){
   w=String(w||'').trim();if(!w)return;
   if(_kw.kws.length>=30){showToast('30 mots-clés au maximum');return;}
-  _kw.seen.add(aiNorm(w));if(!_kw.kws.some(k=>aiNorm(k)===aiNorm(w)))_kw.kws.push(w);
+  if(!_kw.kws.some(k=>aiNorm(k)===aiNorm(w)))_kw.kws.push(w);
   kwRender();kwEnrich();
 }
 function kwAddInput(){const i=document.getElementById('kw-add');kwAdd(i.value);i.value='';}
@@ -1924,39 +1941,22 @@ async function kwEnrich(){
     if(_kw.cnt[k]===undefined){
       _kw.cnt[k]=await kwCount(k,base);
       if(!_kw.nmsg)_kw.nmsg=base.reduce((a,m)=>a+(m.isDup?0:1),0);
-      const nk=aiNorm(k);if(!_kw.seen.has(nk)){_kw.seen.add(nk);if(aiKwCommon(_kw,_kw.cnt[k]))_kw.off.add(nk);}
       kwRender();
     }
     if(_kw.sim[k]===undefined){_kw.sim[k]=await aiSimilarWords(k,base);kwRender();}
   }
   if(run===_kw.run)kwApply(true);
 }
-async function kwAsk(){
-  if(_kw.busy)return;
-  const q=document.getElementById('kw-q').value.trim();if(!q){showToast('Saisissez une question ou un sujet');return;}
-  if(!aiCfg.on){showToast('IA désactivée — à activer dans les réglages');return;}
-  if(aiCfg.provider!=='ollama'&&!_aiKeyMem){showToast('Clé d\'API manquante — voir les réglages');return;}
-  const more=_kw.kws.length>0&&q===_kw.q;
-  _kw.q=q;_kw.busy=true;_kw.err=null;_kw.ac=new AbortController();kwRender();
-  try{
-    const r=await aiCallRetry(more?KW_SYS_MORE:KW_SYS,more?'Question : '+q+'\nMots déjà gardés : '+JSON.stringify(_kw.kws):'Question : '+q,_kw.ac.signal,()=>{});
-    aiUsageAdd(r.tokens);
-    const add=aiCleanKw(aiParseKw(r.text),more?_kw.kws:[]);
-    if(!more){_kw.kws=add;_kw.cnt={};_kw.sim={};_kw.off=new Set();_kw.seen=new Set();_kw.nmsg=0;_kw.semSug=undefined;}
-    else{const n=Math.min(add.length,30-_kw.kws.length);add.slice(0,n).forEach(w=>_kw.kws.push(w));if(!n)_kw.err='L\'IA n\'a proposé aucun nouveau mot utile.';}
-    if(!_kw.kws.length)_kw.err='Aucun mot-clé exploitable dans la réponse de l\'IA : ajoutez-les à la main.';
-  }catch(e){_kw.err=e.name==='AbortError'?'Demande annulée.':e.message;}
-  _kw.busy=false;_kw.ac=null;kwRender();kwEnrich();
-}
 async function kwSem(){
   if(_kw.semBusy)return;
   if(!semReady()){showToast('Recherche par le sens non prête : activez-la et indexez l\'archive dans les réglages ⚙');return;}
-  const q=document.getElementById('kw-q').value.trim();if(!q){showToast('Saisissez une question ou un sujet');return;}
+  const q=document.getElementById('kw-q').value.trim();if(!q){showToast('Saisissez un sujet (ex. : concert)');return;}
   _kw.q=q;_kw.semBusy=true;_kw.semErr=null;kwRender();
   try{const base=kwBase(),wins=await semQueryWins(q,base,base);await aiVocab(base);_kw.semSug=aiAssocWords(_kw,wins,base);}
   catch(e){_kw.semErr=e.message;}
   _kw.semBusy=false;kwRender();
 }
+setTimeout(searchAdvBadge,0);
 function computeFiltered(){
   const base=selectedDays?calBase():(periodIndex[selectedPeriod]||periodIndex.all||[]);
   if(!searchQuery&&!mutedSenders.size){
@@ -2940,6 +2940,7 @@ async function applySearch(v,preserve){
     const input=document.getElementById('search-input');
     const prev=searchQuery;
     {const sm0=v?stMatcher(v):null;if(sm0&&sm0.err){showToast('Recherche invalide : '+sm0.err);return;}}
+    _kw.owns=false;
     if(/^r\s*&\s*r$/i.test(v))startEasterEgg();
     searchQuery=v;
     computeFiltered();
@@ -3263,7 +3264,7 @@ async function exportSQLite(){
 // Jamais concernés : base IndexedDB 'wa_archive' (versions 1.8 → 1.9.x) et clés 'waav_*' (réglages)
 // Une page ne peut voir que le stockage de SON origine : voir « Stockage lié à » dans ⚙ Réglages.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION='2.4.3';
+const APP_VERSION='2.4.4';
 // ═══════════════════════════════════════════════════════════
 // IA (v2.4.0) — optionnelle, désactivée par défaut
 // ═══════════════════════════════════════════════════════════
