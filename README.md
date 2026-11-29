@@ -98,8 +98,8 @@ L'historique du développement (versions, demandes, choix techniques, fonctionna
 - **v2.4.1** ✅ : aide aux mots-clés plus pertinente (nettoyage, mots fréquents grisés, « Compléter avec l'IA », suggestions par le thème et par le sens)
 - **v2.4.2** ✅ (version de repli) : recherche avancée sans IA (casse, mot entier, jokers, ET / OU / SAUF, expressions, regex), onglet Statistiques (qui lance la discussion, temps de réponse, activité par heure, comptage par personne), orientation des questions de calcul
 - **v2.4.3** ✅ (version de repli) : l'aide aux mots-clés (IA ou sens) passe dans la recherche (bouton « ✨ Mots ») ; l'espace IA envoie « Extraits de ma sélection » (messages de la recherche avec leur contexte)
-- **v2.4.4** ✅ : plus d'IA dans la recherche ; bouton d'options avancées à droite du champ (Mots / Sens, Aa, mot entier, aide, mots ciblés) ; les résultats restent envoyables à l'IA
-- **v2.4.5** (à venir) : statistiques personnalisées par formulaire
+- **v2.4.4** ✅ (version de repli) : plus d'IA dans la recherche ; bouton d'options avancées à droite du champ (Mots / Sens, Aa, mot entier, aide, mots ciblés) ; les résultats restent envoyables à l'IA
+- **v2.4.5** ✅ : statistiques personnalisées par formulaire (mesure, filtre, regroupement, croisement, affichage barres / tableau / courbe), export / import, repli automatique des options de recherche en mode IA
 - Ensuite : validation de la recherche par le sens sur tous les systèmes, marque-pages, affichage des médias, synchronisation MySQL (API PHP)
 
 ---

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WAAV — WhatsApp Archive Viewer v2.4.4
+  WAAV — WhatsApp Archive Viewer v2.4.5
   Copyright (C) 2026 R&R (Régori & Rabrielle)
 
   Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier
@@ -19,7 +19,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAAV v2.4.4</title>
+<title>WAAV v2.4.5</title>
 <script>(function(){try{var p=localStorage.getItem('waav_theme')||'dark';var l=p==='light'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');document.documentElement.setAttribute('data-font',localStorage.getItem('waav_font')==='system'?'system':'jakarta');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 /* ── POLICES INTÉGRÉES (v2.1.0) — aucun chargement externe ── */
@@ -59,7 +59,7 @@ body{font-family:var(--font-main);background:var(--bg);color:var(--text);height:
 /* ── SIDEBAR TOGGLE ── */
 #sidebar{
   width:310px;min-width:310px;background:var(--bg2);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;z-index:20;overflow:hidden;
+  display:flex;flex-direction:column;z-index:20;overflow-x:hidden;overflow-y:auto;
   transition:width .28s cubic-bezier(.4,0,.2,1), min-width .28s cubic-bezier(.4,0,.2,1);
   flex-shrink:0;
 }
@@ -482,7 +482,8 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 .ai-switch input:focus-visible+.sw{outline:2px solid var(--green);outline-offset:2px;}
 .ai-scope select{background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.7rem;padding:3px 6px;}
 .ai-chip .cc{color:var(--text3);font-size:.68rem;margin-left:2px;}
-.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} .search-row{display:flex;gap:6px;align-items:stretch;} .search-row .search-inner{flex:1;min-width:0;} .search-adv-btn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);border-radius:10px;cursor:pointer;padding:0;} .search-adv-btn:hover{color:var(--text);} .search-adv-btn.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);} #search-adv{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #search-adv .sem-mode{margin-top:0;} #search-adv .search-opts{margin-top:8px;} .sa-title{font-size:.68rem;font-weight:700;color:var(--green);margin:10px 0 4px;} .kw-sem{display:flex;gap:5px;margin-top:6px;} .kw-sem input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .kw-sem button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-sem button:disabled{opacity:.45;cursor:default;} .ai-chip.common{border-color:#d9a441;}
+.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} .search-row{display:flex;gap:6px;align-items:stretch;} .search-row .search-inner{flex:1;min-width:0;} .search-adv-btn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);border-radius:10px;cursor:pointer;padding:0;} .search-adv-btn:hover{color:var(--text);} .search-adv-btn.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);} .st-tools{float:right;display:flex;gap:4px;} .st-tools button{border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:6px;padding:0 6px;font-size:.72rem;cursor:pointer;} .st-tools button:hover{color:var(--text);} .st-desc{font-size:.68rem;color:var(--text3);margin:-4px 0 6px;} .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0;} .st-form label{display:flex;flex-direction:column;gap:3px;font-size:.68rem;color:var(--text2);} .st-form input,.st-form select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 6px;font-family:inherit;font-size:.74rem;} .st-line{width:100%;height:auto;margin-top:6px;} .st-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);margin-top:4px;} .st-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;} .st-edit{border-color:var(--green-dim);}
+ #search-adv{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #search-adv .sem-mode{margin-top:0;} #search-adv .search-opts{margin-top:8px;} .sa-title{font-size:.68rem;font-weight:700;color:var(--green);margin:10px 0 4px;} .kw-sem{display:flex;gap:5px;margin-top:6px;} .kw-sem input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .kw-sem button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-sem button:disabled{opacity:.45;cursor:default;} .ai-chip.common{border-color:#d9a441;}
  #kw-panel{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #kw-panel .kw-title{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:5px;} #kw-panel textarea{width:100%;box-sizing:border-box;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.72rem;} .kw-act{display:flex;gap:5px;margin:5px 0;flex-wrap:wrap;} .kw-act button,.kw-add button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-act button:disabled{opacity:.45;cursor:default;} .kw-note{font-size:.64rem;color:var(--text3);margin:4px 0;line-height:1.4;} .kw-err{font-size:.68rem;color:#ff8a80;margin:4px 0;} .kw-add{display:flex;gap:5px;margin-top:6px;} .kw-add input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .ai-ctxl{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--text2);cursor:pointer;}
  .st-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);flex-shrink:0;} .st-card h3{margin:0 0 8px;font-size:.9rem;color:var(--green);} .st-sub{margin:10px 0 3px;font-size:.72rem;font-weight:700;color:var(--text2);} .st-row{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;font-size:.74rem;margin:3px 0;color:var(--text);} .st-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .st-row>span:last-child{text-align:right;color:var(--text2);} .st-bar{height:9px;border-radius:5px;background:var(--green-dim);} .st-table{border-collapse:collapse;font-size:.74rem;width:100%;color:var(--text);} .st-table td,.st-table th{padding:3px 8px;border-bottom:1px solid var(--border);text-align:right;} .st-table td:first-child,.st-table th:first-child{text-align:left;} .st-note{font-size:.72rem;color:var(--text2);margin:4px 0;} .st-note select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:inherit;} .st-q{display:flex;gap:6px;} .st-q input{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.74rem;} .st-q button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:4px 10px;font-family:inherit;cursor:pointer;}
 .ai-sugrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;font-size:.7rem;color:var(--text3);}
@@ -553,7 +554,15 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     </div>
     <div class="changelog-body">
       <div class="cl-version current">
-        <div class="cl-ver-label">v2.4.4 <span>recherche sans IA, options avancées</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-ver-label">v2.4.5 <span>statistiques personnalisées</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-items">
+          <div class="cl-item">« Mes statistiques » : créer ses propres cartes par formulaire (mesure, filtre de recherche, regroupement, croisement, valeur, affichage barres / tableau / courbe), avec aperçu, modèles, modification, duplication, déplacement, suppression, export / import en fichier</div>
+          <div class="cl-item">« ➕ Aux statistiques » sous la recherche : crée une carte (par mois et par participant) à partir de la recherche en cours</div>
+          <div class="cl-item">Les options de recherche se replient automatiquement en ouvrant l'espace IA ; le panneau de gauche défile si son contenu dépasse la hauteur de l'écran</div>
+        </div>
+      </div>
+      <div class="cl-version">
+        <div class="cl-ver-label">v2.4.4 <span>recherche sans IA, options avancées</span></div>
         <div class="cl-items">
           <div class="cl-item">Plus aucune IA dans la recherche : le panneau « ✨ Mots » (demander / compléter avec l'IA) est supprimé</div>
           <div class="cl-item">Nouveau bouton d'options à droite du champ de recherche : type Mots / Sens, « Aa », « Mot entier », aide de la syntaxe et « mots ciblés » (pastilles avec nombre de messages, mots très fréquents signalés, fautes de frappe, mots proches par le sens)</div>
@@ -900,7 +909,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <div class="help-item"><b>Pourquoi WAAV découpe.</b> Une IA ne peut lire qu'une quantité limitée de texte à la fois (sa « fenêtre de contexte », comme la taille d'une table de travail). Si la sélection est trop longue, WAAV procède comme pour relire un livre : <b>1.</b> il découpe les messages en parties ; <b>2.</b> il fait résumer chaque partie séparément ; <b>3.</b> il rassemble ces petits résumés et les fait fusionner, par étapes s'il y en a beaucoup, jusqu'à obtenir une seule réponse. Plus la période est longue, plus le résultat final est général : pour du détail, choisissez une période plus courte.</div>
         <div class="help-item"><b>Limites de vitesse.</b> Certains services, surtout leurs offres gratuites, limitent le nombre de requêtes ou de jetons par minute. WAAV espace donc ses envois et patiente automatiquement (un compte à rebours s'affiche) : une très longue période peut prendre plusieurs minutes. En cas d'échec, les résumés déjà obtenus sont conservés : le bouton « ↻ Reprendre » continue là où ça s'est arrêté, sans tout refaire. « ⏹ Annuler » interrompt la demande. Pendant l'attente, la bulle de réponse affiche l'étape en cours, une barre de progression, le temps écoulé et une estimation du temps restant (approximative, elle s'affine au fil des étapes).</div>
         <div class="help-item"><b>Recherche par le sens (option).</b> Dans ⚙ Réglages → « Recherche par le sens », vous pouvez activer une recherche qui trouve des messages par leur <b>sens</b>, pas seulement par leurs mots : « voyage » peut trouver « on part en vacances ». Principe : un petit modèle transforme chaque groupe d'environ 5 messages en une « empreinte » numérique ; chercher revient à comparer l'empreinte de votre phrase à toutes les autres. Étapes : <b>1.</b> « Activer… » : une fenêtre indique exactement ce qui est téléchargé (le moteur transformers.js depuis cdn.jsdelivr.net et le modèle depuis huggingface.co, avec leurs tailles) ; aucun message n'est envoyé ; <b>2.</b> « Tester le modèle » : vérifie que tout fonctionne et estime la durée de l'indexation sur votre ordinateur ; <b>3.</b> « Indexer » : calcule les empreintes de l'archive (de quelques minutes à plusieurs heures, avec pause et reprise ; l'index est enregistré dans une base séparée et à refaire seulement si l'archive change). Ensuite : la zone de recherche propose « Mots | Sens » (Entrée lance la recherche par le sens, résultats classés avec un pourcentage de proximité, dans la période et les participants sélectionnés, sans IA de langage), et la Recherche ciblée peut utiliser « Sens » ou « Les deux » comme source de passages. Limites : le classement est approximatif et ne permet pas de compter (« combien de fois ? » reste le rôle des mots-clés) ; la qualité dépend du modèle ; l'indexation de très grosses archives est longue sur un ordinateur ancien.</div>
-        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Par le sens » propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis « Extraits de ma sélection » dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
+        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Statistiques personnalisées (2.4.5).</b> Dans l'onglet « 📊 Stats », « Mes statistiques » permet de créer ses propres cartes sans code : choisissez une mesure (messages, mots, caractères, messages avec « ? », avec lien, avec média, débuts de discussion), un filtre facultatif (même syntaxe que la recherche : jokers, OU, -sans, « expression »), un regroupement (participant, année, mois, jour de la semaine, heure), un croisement facultatif, une valeur (nombre, % du total, moyenne par jour) et un affichage (barres, tableau, courbe). L'aperçu se met à jour pendant la saisie ; des modèles sont proposés. Chaque carte peut être modifiée, dupliquée, déplacée ou supprimée. Les cartes sont enregistrées dans ce navigateur : « Exporter » / « Importer » les sauvegarde dans un fichier. Depuis la recherche, « ➕ Aux statistiques » crée une carte à partir de la recherche en cours.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Par le sens » propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis « Extraits de ma sélection » dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
         <div class="help-item"><b>Suspendre et reprendre.</b> Pour une très grosse demande, « ⏸ Suspendre » termine l'étape en cours puis s'arrête. Chaque étape terminée est enregistrée dans le navigateur au fur et à mesure : si vous éteignez l'ordinateur, fermez l'onglet ou manquez de quota, seule l'étape en cours est perdue. Au retour, une carte « Demande en pause » affiche l'avancement, avec « ↻ Reprendre » (qui ne refait pas ce qui est fait), « Exporter l'état » et « Supprimer la demande ». WAAV ne travaille que page ouverte : suspendre n'exécute rien en arrière-plan. Une seule demande en pause à la fois. « Exporter l'état » enregistre la demande (parties et résultats déjà obtenus) dans un zip, que « Importer un état » peut recharger plus tard, y compris sur un autre ordinateur.</div>
         <div class="help-item"><b>Réglages avancés.</b> « Fenêtre de contexte » : taille maximale lisible par le modèle (elle détermine la taille des parties). « Quota mensuel de référence » : simple repère pour la jauge (par exemple l'offre gratuite d'un service). « Limite de jetons par minute » et « Délai minimal entre requêtes » : pour respecter les limites du service. Ces valeurs sont des repères modifiables, à ajuster selon votre modèle.</div>
         <div class="help-item"><b>Recherche.</b> La zone de recherche se trouve maintenant sous la période et les participants. Elle continue de filtrer les messages affichés, et donc aussi ceux que l'IA reçoit.</div>
@@ -979,7 +988,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <h3>✨ Crédits</h3>
         <div class="help-item">Concept original : <span class="rr-link" onclick="startEasterEgg()" title="…">R&amp;R</span> (Régori &amp; Rabrielle)</div>
         <div class="help-item">Développement : Claude (Anthropic)</div>
-        <div class="help-item">WAAV v2.4.4 — WhatsApp Archive Viewer</div>
+        <div class="help-item">WAAV v2.4.5 — WhatsApp Archive Viewer</div>
       </div>
 
     </div>
@@ -1170,7 +1179,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <h1>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" onclick="openHelp()" style="cursor:pointer;flex-shrink:0;" title="Aide à l'utilisation"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       WAAV
-      <span class="version-badge" onclick="openChangelog()">v2.4.4</span>
+      <span class="version-badge" onclick="openChangelog()">v2.4.5</span>
       <button class="settings-btn" type="button" onclick="openSettings()" title="Réglages" aria-label="Réglages">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -1765,7 +1774,7 @@ function searchSumUpdate(){
   const e=document.getElementById('search-sum');if(!e)return;
   if(!searchQuery){e.style.display='none';return;}
   e.style.display='flex';
-  e.innerHTML='<span>'+filteredMsgs.length.toLocaleString('fr-FR')+' message'+(filteredMsgs.length>1?'s':'')+' trouvé'+(filteredMsgs.length>1?'s':'')+'</span><button type="button" onclick="setViewMode(\'ai\')">✨ Analyser avec l\'IA</button><button type="button" onclick="setViewMode(\'stats\')">📊 Statistiques</button>';
+  e.innerHTML='<span>'+filteredMsgs.length.toLocaleString('fr-FR')+' message'+(filteredMsgs.length>1?'s':'')+' trouvé'+(filteredMsgs.length>1?'s':'')+'</span><button type="button" onclick="setViewMode(\'ai\')">✨ Analyser avec l\'IA</button><button type="button" onclick="setViewMode(\'stats\')">📊 Statistiques</button><button type="button" onclick="stFromSearch()" title="Crée une statistique à partir de cette recherche (par mois et par participant)">➕ Aux statistiques</button>';
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1830,6 +1839,7 @@ function stRender(){
     h+='<div class="st-card"><h3>Mots et expressions par personne</h3><div class="st-q"><input id="st-q" type="text" placeholder="Mot, jokers, \&quot;expression\&quot;, OU, -sans… (voir ? sous la recherche)" onkeydown="if(event.key===\'Enter\')stCount()"><button type="button" onclick="stCount()">Compter</button></div><div id="st-qout"></div></div>';
     body.innerHTML=h;
     const q=document.getElementById('st-q');if(q&&searchQuery){q.value=searchQuery;stCount();}
+    stCustomRender();
   },20);
 }
 function stCount(){
@@ -1840,6 +1850,184 @@ function stCount(){
   for(const m of msgs){if(sm.fn(m)){n++;per[m.sender]=(per[m.sender]||0)+1;const y=m.date.getFullYear();yr[y]=(yr[y]||0)+1;}}
   out.innerHTML='<div class="st-note"><b>'+stFmt(n)+'</b> message'+(n>1?'s':'')+' sur '+stFmt(msgs.length)+' ('+(msgs.length?(n/msgs.length*100).toFixed(1).replace('.',','):'0')+' %)</div>'+stRows(per,n)
     +(n?'<table class="st-table"><tr>'+Object.keys(yr).sort().map(y=>'<th>'+y+'</th>').join('')+'</tr><tr>'+Object.keys(yr).sort().map(y=>'<td>'+stFmt(yr[y])+'</td>').join('')+'</tr></table>':'');
+}
+
+// ═══════════════════════════════════════════════════════════
+// STATISTIQUES PERSONNALISÉES (v2.4.5) — cartes définies par formulaire, enregistrées dans le navigateur
+// ═══════════════════════════════════════════════════════════
+let _stDefs=[];try{_stDefs=JSON.parse(localStorage.getItem('waav_stats_custom')||'[]');if(!Array.isArray(_stDefs))_stDefs=[];}catch(e){_stDefs=[];}
+let _stEdit=null,_stPrevT=null,_stCache={},_stScrollLast=false;
+const ST_MEAS={messages:'Messages',words:'Mots',chars:'Caractères',questions:'Messages avec « ? »',links:'Messages avec un lien',media:'Messages avec média',starts:'Débuts de discussion'};
+const ST_DIMS={sender:'Participant',year:'Année',month:'Mois',weekday:'Jour de la semaine',hour:'Heure'};
+const ST_VALS={count:'Nombre',pct:'% du total',perday:'Moyenne par jour'};
+const ST_DISP={bars:'Barres',table:'Tableau',line:'Courbe'};
+const ST_WD=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const ST_TPL=[
+  {name:'Qui pose le plus de questions',measure:'questions',filter:'',group:'sender',cross:'',value:'count',display:'bars'},
+  {name:'Activité par jour de la semaine',measure:'messages',filter:'',group:'weekday',cross:'sender',value:'count',display:'table'},
+  {name:'Qui envoie le plus de liens',measure:'links',filter:'',group:'sender',cross:'',value:'count',display:'bars'},
+  {name:'Messages par mois et par personne',measure:'messages',filter:'',group:'month',cross:'sender',value:'count',display:'line'}];
+function stSaveDefs(){try{localStorage.setItem('waav_stats_custom',JSON.stringify(_stDefs));}catch(e){}}
+function stDimKey(d,m){
+  const dt=m.date;
+  if(d==='sender')return m.sender;
+  if(d==='year')return String(dt.getFullYear());
+  if(d==='month')return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');
+  if(d==='weekday')return ST_WD[(dt.getDay()+6)%7];
+  return String(dt.getHours()).padStart(2,'0')+' h';
+}
+function stFill(d,keys){
+  if(d==='hour')return Array.from({length:24},(_,i)=>String(i).padStart(2,'0')+' h');
+  if(d==='weekday')return ST_WD.slice();
+  if((d==='month'||d==='year')&&keys.length){
+    const s=keys.slice().sort(),out=[];let y=+s[0].split('-')[0],m=+(s[0].split('-')[1]||1);const ey=+s[s.length-1].split('-')[0],em=+(s[s.length-1].split('-')[1]||12);
+    if(d==='year'){for(let k=y;k<=ey;k++)out.push(String(k));return out;}
+    while(y<ey||(y===ey&&m<=em)){out.push(y+'-'+String(m).padStart(2,'0'));m++;if(m>12){m=1;y++;}}
+    return out;
+  }
+  return null;
+}
+function stCompute(def,msgs){
+  const sm=def.filter&&def.filter.trim()?stMatcher(def.filter):null;
+  if(sm&&sm.err)return {err:sm.err};
+  const gap=(def.gap||_stGap)*3600000,cell={},rt={},ct={},days=new Set();let grand=0,prev=null;
+  for(const m of msgs){
+    const t=+m.date,isStart=prev===null||t-prev>=gap;prev=t;
+    days.add(Math.floor((t-m.date.getTimezoneOffset()*60000)/864e5));
+    if(sm&&!sm.fn(m))continue;
+    let v=1;const tx=m.text||'';
+    switch(def.measure){
+      case 'words':v=(tx.match(/\S+/g)||[]).length;break;
+      case 'chars':v=tx.length;break;
+      case 'questions':v=tx.includes('?')?1:0;break;
+      case 'links':v=/https?:\/\/|www\./i.test(tx)?1:0;break;
+      case 'media':v=m.isMedia?1:0;break;
+      case 'starts':v=isStart?1:0;break;
+    }
+    if(!v)continue;
+    const r=stDimKey(def.group,m),c=def.cross?stDimKey(def.cross,m):'_';
+    (cell[r]||(cell[r]={}))[c]=(cell[r][c]||0)+v;rt[r]=(rt[r]||0)+v;ct[c]=(ct[c]||0)+v;grand+=v;
+  }
+  const order=(d,keys,tot)=>stFill(d,keys)||(d==='sender'?keys.sort((a,b)=>(tot[b]||0)-(tot[a]||0)):keys.sort());
+  return {rows:order(def.group,Object.keys(rt),rt),cols:def.cross?order(def.cross,Object.keys(ct),ct):null,cell:cell,rt:rt,ct:ct,grand:grand,nd:days.size};
+}
+function stVal(def,res){
+  const pct=def.value==='pct',pd=def.value==='perday';
+  return {conv:x=>pct?(res.grand?x/res.grand*100:0):(pd?(res.nd?x/res.nd:0):x),fmt:x=>pct?x.toFixed(1).replace('.',',')+' %':(pd?x.toFixed(2).replace('.',','):stFmt(x))};
+}
+function stBars(rows,vals,fmt){
+  const mx=Math.max(1e-9,...vals);
+  return rows.map((r,i)=>'<div class="st-row"><span title="'+stEsc(r)+'">'+stEsc(r)+'</span><span><div class="st-bar" style="width:'+Math.max(vals[i]>0?1:0,vals[i]/mx*100)+'%"></div></span><span>'+fmt(vals[i])+'</span></div>').join('');
+}
+function stLine(series,labels,fmt){
+  const W=600,H=170,pl=46,pr=10,pt=12,pb=22,n=labels.length,mx=Math.max(1e-9,...series.flatMap(s=>s.pts));
+  const X=i=>pl+(n<2?(W-pl-pr)/2:i*(W-pl-pr)/(n-1)),Y=v=>pt+(H-pt-pb)*(1-v/mx),cols=['var(--green)','#4aa3ff','#ff9f43','#e056fd','#f9ca24','#ff6b6b'];
+  let s='<svg class="st-line" viewBox="0 0 '+W+' '+H+'" role="img"><line x1="'+pl+'" y1="'+Y(0)+'" x2="'+(W-pr)+'" y2="'+Y(0)+'" style="stroke:var(--border)"/><line x1="'+pl+'" y1="'+Y(mx)+'" x2="'+(W-pr)+'" y2="'+Y(mx)+'" style="stroke:var(--border)" stroke-dasharray="3 3"/>'
+    +'<text x="2" y="'+(Y(mx)+3)+'" font-size="9" style="fill:var(--text2)">'+fmt(mx)+'</text><text x="2" y="'+(Y(0)+3)+'" font-size="9" style="fill:var(--text2)">0</text>';
+  [0,Math.floor((n-1)/2),n-1].filter((v,i,a)=>a.indexOf(v)===i&&labels[v]!==undefined).forEach(i=>{s+='<text x="'+X(i)+'" y="'+(H-6)+'" font-size="9" text-anchor="'+(i===0?'start':(i===n-1?'end':'middle'))+'" style="fill:var(--text2)">'+stEsc(labels[i])+'</text>';});
+  series.forEach((se,k)=>{s+='<polyline fill="none" stroke-width="1.8" style="stroke:'+cols[k%cols.length]+'" points="'+se.pts.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')+'"/>';});
+  s+='</svg>';
+  if(series.length>1)s+='<div class="st-legend">'+series.map((se,k)=>'<span><i style="background:'+cols[k%cols.length]+'"></i>'+stEsc(se.n)+'</span>').join('')+'</div>';
+  return s;
+}
+function stDefHtml(def,res){
+  if(res.err)return '<div class="st-note">Expression invalide : '+stEsc(res.err)+'</div>';
+  if(!res.grand)return '<div class="st-note">Aucun résultat pour cette définition.</div>';
+  const V=stVal(def,res),rows=res.rows,timey=['month','year','hour','weekday'].includes(def.group),total='<div class="st-note">Total : '+stFmt(res.grand)+' ('+ST_MEAS[def.measure].toLowerCase()+')'+(def.display==='line'&&!timey?' · la courbe demande un regroupement par temps : affichage en tableau':'')+'</div>';
+  if(!res.cols){
+    const vals=rows.map(r=>V.conv(res.rt[r]||0));
+    if(def.display==='line'&&timey)return stLine([{n:ST_MEAS[def.measure],pts:vals}],rows,V.fmt)+total;
+    if(def.display==='table'||def.display==='line')return '<table class="st-table"><tr><th>'+ST_DIMS[def.group]+'</th><th>Valeur</th></tr>'+rows.map((r,i)=>'<tr><td>'+stEsc(r)+'</td><td>'+V.fmt(vals[i])+'</td></tr>').join('')+'</table>'+total;
+    return stBars(rows.slice(0,60),vals.slice(0,60),V.fmt)+total;
+  }
+  const cols=res.cols;
+  if(def.display==='line'&&timey)return stLine(cols.map(c=>({n:c,pts:rows.map(r=>V.conv((res.cell[r]||{})[c]||0))})),rows,V.fmt)+total;
+  return '<table class="st-table"><tr><th></th>'+cols.map(c=>'<th>'+stEsc(c)+'</th>').join('')+'<th>Total</th></tr>'+rows.map(r=>'<tr><td>'+stEsc(r)+'</td>'+cols.map(c=>'<td>'+V.fmt(V.conv((res.cell[r]||{})[c]||0))+'</td>').join('')+'<td>'+V.fmt(V.conv(res.rt[r]||0))+'</td></tr>').join('')+'</table>'+total;
+}
+function stDescribe(d){
+  let s=ST_MEAS[d.measure]+' par '+ST_DIMS[d.group].toLowerCase()+(d.cross?' × '+ST_DIMS[d.cross].toLowerCase():'');
+  if(d.filter&&d.filter.trim())s+=' · contenant « '+d.filter.trim()+' »';
+  if(d.measure==='starts')s+=' · silence ≥ '+(d.gap||_stGap)+' h';
+  return s+' · '+ST_VALS[d.value].toLowerCase()+' · '+ST_DISP[d.display].toLowerCase();
+}
+function stCardHtml(d){
+  const key=JSON.stringify(d)+'|'+_stGap+'|'+_stMsgs.length+'|'+(_stMsgs.length?+_stMsgs[0].date+'|'+(+_stMsgs[_stMsgs.length-1].date):'');
+  const c=_stCache[d.id];if(c&&c.key===key)return c.html;
+  const html=stDefHtml(d,stCompute(d,_stMsgs));_stCache[d.id]={key:key,html:html};return html;
+}
+function stOpts(map,sel,empty){return (empty?'<option value="">'+empty+'</option>':'')+Object.keys(map).map(k=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+stEsc(map[k])+'</option>').join('');}
+function stEditorHtml(){
+  const d=_stEdit;
+  return '<div class="st-card st-edit" id="st-editor"><h3>'+(d.id?'Modifier la statistique':'Nouvelle statistique')+'</h3><div class="st-form">'
+   +'<label>Modèle<select id="stf-tpl" onchange="stApplyTpl(this.value)"><option value="">— choisir —</option>'+ST_TPL.map((x,i)=>'<option value="'+i+'">'+stEsc(x.name)+'</option>').join('')+'</select></label>'
+   +'<label>Nom<input id="stf-name" type="text" value="'+stEsc(d.name||'')+'" placeholder="(facultatif)" oninput="stFormChange()"></label>'
+   +'<label>Mesure<select id="stf-measure" onchange="stFormChange()">'+stOpts(ST_MEAS,d.measure)+'</select></label>'
+   +'<label>Ne compter que les messages contenant<input id="stf-filter" type="text" value="'+stEsc(d.filter||'')+'" placeholder="mot, jokers, OU, -sans… (facultatif)" oninput="stFormChange()"></label>'
+   +'<label id="stf-gapw" style="display:'+(d.measure==='starts'?'':'none')+'">Silence minimum (h)<select id="stf-gap" onchange="stFormChange()">'+[1,2,4,6,12,24].map(h=>'<option value="'+h+'"'+(h===(d.gap||_stGap)?' selected':'')+'>'+h+' h</option>').join('')+'</select></label>'
+   +'<label>Regrouper par<select id="stf-group" onchange="stFormChange()">'+stOpts(ST_DIMS,d.group)+'</select></label>'
+   +'<label>Croiser avec<select id="stf-cross" onchange="stFormChange()">'+stOpts(ST_DIMS,d.cross,'Aucun')+'</select></label>'
+   +'<label>Valeur<select id="stf-value" onchange="stFormChange()">'+stOpts(ST_VALS,d.value)+'</select></label>'
+   +'<label>Affichage<select id="stf-display" onchange="stFormChange()">'+stOpts(ST_DISP,d.display)+'</select></label></div>'
+   +'<div class="st-q"><button type="button" id="stf-save" onclick="stSave()">Enregistrer</button><button type="button" onclick="stCancel()">Annuler</button></div><div class="st-note">Courbe : regroupement par année, mois, jour de la semaine ou heure. Les statistiques portent sur la période affichée.</div><div id="stf-prev"></div></div>';
+}
+function stCustomRender(){
+  const body=document.getElementById('st-body');if(!body||!_stMsgs)return;
+  let box=document.getElementById('st-custom');if(!box){box=document.createElement('div');box.id='st-custom';box.style.cssText='display:flex;flex-direction:column;gap:14px;flex-shrink:0;';body.appendChild(box);}
+  let h='<div class="st-card"><h3>Mes statistiques</h3><div class="st-q"><button type="button" id="st-new" onclick="stNew()">+ Nouvelle statistique</button><button type="button" onclick="stExportDefs()">Exporter</button><button type="button" onclick="document.getElementById(\'st-imp\').click()">Importer</button><input id="st-imp" type="file" accept=".json,application/json" style="display:none" onchange="stImportDefs(this)"></div><div class="st-note">'+(_stDefs.length?stFmt(_stDefs.length)+' statistique'+(_stDefs.length>1?'s':'')+' enregistrée'+(_stDefs.length>1?'s':'')+' dans ce navigateur.':'Créez vos propres statistiques : elles sont enregistrées dans ce navigateur ; « Exporter » les sauvegarde dans un fichier.')+'</div></div>';
+  if(_stEdit)h+=stEditorHtml();
+  _stDefs.forEach((d,i)=>{h+='<div class="st-card" data-i="'+i+'"><h3>'+stEsc(d.name)+'<span class="st-tools"><button type="button" title="Modifier" onclick="stEditDef('+i+')">✎</button><button type="button" title="Dupliquer" onclick="stDupDef('+i+')">⧉</button><button type="button" title="Monter" onclick="stMove('+i+',-1)">↑</button><button type="button" title="Descendre" onclick="stMove('+i+',1)">↓</button><button type="button" title="Supprimer" onclick="stDelDef('+i+')">✕</button></span></h3><div class="st-desc">'+stEsc(stDescribe(d))+'</div>'+stCardHtml(d)+'</div>';});
+  box.innerHTML=h;
+  if(_stEdit){stPreview();}
+  if(_stScrollLast){_stScrollLast=false;const cs=box.querySelectorAll('.st-card[data-i]');if(cs.length)cs[cs.length-1].scrollIntoView({block:'nearest'});}
+}
+function stNew(){_stEdit={id:'',name:'',measure:'messages',filter:'',gap:_stGap,group:'sender',cross:'',value:'count',display:'bars'};stCustomRender();const e=document.getElementById('st-editor');if(e)e.scrollIntoView({block:'nearest'});}
+function stEditDef(i){_stEdit=JSON.parse(JSON.stringify(_stDefs[i]));stCustomRender();const e=document.getElementById('st-editor');if(e)e.scrollIntoView({block:'nearest'});}
+function stCancel(){_stEdit=null;stCustomRender();}
+function stApplyTpl(i){if(i==='')return;Object.assign(_stEdit,ST_TPL[+i],{id:_stEdit.id});stCustomRender();}
+function stFormRead(){
+  const g=id=>document.getElementById(id),d=_stEdit;
+  d.name=g('stf-name').value;d.measure=g('stf-measure').value;d.filter=g('stf-filter').value;d.gap=parseFloat(g('stf-gap').value)||4;
+  d.group=g('stf-group').value;d.cross=g('stf-cross').value;if(d.cross===d.group){d.cross='';g('stf-cross').value='';}
+  d.value=g('stf-value').value;d.display=g('stf-display').value;g('stf-gapw').style.display=d.measure==='starts'?'':'none';
+}
+function stFormChange(){if(!_stEdit)return;stFormRead();clearTimeout(_stPrevT);_stPrevT=setTimeout(stPreview,250);}
+function stPreview(){const e=document.getElementById('stf-prev');if(!e||!_stEdit||!_stMsgs)return;e.innerHTML=stDefHtml(_stEdit,stCompute(_stEdit,_stMsgs));}
+function stSave(){
+  if(!_stEdit)return;stFormRead();const d=JSON.parse(JSON.stringify(_stEdit));
+  if(!d.name.trim())d.name=stDescribe(d).slice(0,60);d.name=d.name.trim().slice(0,80);
+  if(d.measure!=='starts')delete d.gap;
+  if(d.id){const i=_stDefs.findIndex(x=>x.id===d.id);if(i>=0)_stDefs[i]=d;else _stDefs.push(d);}
+  else{d.id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);_stDefs.push(d);_stScrollLast=true;}
+  _stEdit=null;stSaveDefs();stCustomRender();
+}
+function stDupDef(i){const d=JSON.parse(JSON.stringify(_stDefs[i]));d.id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);d.name=(d.name+' (copie)').slice(0,80);_stDefs.splice(i+1,0,d);stSaveDefs();stCustomRender();}
+function stMove(i,dir){const j=i+dir;if(j<0||j>=_stDefs.length)return;const x=_stDefs[i];_stDefs[i]=_stDefs[j];_stDefs[j]=x;stSaveDefs();stCustomRender();}
+async function stDelDef(i){
+  const d=_stDefs[i];if(!d)return;
+  const ok=await askConfirm({title:'Supprimer cette statistique ?',okLabel:'Supprimer',html:'« '+stEsc(d.name)+' » sera supprimée de ce navigateur (pensez à « Exporter » pour la conserver).'});
+  if(!ok)return;_stDefs=_stDefs.filter(x=>x.id!==d.id);delete _stCache[d.id];stSaveDefs();stCustomRender();
+}
+function stFromSearch(){
+  if(!searchQuery)return;
+  const d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:('« '+searchQuery+' »').slice(0,80),measure:'messages',filter:searchQuery,group:'month',cross:'sender',value:'count',display:'line'};
+  _stDefs.push(d);stSaveDefs();_stScrollLast=true;showToast('Statistique ajoutée à « Mes statistiques »');
+  if(viewMode==='stats')stRender();else setViewMode('stats');
+}
+function stExportDefs(){
+  const blob=new Blob([JSON.stringify({waav:'statistiques',v:1,defs:_stDefs},null,1)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='waav-statistiques.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function stImportDefs(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(r.result),list=Array.isArray(j)?j:j.defs;if(!Array.isArray(list))throw new Error('format');let n=0;
+      for(const x of list){if(x&&ST_MEAS[x.measure]&&ST_DIMS[x.group]){_stDefs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)+n,name:String(x.name||'Statistique').slice(0,80),measure:x.measure,filter:String(x.filter||'').slice(0,300),gap:x.measure==='starts'&&x.gap?+x.gap:undefined,group:x.group,cross:ST_DIMS[x.cross]?x.cross:'',value:ST_VALS[x.value]?x.value:'count',display:ST_DISP[x.display]?x.display:'bars'});n++;}}
+      stSaveDefs();stCustomRender();showToast(n+' statistique'+(n>1?'s':'')+' importée'+(n>1?'s':''));
+    }catch(e){showToast('Fichier de statistiques invalide');}
+    inp.value='';
+  };
+  r.readAsText(f);
 }
 // ── Questions de calcul : orientées vers les statistiques (v2.4.2) ──
 function stLooksCalc(q){
@@ -3264,7 +3452,7 @@ async function exportSQLite(){
 // Jamais concernés : base IndexedDB 'wa_archive' (versions 1.8 → 1.9.x) et clés 'waav_*' (réglages)
 // Une page ne peut voir que le stockage de SON origine : voir « Stockage lié à » dans ⚙ Réglages.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION='2.4.4';
+const APP_VERSION='2.4.5';
 // ═══════════════════════════════════════════════════════════
 // IA (v2.4.0) — optionnelle, désactivée par défaut
 // ═══════════════════════════════════════════════════════════
@@ -3370,7 +3558,7 @@ function setViewMode(m){
   if(m===viewMode)return;
   const ma=document.getElementById('messages-area'),mn=document.getElementById('main');
   if(viewMode==='conv')_convScroll=ma.scrollTop;
-  viewMode=m;mn.classList.toggle('ai-mode',m==='ai');mn.classList.toggle('stats-mode',m==='stats');
+  viewMode=m;if(m==='ai')searchAdvToggle(false);mn.classList.toggle('ai-mode',m==='ai');mn.classList.toggle('stats-mode',m==='stats');
   document.getElementById('ai-side').style.display=m==='ai'?'':'none';
   document.getElementById('mode-ai').classList.toggle('on',m==='ai');document.getElementById('mode-conv').classList.toggle('on',m==='conv');
   const ms=document.getElementById('mode-stats');if(ms)ms.classList.toggle('on',m==='stats');
