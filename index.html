@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WAAV — WhatsApp Archive Viewer v2.4.5
+  WAAV — WhatsApp Archive Viewer v2.4.6
   Copyright (C) 2026 R&R (Régori & Rabrielle)
 
   Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier
@@ -19,7 +19,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAAV v2.4.5</title>
+<title>WAAV v2.4.6</title>
 <script>(function(){try{var p=localStorage.getItem('waav_theme')||'dark';var l=p==='light'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');document.documentElement.setAttribute('data-font',localStorage.getItem('waav_font')==='system'?'system':'jakarta');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 /* ── POLICES INTÉGRÉES (v2.1.0) — aucun chargement externe ── */
@@ -482,22 +482,23 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 .ai-switch input:focus-visible+.sw{outline:2px solid var(--green);outline-offset:2px;}
 .ai-scope select{background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.7rem;padding:3px 6px;}
 .ai-chip .cc{color:var(--text3);font-size:.68rem;margin-left:2px;}
-.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} .search-row{display:flex;gap:6px;align-items:stretch;} .search-row .search-inner{flex:1;min-width:0;} .search-adv-btn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);border-radius:10px;cursor:pointer;padding:0;} .search-adv-btn:hover{color:var(--text);} .search-adv-btn.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);} .st-tools{float:right;display:flex;gap:4px;} .st-tools button{border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:6px;padding:0 6px;font-size:.72rem;cursor:pointer;} .st-tools button:hover{color:var(--text);} .st-desc{font-size:.68rem;color:var(--text3);margin:-4px 0 6px;} .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0;} .st-form label{display:flex;flex-direction:column;gap:3px;font-size:.68rem;color:var(--text2);} .st-form input,.st-form select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 6px;font-family:inherit;font-size:.74rem;} .st-line{width:100%;height:auto;margin-top:6px;} .st-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);margin-top:4px;} .st-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;} .st-edit{border-color:var(--green-dim);}
+.ai-chip.zero{border-style:dashed;opacity:.75;} .ai-chip[data-k]{cursor:pointer;} .ai-chip.off{opacity:.45;border-style:dotted;background:transparent;text-decoration:line-through;} .search-opts{display:flex;gap:4px;margin-top:6px;} .search-opts button{flex:0 0 auto;border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:8px;padding:3px 8px;font-family:inherit;font-size:.7rem;font-weight:600;cursor:pointer;} .search-opts button.on{background:var(--green-glow);color:var(--green);border-color:var(--green-dim);} #search-help{margin-top:6px;font-size:.68rem;line-height:1.5;color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;} #search-sum{margin-top:6px;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);} #search-sum button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:2px 8px;font-family:inherit;font-size:.68rem;cursor:pointer;} #stats-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.stats-mode #stats-view{display:flex;} #main.stats-mode #messages-area,#main.stats-mode #empty-state{display:none !important;} #st-body{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;} .search-row{display:flex;gap:6px;align-items:stretch;} .search-row .search-inner{flex:1;min-width:0;} .search-adv-btn{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);border-radius:10px;cursor:pointer;padding:0;} .search-adv-btn:hover{color:var(--text);} .search-adv-btn.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);} .st-card[data-sid]>h3{cursor:pointer;user-select:none;} .st-card[data-sid]>h3::before{content:'▾';display:inline-block;margin-right:6px;color:var(--text3);transition:transform .15s;} .st-card.collapsed>h3::before{transform:rotate(-90deg);} .st-card.collapsed>*:not(h3){display:none !important;} .st-tpls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:.7rem;color:var(--text2);} .st-tpls .ai-chip{cursor:pointer;}
+ .st-tools{float:right;display:flex;gap:4px;} .st-tools button{border:1px solid var(--border);background:transparent;color:var(--text2);border-radius:6px;padding:0 6px;font-size:.72rem;cursor:pointer;} .st-tools button:hover{color:var(--text);} .st-desc{font-size:.68rem;color:var(--text3);margin:-4px 0 6px;} .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0;} .st-form label{display:flex;flex-direction:column;gap:3px;font-size:.68rem;color:var(--text2);} .st-form input,.st-form select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 6px;font-family:inherit;font-size:.74rem;} .st-line{width:100%;height:auto;margin-top:6px;} .st-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.7rem;color:var(--text2);margin-top:4px;} .st-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;} .st-edit{border-color:var(--green-dim);}
  #search-adv{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #search-adv .sem-mode{margin-top:0;} #search-adv .search-opts{margin-top:8px;} .sa-title{font-size:.68rem;font-weight:700;color:var(--green);margin:10px 0 4px;} .kw-sem{display:flex;gap:5px;margin-top:6px;} .kw-sem input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .kw-sem button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-sem button:disabled{opacity:.45;cursor:default;} .ai-chip.common{border-color:#d9a441;}
  #kw-panel{margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface);} #kw-panel .kw-title{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:5px;} #kw-panel textarea{width:100%;box-sizing:border-box;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.72rem;} .kw-act{display:flex;gap:5px;margin:5px 0;flex-wrap:wrap;} .kw-act button,.kw-add button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:3px 9px;font-family:inherit;font-size:.7rem;cursor:pointer;} .kw-act button:disabled{opacity:.45;cursor:default;} .kw-note{font-size:.64rem;color:var(--text3);margin:4px 0;line-height:1.4;} .kw-err{font-size:.68rem;color:#ff8a80;margin:4px 0;} .kw-add{display:flex;gap:5px;margin-top:6px;} .kw-add input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.72rem;} .ai-ctxl{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--text2);cursor:pointer;}
  .st-card{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);flex-shrink:0;} .st-card h3{margin:0 0 8px;font-size:.9rem;color:var(--green);} .st-sub{margin:10px 0 3px;font-size:.72rem;font-weight:700;color:var(--text2);} .st-row{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;font-size:.74rem;margin:3px 0;color:var(--text);} .st-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .st-row>span:last-child{text-align:right;color:var(--text2);} .st-bar{height:9px;border-radius:5px;background:var(--green-dim);} .st-table{border-collapse:collapse;font-size:.74rem;width:100%;color:var(--text);} .st-table td,.st-table th{padding:3px 8px;border-bottom:1px solid var(--border);text-align:right;} .st-table td:first-child,.st-table th:first-child{text-align:left;} .st-note{font-size:.72rem;color:var(--text2);margin:4px 0;} .st-note select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:inherit;} .st-q{display:flex;gap:6px;} .st-q input{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.74rem;} .st-q button{border:1px solid var(--green-dim);background:var(--green-glow);color:var(--green);border-radius:8px;padding:4px 10px;font-family:inherit;cursor:pointer;}
 .ai-sugrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;font-size:.7rem;color:var(--text3);}
 .ai-chip.sug{background:transparent;border-style:dashed;cursor:pointer;color:var(--text2);padding:2px 9px;font-family:inherit;}
 .ai-chip.sug:hover{background:var(--green-glow);}
-#sem-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:997;backdrop-filter:blur(4px);}
-#sem-modal.show{display:flex;}
 .sem-mode{display:flex;gap:4px;margin-top:6px;}
 .sem-mode button{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:3px 6px;color:var(--text2);font-family:inherit;font-size:.7rem;cursor:pointer;}
 .sem-mode button.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);font-weight:600;}
+#sem-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.semres-mode #sem-view{display:flex;} #main.semres-mode #messages-area,#main.semres-mode #empty-state{display:none !important;} #sem-list{overflow:auto;padding:14px 18px;flex:1;min-height:0;} .sem-seg{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:.72rem;color:var(--text2);} .sem-seg button,.sem-more{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:2px 9px;color:var(--text2);font-family:inherit;font-size:.7rem;cursor:pointer;} .sem-seg button.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);font-weight:600;} .sem-more{display:block;margin:10px auto;padding:5px 16px;}
 .sem-item{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:8px 12px;margin:8px 0;}
 .sem-item-h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.72rem;color:var(--text3);margin-bottom:4px;}
 .sem-item-h b{color:var(--green);}
 .sem-item-t{font-size:.78rem;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;color:var(--text);}
+.sem-item-h button{flex:0 0 auto;} .sem-item-h>span{flex:1;min-width:0;}
 .sem-item button{background:none;border:1px solid var(--green-dim);border-radius:10px;color:var(--green);font-family:inherit;font-size:.68rem;padding:2px 9px;cursor:pointer;}
 /* ── Calendrier (v2.4.0) ── */
 #cal-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 12px;color:var(--text);font-family:inherit;font-size:.74rem;cursor:pointer;text-align:left;}
@@ -554,7 +555,16 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     </div>
     <div class="changelog-body">
       <div class="cl-version current">
-        <div class="cl-ver-label">v2.4.5 <span>statistiques personnalisées</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-ver-label">v2.4.6 <span>une seule sélection pour Conversations, IA et Stats</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-items">
+          <div class="cl-item">La recherche par le sens s'affiche dans le panneau de droite (plus de fenêtre) : passages en ordre chronologique ou par pertinence, boutons − / + pour le nombre de passages</div>
+          <div class="cl-item">La recherche de gauche (mots ou sens) définit la sélection pour Conversations, Stats (les silences et les réponses restent repérés dans toute la période) et IA ; l'interrupteur « Extraits de ma sélection » disparaît</div>
+          <div class="cl-item">Stats : cartes repliables en cliquant sur le titre (état mémorisé, « Tout replier / Tout déplier »)</div>
+          <div class="cl-item">Stats : « Mes modèles » : enregistrer une carte ou le formulaire comme modèle, avec des {variables} dans le filtre (valeur demandée à chaque utilisation) ; modèles inclus dans Exporter / Importer</div>
+        </div>
+      </div>
+      <div class="cl-version">
+        <div class="cl-ver-label">v2.4.5 <span>statistiques personnalisées</span></div>
         <div class="cl-items">
           <div class="cl-item">« Mes statistiques » : créer ses propres cartes par formulaire (mesure, filtre de recherche, regroupement, croisement, valeur, affichage barres / tableau / courbe), avec aperçu, modèles, modification, duplication, déplacement, suppression, export / import en fichier</div>
           <div class="cl-item">« ➕ Aux statistiques » sous la recherche : crée une carte (par mois et par participant) à partir de la recherche en cours</div>
@@ -909,7 +919,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <div class="help-item"><b>Pourquoi WAAV découpe.</b> Une IA ne peut lire qu'une quantité limitée de texte à la fois (sa « fenêtre de contexte », comme la taille d'une table de travail). Si la sélection est trop longue, WAAV procède comme pour relire un livre : <b>1.</b> il découpe les messages en parties ; <b>2.</b> il fait résumer chaque partie séparément ; <b>3.</b> il rassemble ces petits résumés et les fait fusionner, par étapes s'il y en a beaucoup, jusqu'à obtenir une seule réponse. Plus la période est longue, plus le résultat final est général : pour du détail, choisissez une période plus courte.</div>
         <div class="help-item"><b>Limites de vitesse.</b> Certains services, surtout leurs offres gratuites, limitent le nombre de requêtes ou de jetons par minute. WAAV espace donc ses envois et patiente automatiquement (un compte à rebours s'affiche) : une très longue période peut prendre plusieurs minutes. En cas d'échec, les résumés déjà obtenus sont conservés : le bouton « ↻ Reprendre » continue là où ça s'est arrêté, sans tout refaire. « ⏹ Annuler » interrompt la demande. Pendant l'attente, la bulle de réponse affiche l'étape en cours, une barre de progression, le temps écoulé et une estimation du temps restant (approximative, elle s'affine au fil des étapes).</div>
         <div class="help-item"><b>Recherche par le sens (option).</b> Dans ⚙ Réglages → « Recherche par le sens », vous pouvez activer une recherche qui trouve des messages par leur <b>sens</b>, pas seulement par leurs mots : « voyage » peut trouver « on part en vacances ». Principe : un petit modèle transforme chaque groupe d'environ 5 messages en une « empreinte » numérique ; chercher revient à comparer l'empreinte de votre phrase à toutes les autres. Étapes : <b>1.</b> « Activer… » : une fenêtre indique exactement ce qui est téléchargé (le moteur transformers.js depuis cdn.jsdelivr.net et le modèle depuis huggingface.co, avec leurs tailles) ; aucun message n'est envoyé ; <b>2.</b> « Tester le modèle » : vérifie que tout fonctionne et estime la durée de l'indexation sur votre ordinateur ; <b>3.</b> « Indexer » : calcule les empreintes de l'archive (de quelques minutes à plusieurs heures, avec pause et reprise ; l'index est enregistré dans une base séparée et à refaire seulement si l'archive change). Ensuite : la zone de recherche propose « Mots | Sens » (Entrée lance la recherche par le sens, résultats classés avec un pourcentage de proximité, dans la période et les participants sélectionnés, sans IA de langage), et la Recherche ciblée peut utiliser « Sens » ou « Les deux » comme source de passages. Limites : le classement est approximatif et ne permet pas de compter (« combien de fois ? » reste le rôle des mots-clés) ; la qualité dépend du modèle ; l'indexation de très grosses archives est longue sur un ordinateur ancien.</div>
-        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Statistiques personnalisées (2.4.5).</b> Dans l'onglet « 📊 Stats », « Mes statistiques » permet de créer ses propres cartes sans code : choisissez une mesure (messages, mots, caractères, messages avec « ? », avec lien, avec média, débuts de discussion), un filtre facultatif (même syntaxe que la recherche : jokers, OU, -sans, « expression »), un regroupement (participant, année, mois, jour de la semaine, heure), un croisement facultatif, une valeur (nombre, % du total, moyenne par jour) et un affichage (barres, tableau, courbe). L'aperçu se met à jour pendant la saisie ; des modèles sont proposés. Chaque carte peut être modifiée, dupliquée, déplacée ou supprimée. Les cartes sont enregistrées dans ce navigateur : « Exporter » / « Importer » les sauvegarde dans un fichier. Depuis la recherche, « ➕ Aux statistiques » crée une carte à partir de la recherche en cours.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Par le sens » propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis « Extraits de ma sélection » dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
+        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Une seule sélection (2.4.6).</b> La recherche de gauche (par mots ou par le sens) définit la sélection montrée à droite : « Conversations » l'affiche (la recherche par le sens s'y affiche aussi, par passages, en ordre chronologique ou par pertinence ; les boutons − et + règlent le nombre de passages retenus), « Stats » la calcule (les silences et les réponses restent repérés dans toute la période) et « IA » la reçoit (messages trouvés avec ±2 messages de contexte pour une recherche par mots). Dans « Stats », cliquez sur le titre d'une carte pour la replier. Vous pouvez enregistrer vos cartes comme modèles (« ☆ ») ; un modèle peut contenir des {variables} dans son filtre, par exemple <code>{mot}</code> : WAAV demande leur valeur à chaque utilisation.</div><div class="help-item"><b>Statistiques personnalisées (2.4.5).</b> Dans l'onglet « 📊 Stats », « Mes statistiques » permet de créer ses propres cartes sans code : choisissez une mesure (messages, mots, caractères, messages avec « ? », avec lien, avec média, débuts de discussion), un filtre facultatif (même syntaxe que la recherche : jokers, OU, -sans, « expression »), un regroupement (participant, année, mois, jour de la semaine, heure), un croisement facultatif, une valeur (nombre, % du total, moyenne par jour) et un affichage (barres, tableau, courbe). L'aperçu se met à jour pendant la saisie ; des modèles sont proposés. Chaque carte peut être modifiée, dupliquée, déplacée ou supprimée. Les cartes sont enregistrées dans ce navigateur : « Exporter » / « Importer » les sauvegarde dans un fichier. Depuis la recherche, « ➕ Aux statistiques » crée une carte à partir de la recherche en cours.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Par le sens » propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis posez votre question dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
         <div class="help-item"><b>Suspendre et reprendre.</b> Pour une très grosse demande, « ⏸ Suspendre » termine l'étape en cours puis s'arrête. Chaque étape terminée est enregistrée dans le navigateur au fur et à mesure : si vous éteignez l'ordinateur, fermez l'onglet ou manquez de quota, seule l'étape en cours est perdue. Au retour, une carte « Demande en pause » affiche l'avancement, avec « ↻ Reprendre » (qui ne refait pas ce qui est fait), « Exporter l'état » et « Supprimer la demande ». WAAV ne travaille que page ouverte : suspendre n'exécute rien en arrière-plan. Une seule demande en pause à la fois. « Exporter l'état » enregistre la demande (parties et résultats déjà obtenus) dans un zip, que « Importer un état » peut recharger plus tard, y compris sur un autre ordinateur.</div>
         <div class="help-item"><b>Réglages avancés.</b> « Fenêtre de contexte » : taille maximale lisible par le modèle (elle détermine la taille des parties). « Quota mensuel de référence » : simple repère pour la jauge (par exemple l'offre gratuite d'un service). « Limite de jetons par minute » et « Délai minimal entre requêtes » : pour respecter les limites du service. Ces valeurs sont des repères modifiables, à ajuster selon votre modèle.</div>
         <div class="help-item"><b>Recherche.</b> La zone de recherche se trouve maintenant sous la période et les participants. Elle continue de filtrer les messages affichés, et donc aussi ceux que l'IA reçoit.</div>
@@ -988,7 +998,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <h3>✨ Crédits</h3>
         <div class="help-item">Concept original : <span class="rr-link" onclick="startEasterEgg()" title="…">R&amp;R</span> (Régori &amp; Rabrielle)</div>
         <div class="help-item">Développement : Claude (Anthropic)</div>
-        <div class="help-item">WAAV v2.4.5 — WhatsApp Archive Viewer</div>
+        <div class="help-item">WAAV v2.4.6 — WhatsApp Archive Viewer</div>
       </div>
 
     </div>
@@ -1017,17 +1027,6 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 </div>
 
 <!-- CONFIRM MODAL (suppressions) -->
-<div id="sem-modal" onclick="if(event.target===this)closeSem()">
-  <div class="help-box">
-    <div class="help-header"><h2>🧭 Recherche par le sens</h2><button class="help-close" onclick="closeSem()">Fermer</button></div>
-    <div class="help-body">
-      <div class="ai-note2" id="sem-q"></div>
-      <div id="sem-list"></div>
-      <div class="ai-actions"><button type="button" id="sem-more" onclick="semMore()" style="display:none">Afficher plus</button></div>
-    </div>
-  </div>
-</div>
-
 <div id="confirm-modal">
   <div class="resume-box">
     <h2 id="cf-title">Confirmer</h2>
@@ -1179,7 +1178,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <h1>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" onclick="openHelp()" style="cursor:pointer;flex-shrink:0;" title="Aide à l'utilisation"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       WAAV
-      <span class="version-badge" onclick="openChangelog()">v2.4.5</span>
+      <span class="version-badge" onclick="openChangelog()">v2.4.6</span>
       <button class="settings-btn" type="button" onclick="openSettings()" title="Réglages" aria-label="Réglages">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -1350,8 +1349,13 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     </div>
   </div>
 
+  <div id="sem-view">
+  <div class="aiv-head"><div><div class="aiv-title">🧭 Recherche par le sens</div><div class="aiv-sub" id="sem-q"></div></div><div class="aiv-btns" id="sem-ctl"></div></div>
+  <div id="sem-list"></div>
+  </div>
+
   <div id="stats-view">
-  <div class="aiv-head"><div><div class="aiv-title">Statistiques</div><div class="aiv-sub" id="st-sub"></div></div><div class="aiv-btns"><button type="button" onclick="stRender()">Recalculer</button></div></div>
+  <div class="aiv-head"><div><div class="aiv-title">Statistiques</div><div class="aiv-sub" id="st-sub"></div></div><div class="aiv-btns"><button type="button" onclick="stFoldAll(true)">Tout replier</button><button type="button" onclick="stFoldAll(false)">Tout déplier</button><button type="button" onclick="stRender()">Recalculer</button></div></div>
   <div id="st-body"></div>
   </div>
 
@@ -1366,8 +1370,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <div class="aiv-input">
       <label for="ai-input" class="sr">Votre consigne ou question</label>
       <textarea id="ai-input" placeholder="Votre consigne ou question sur la sélection…"></textarea>
-      <div class="ai-actions"><button type="button" id="ai-btn-ask" onclick="aiRun()">➤ Envoyer</button>
-        <label class="ai-switch" title="N'envoie à l'IA que les messages de votre recherche (colonne de gauche), avec leur contexte"><input type="checkbox" id="ai-scope-sw" onchange="aiSetScope(this.checked?'tgt':'sel')"><span class="sw"></span><span>Extraits de ma sélection</span></label></div>
+      <div class="ai-actions"><button type="button" id="ai-btn-ask" onclick="aiRun()">➤ Envoyer</button></div>
     </div>
     <div class="ai-scope" id="ai-tgt-opts" style="display:none">
       <label class="ai-switch ai-ctxl"><input type="checkbox" id="ai-selctx" onchange="aiSetCtx(this.checked)"><span class="sw"></span><span>avec le contexte (±2 messages autour de chaque résultat)</span></label>
@@ -1771,16 +1774,29 @@ function searchOptToggle(k){
 searchOptsUI();
 function searchHelpToggle(){const e=document.getElementById('search-help');e.style.display=e.style.display==='none'?'block':'none';}
 function searchSumUpdate(){
-  const e=document.getElementById('search-sum');if(!e)return;
-  if(!searchQuery){e.style.display='none';return;}
-  e.style.display='flex';
-  e.innerHTML='<span>'+filteredMsgs.length.toLocaleString('fr-FR')+' message'+(filteredMsgs.length>1?'s':'')+' trouvé'+(filteredMsgs.length>1?'s':'')+'</span><button type="button" onclick="setViewMode(\'ai\')">✨ Analyser avec l\'IA</button><button type="button" onclick="setViewMode(\'stats\')">📊 Statistiques</button><button type="button" onclick="stFromSearch()" title="Crée une statistique à partir de cette recherche (par mois et par participant)">➕ Aux statistiques</button>';
+  const e=document.getElementById('search-sum');
+  if(e){
+    if(!searchActive()){e.style.display='none';}
+    else{
+      e.style.display='flex';
+      const n=filteredMsgs.length,nn=n.toLocaleString('fr-FR')+' message'+(n>1?'s':'');
+      const go='<button type="button" onclick="setViewMode(\'ai\')">✨ Analyser avec l\'IA</button><button type="button" onclick="setViewMode(\'stats\')">📊 Statistiques</button>';
+      if(searchSem){
+        const S=searchSem;
+        e.innerHTML='<span>'+nn+' · <button type="button" title="Moins de passages" onclick="semSetK(-1)">−</button> '+Math.min(S.K,S.all.length)+' passages <button type="button" title="Plus de passages" onclick="semSetK(1)">+</button> (sens)'+(S.bk!==kwKey()?' · période modifiée : Entrée pour actualiser':'')+'</span>'+go;
+      }else{
+        e.innerHTML='<span>'+nn+' trouvé'+(n>1?'s':'')+'</span>'+go+'<button type="button" onclick="stFromSearch()" title="Crée une statistique à partir de cette recherche (par mois et par participant)">➕ Aux statistiques</button>';
+      }
+    }
+  }
+  aiScopeUI();stSelChanged();
 }
+
 
 // ═══════════════════════════════════════════════════════════
 // STATISTIQUES (v2.4.2) — calculs exacts sur la période, sans IA
 // ═══════════════════════════════════════════════════════════
-let _stGap=4,_stMsgs=null;try{_stGap=parseFloat(localStorage.getItem('waav_st_gap'))||4;}catch(e){}
+let _stGap=4,_stMsgs=null,_stSel=null,_stSelT=null;try{_stGap=parseFloat(localStorage.getItem('waav_st_gap'))||4;}catch(e){}
 const stEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const stFmt=n=>Math.round(n).toLocaleString('fr-FR');
 function stDur(ms){const s=ms/1000;if(s<90)return Math.round(s)+' s';const m=s/60;if(m<90)return Math.round(m)+' min';const h=m/60;if(h<48)return h.toFixed(1).replace('.',',')+' h';return Math.round(h/24)+' j';}
@@ -1791,22 +1807,27 @@ function stBase(){
   if(!sorted)out.sort((a,b)=>a.date-b.date);
   return out;
 }
-function stAnalyse(msgs,gapH){
-  const gap=gapH*3600000,r={n:msgs.length,per:{},len:{},firstDay:{},starts:{},ends:{},byYear:{},hours:{},delays:{},nDay:0,nStart:0};
-  let prev=null,last=null,dk=null;
+function stSelSet(){return (searchActive()||mutedSenders.size)?new Set(filteredMsgs):null;}
+function stSelKey(){return (searchQuery||'')+'|'+(searchSem?searchSem.q+'|'+searchSem.K:'')+'|'+filteredMsgs.length+'|'+[...mutedSenders].join(',');}
+function stSelChanged(){
+  if(viewMode==='stats'){clearTimeout(_stSelT);_stSelT=setTimeout(stRender,300);}
+  else if(viewMode==='ai'&&typeof aiRefreshPanel==='function'){clearTimeout(_stSelT);_stSelT=setTimeout(aiRefreshPanel,300);}
+}
+function stAnalyse(msgs,gapH,sel){
+  // sel : messages comptés (la sélection) ; toute la période sert à repérer silences et réponses
+  const gap=gapH*3600000,r={n:0,per:{},len:{},firstDay:{},starts:{},ends:{},byYear:{},hours:{},delays:{},nDay:0,nStart:0};
+  let prev=null,last=null,dk=null,lastOk=false;
   for(const m of msgs){
-    const s=m.sender,t=+m.date;
-    r.per[s]=(r.per[s]||0)+1;r.len[s]=(r.len[s]||0)+(m.text||'').length;
-    (r.hours[s]||(r.hours[s]=new Array(24).fill(0)))[m.date.getHours()]++;
-    const k=dayKeyOf(m.date);if(k!==dk){dk=k;r.firstDay[s]=(r.firstDay[s]||0)+1;r.nDay++;}
+    const s=m.sender,t=+m.date,ok=!sel||sel.has(m);
+    if(ok){r.n++;r.per[s]=(r.per[s]||0)+1;r.len[s]=(r.len[s]||0)+(m.text||'').length;(r.hours[s]||(r.hours[s]=new Array(24).fill(0)))[m.date.getHours()]++;}
+    const k=dayKeyOf(m.date);if(k!==dk){dk=k;if(ok){r.firstDay[s]=(r.firstDay[s]||0)+1;r.nDay++;}}
     if(prev===null||t-prev>=gap){
-      r.starts[s]=(r.starts[s]||0)+1;r.nStart++;
-      const y=m.date.getFullYear(),o=r.byYear[y]||(r.byYear[y]={});o[s]=(o[s]||0)+1;
-      if(last)r.ends[last.sender]=(r.ends[last.sender]||0)+1;
-    }else if(last&&last.sender!==s){(r.delays[s]||(r.delays[s]=[])).push(t-prev);}
-    prev=t;last=m;
+      if(ok){r.starts[s]=(r.starts[s]||0)+1;r.nStart++;const y=m.date.getFullYear(),o=r.byYear[y]||(r.byYear[y]={});o[s]=(o[s]||0)+1;}
+      if(last&&lastOk)r.ends[last.sender]=(r.ends[last.sender]||0)+1;
+    }else if(last&&last.sender!==s&&ok){(r.delays[s]||(r.delays[s]=[])).push(t-prev);}
+    prev=t;last=m;lastOk=ok;
   }
-  if(last)r.ends[last.sender]=(r.ends[last.sender]||0)+1;
+  if(last&&lastOk)r.ends[last.sender]=(r.ends[last.sender]||0)+1;
   return r;
 }
 function stRows(obj,total){
@@ -1818,37 +1839,37 @@ function stRender(){
   const body=document.getElementById('st-body');if(!body)return;
   body.innerHTML='<div class="st-note">Calcul en cours…</div>';
   setTimeout(()=>{
-    const msgs=stBase();_stMsgs=msgs;
-    document.getElementById('st-sub').textContent=stFmt(msgs.length)+' messages · '+document.getElementById('cal-btn-txt').textContent+' · sans doublons';
+    const msgs=stBase();_stMsgs=msgs;const sel=stSelSet();_stSel=sel;
+    document.getElementById('st-sub').textContent=(sel?'Sélection'+(searchActive()?' : '+semSelLabel():'')+' · '+stFmt(filteredMsgs.length)+' messages sur '+stFmt(msgs.length):stFmt(msgs.length)+' messages')+' · '+document.getElementById('cal-btn-txt').textContent+' · sans doublons';
     if(!msgs.length){body.innerHTML='<div class="st-note">Aucun message dans la période.</div>';return;}
-    const r=stAnalyse(msgs,_stGap),names=Object.keys(r.per).sort((a,b)=>r.per[b]-r.per[a]).slice(0,6);
+    const r=stAnalyse(msgs,_stGap,sel);if(!r.n){body.innerHTML='<div class="st-note">La sélection ne contient aucun message.</div>';return;}const names=Object.keys(r.per).sort((a,b)=>r.per[b]-r.per[a]).slice(0,6);
     const gsel='<select onchange="stSetGap(this.value)">'+[1,2,4,6,12,24].map(h=>'<option value="'+h+'"'+(h===_stGap?' selected':'')+'>'+h+' h</option>').join('')+'</select>';
-    let h='<div class="st-card"><h3>Qui écrit ?</h3>'+stRows(r.per,r.n)+'<div class="st-note">Longueur moyenne : '+names.map(s=>stEsc(s)+' '+Math.round(r.len[s]/r.per[s])+' car.').join(' · ')+'</div></div>';
-    h+='<div class="st-card"><h3>Qui lance la discussion ?</h3><div class="st-note">Une discussion commence après un silence d\'au moins '+gsel+' (' +stFmt(r.nStart)+' discussions sur '+stFmt(r.nDay)+' jours).</div>'
+    let h=(sel?'<div class="st-note">Statistiques calculées sur la sélection ; les silences et les réponses sont repérés dans toute la période.</div>':'')+'<div class="st-card" data-sid="who"><h3>Qui écrit ?</h3>'+stRows(r.per,r.n)+'<div class="st-note">Longueur moyenne : '+names.map(s=>stEsc(s)+' '+Math.round(r.len[s]/r.per[s])+' car.').join(' · ')+'</div></div>';
+    h+='<div class="st-card" data-sid="start"><h3>Qui lance la discussion ?</h3><div class="st-note">Une discussion commence après un silence d\'au moins '+gsel+' (' +stFmt(r.nStart)+' discussions sur '+stFmt(r.nDay)+' jours).</div>'
       +'<div class="st-sub">Premier message après un silence</div>'+stRows(r.starts,r.nStart)
       +'<div class="st-sub">Premier message de chaque journée</div>'+stRows(r.firstDay,r.nDay)
-      +'<div class="st-sub">Dernier message avant un silence</div>'+stRows(r.ends,r.nStart)
+      +'<div class="st-sub">Dernier message avant un silence</div>'+stRows(r.ends,Object.values(r.ends).reduce((a,b)=>a+b,0))
       +'<div class="st-sub">Par année (début de discussion)</div><table class="st-table"><tr><th></th>'+names.map(s=>'<th>'+stEsc(s)+'</th>').join('')+'</tr>'
       +Object.keys(r.byYear).sort().map(y=>'<tr><td>'+y+'</td>'+names.map(s=>'<td>'+stFmt(r.byYear[y][s]||0)+'</td>').join('')+'</tr>').join('')+'</table></div>';
     const med=a=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)];};
-    h+='<div class="st-card"><h3>Temps de réponse</h3><table class="st-table"><tr><th></th><th>Réponses</th><th>Médiane</th><th>Moyenne</th></tr>'
+    h+='<div class="st-card" data-sid="resp"><h3>Temps de réponse</h3><table class="st-table"><tr><th></th><th>Réponses</th><th>Médiane</th><th>Moyenne</th></tr>'
       +names.filter(s=>r.delays[s]).map(s=>{const d=r.delays[s];return '<tr><td>'+stEsc(s)+'</td><td>'+stFmt(d.length)+'</td><td>'+stDur(med(d))+'</td><td>'+stDur(d.reduce((a,b)=>a+b,0)/d.length)+'</td></tr>';}).join('')
       +'</table><div class="st-note">Délai entre un message et la réponse de l\'autre personne, quand le silence est inférieur au seuil ci-dessus.</div></div>';
     const tot=new Array(24).fill(0);names.forEach(s=>r.hours[s].forEach((c,i)=>tot[i]+=c));const mx=Math.max(1,...tot);
-    h+='<div class="st-card"><h3>Activité par heure</h3>'+tot.map((c,i)=>'<div class="st-row"><span>'+String(i).padStart(2,'0')+' h</span><span><div class="st-bar" style="width:'+Math.max(c?1:0,c/mx*100)+'%"></div></span><span title="'+names.map(s=>stEsc(s)+' '+r.hours[s][i]).join(' · ')+'">'+stFmt(c)+'</span></div>').join('')+'</div>';
-    h+='<div class="st-card"><h3>Mots et expressions par personne</h3><div class="st-q"><input id="st-q" type="text" placeholder="Mot, jokers, \&quot;expression\&quot;, OU, -sans… (voir ? sous la recherche)" onkeydown="if(event.key===\'Enter\')stCount()"><button type="button" onclick="stCount()">Compter</button></div><div id="st-qout"></div></div>';
+    h+='<div class="st-card" data-sid="hours"><h3>Activité par heure</h3>'+tot.map((c,i)=>'<div class="st-row"><span>'+String(i).padStart(2,'0')+' h</span><span><div class="st-bar" style="width:'+Math.max(c?1:0,c/mx*100)+'%"></div></span><span title="'+names.map(s=>stEsc(s)+' '+r.hours[s][i]).join(' · ')+'">'+stFmt(c)+'</span></div>').join('')+'</div>';
+    h+='<div class="st-card" data-sid="words"><h3>Mots et expressions par personne</h3><div class="st-q"><input id="st-q" type="text" placeholder="Mot, jokers, \&quot;expression\&quot;, OU, -sans… (voir ? sous la recherche)" onkeydown="if(event.key===\'Enter\')stCount()"><button type="button" onclick="stCount()">Compter</button></div><div id="st-qout"></div></div>';
     body.innerHTML=h;
     const q=document.getElementById('st-q');if(q&&searchQuery){q.value=searchQuery;stCount();}
-    stCustomRender();
+    stCustomRender();stApplyFold();
   },20);
 }
 function stCount(){
   const q=document.getElementById('st-q').value.trim(),out=document.getElementById('st-qout');
   if(!q){out.innerHTML='';return;}
   const sm=stMatcher(q);if(sm.err){out.innerHTML='<div class="st-note">Expression invalide : '+stEsc(sm.err)+'</div>';return;}
-  const msgs=_stMsgs||stBase(),per={},yr={};let n=0;
-  for(const m of msgs){if(sm.fn(m)){n++;per[m.sender]=(per[m.sender]||0)+1;const y=m.date.getFullYear();yr[y]=(yr[y]||0)+1;}}
-  out.innerHTML='<div class="st-note"><b>'+stFmt(n)+'</b> message'+(n>1?'s':'')+' sur '+stFmt(msgs.length)+' ('+(msgs.length?(n/msgs.length*100).toFixed(1).replace('.',','):'0')+' %)</div>'+stRows(per,n)
+  const msgs=_stMsgs||stBase(),per={},yr={};let n=0,tot=0;
+  for(const m of msgs){if(_stSel&&!_stSel.has(m))continue;tot++;if(sm.fn(m)){n++;per[m.sender]=(per[m.sender]||0)+1;const y=m.date.getFullYear();yr[y]=(yr[y]||0)+1;}}
+  out.innerHTML='<div class="st-note"><b>'+stFmt(n)+'</b> message'+(n>1?'s':'')+' sur '+stFmt(tot)+' ('+(tot?(n/tot*100).toFixed(1).replace('.',','):'0')+' %)</div>'+stRows(per,n)
     +(n?'<table class="st-table"><tr>'+Object.keys(yr).sort().map(y=>'<th>'+y+'</th>').join('')+'</tr><tr>'+Object.keys(yr).sort().map(y=>'<td>'+stFmt(yr[y])+'</td>').join('')+'</tr></table>':'');
 }
 
@@ -1856,7 +1877,8 @@ function stCount(){
 // STATISTIQUES PERSONNALISÉES (v2.4.5) — cartes définies par formulaire, enregistrées dans le navigateur
 // ═══════════════════════════════════════════════════════════
 let _stDefs=[];try{_stDefs=JSON.parse(localStorage.getItem('waav_stats_custom')||'[]');if(!Array.isArray(_stDefs))_stDefs=[];}catch(e){_stDefs=[];}
-let _stEdit=null,_stPrevT=null,_stCache={},_stScrollLast=false;
+let _stEdit=null,_stPrevT=null,_stCache={},_stScrollLast=false,_stVarKey='',_stTpls=[];
+try{_stTpls=JSON.parse(localStorage.getItem('waav_stats_tpls')||'[]');if(!Array.isArray(_stTpls))_stTpls=[];}catch(e){_stTpls=[];}
 const ST_MEAS={messages:'Messages',words:'Mots',chars:'Caractères',questions:'Messages avec « ? »',links:'Messages avec un lien',media:'Messages avec média',starts:'Débuts de discussion'};
 const ST_DIMS={sender:'Participant',year:'Année',month:'Mois',weekday:'Jour de la semaine',hour:'Heure'};
 const ST_VALS={count:'Nombre',pct:'% du total',perday:'Moyenne par jour'};
@@ -1866,7 +1888,31 @@ const ST_TPL=[
   {name:'Qui pose le plus de questions',measure:'questions',filter:'',group:'sender',cross:'',value:'count',display:'bars'},
   {name:'Activité par jour de la semaine',measure:'messages',filter:'',group:'weekday',cross:'sender',value:'count',display:'table'},
   {name:'Qui envoie le plus de liens',measure:'links',filter:'',group:'sender',cross:'',value:'count',display:'bars'},
-  {name:'Messages par mois et par personne',measure:'messages',filter:'',group:'month',cross:'sender',value:'count',display:'line'}];
+  {name:'Messages par mois et par personne',measure:'messages',filter:'',group:'month',cross:'sender',value:'count',display:'line'},
+  {name:'Combien de fois dit-on {mot} ?',measure:'messages',filter:'{mot}',group:'month',cross:'sender',value:'count',display:'line'}];
+const ST_VAR=/\{([^{}]{1,30})\}/g;
+function stVarsOf(f){const s=new Set();String(f||'').replace(ST_VAR,(a,b)=>{s.add(b.trim());return a;});return [...s];}
+function stSubst(f,vars){return String(f||'').replace(ST_VAR,(a,b)=>{const v=(vars||{})[b.trim()];return (v===undefined||v==='')?a:v;});}
+function stEffDef(d){const e=Object.assign({},d);e.filter=stSubst(d.filter,d.vars);return e;}
+function stVarsHtml(){
+  const names=stVarsOf(_stEdit&&_stEdit.filter);_stVarKey=names.join('|');if(!names.length)return '';
+  return '<div class="st-form">'+names.map(n=>'<label>Valeur de {'+stEsc(n)+'}<input type="text" data-v="'+stEsc(n)+'" value="'+stEsc((_stEdit.vars||{})[n]||'')+'" placeholder="mot ou « expression »" oninput="stVarChange(this)"></label>').join('')+'</div><div class="st-note">Les {variables} du filtre sont remplacées par ces valeurs ; mettez des guillemets pour une expression.</div>';
+}
+function stVarChange(inp){_stEdit.vars=_stEdit.vars||{};_stEdit.vars[inp.dataset.v]=inp.value;clearTimeout(_stPrevT);_stPrevT=setTimeout(stPreview,250);}
+function stSaveTpls(){try{localStorage.setItem('waav_stats_tpls',JSON.stringify(_stTpls));}catch(e){}}
+function stTplDef(v){
+  if(v[0]==='b')return ST_TPL[+v.slice(1)];
+  const x=_stTpls.find(y=>y.id===v.slice(1));return x?Object.assign({name:x.name},x.def):null;
+}
+function stTplFrom(d){
+  const name=(d.name||'').trim()||stDescribe(d).slice(0,60);
+  return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:name.slice(0,80),def:{measure:d.measure,filter:d.filter||'',gap:d.measure==='starts'?(d.gap||_stGap):undefined,group:d.group,cross:d.cross||'',value:d.value,display:d.display}};
+}
+function stAddTpl(x){const i=_stTpls.findIndex(y=>y.name===x.name);if(i>=0)_stTpls[i]=Object.assign(x,{id:_stTpls[i].id});else _stTpls.push(x);stSaveTpls();}
+function stSaveTpl(){if(!_stEdit)return;stFormRead();stAddTpl(stTplFrom(_stEdit));showToast('Modèle enregistré (« Mes modèles »)');stCustomRender();}
+function stCardTpl(i){const d=_stDefs[i];if(!d)return;stAddTpl(stTplFrom(d));showToast('Modèle enregistré (« Mes modèles »)');stCustomRender();}
+function stDelTpl(id){_stTpls=_stTpls.filter(x=>x.id!==id);stSaveTpls();stCustomRender();}
+function stNewFromTpl(id){stNew();stApplyTpl('u'+id);}
 function stSaveDefs(){try{localStorage.setItem('waav_stats_custom',JSON.stringify(_stDefs));}catch(e){}}
 function stDimKey(d,m){
   const dt=m.date;
@@ -1894,6 +1940,7 @@ function stCompute(def,msgs){
   for(const m of msgs){
     const t=+m.date,isStart=prev===null||t-prev>=gap;prev=t;
     days.add(Math.floor((t-m.date.getTimezoneOffset()*60000)/864e5));
+    if(_stSel&&!_stSel.has(m))continue;
     if(sm&&!sm.fn(m))continue;
     let v=1;const tx=m.text||'';
     switch(def.measure){
@@ -1951,7 +1998,7 @@ function stDescribe(d){
   return s+' · '+ST_VALS[d.value].toLowerCase()+' · '+ST_DISP[d.display].toLowerCase();
 }
 function stCardHtml(d){
-  const key=JSON.stringify(d)+'|'+_stGap+'|'+_stMsgs.length+'|'+(_stMsgs.length?+_stMsgs[0].date+'|'+(+_stMsgs[_stMsgs.length-1].date):'');
+  const key=JSON.stringify(d)+'|'+_stGap+'|'+stSelKey()+'|'+_stMsgs.length+'|'+(_stMsgs.length?+_stMsgs[0].date+'|'+(+_stMsgs[_stMsgs.length-1].date):'');
   const c=_stCache[d.id];if(c&&c.key===key)return c.html;
   const html=stDefHtml(d,stCompute(d,_stMsgs));_stCache[d.id]={key:key,html:html};return html;
 }
@@ -1959,41 +2006,50 @@ function stOpts(map,sel,empty){return (empty?'<option value="">'+empty+'</option
 function stEditorHtml(){
   const d=_stEdit;
   return '<div class="st-card st-edit" id="st-editor"><h3>'+(d.id?'Modifier la statistique':'Nouvelle statistique')+'</h3><div class="st-form">'
-   +'<label>Modèle<select id="stf-tpl" onchange="stApplyTpl(this.value)"><option value="">— choisir —</option>'+ST_TPL.map((x,i)=>'<option value="'+i+'">'+stEsc(x.name)+'</option>').join('')+'</select></label>'
+   +'<label>Modèle<select id="stf-tpl" onchange="stApplyTpl(this.value)"><option value="">— choisir —</option><optgroup label="Modèles WAAV">'+ST_TPL.map((x,i)=>'<option value="b'+i+'">'+stEsc(x.name)+'</option>').join('')+'</optgroup>'+(_stTpls.length?'<optgroup label="Mes modèles">'+_stTpls.map(x=>'<option value="u'+x.id+'">'+stEsc(x.name)+'</option>').join('')+'</optgroup>':'')+'</select></label>'
    +'<label>Nom<input id="stf-name" type="text" value="'+stEsc(d.name||'')+'" placeholder="(facultatif)" oninput="stFormChange()"></label>'
    +'<label>Mesure<select id="stf-measure" onchange="stFormChange()">'+stOpts(ST_MEAS,d.measure)+'</select></label>'
-   +'<label>Ne compter que les messages contenant<input id="stf-filter" type="text" value="'+stEsc(d.filter||'')+'" placeholder="mot, jokers, OU, -sans… (facultatif)" oninput="stFormChange()"></label>'
+   +'<label>Ne compter que les messages contenant<input id="stf-filter" type="text" value="'+stEsc(d.filter||'')+'" placeholder="mot, jokers, OU, -sans… ou {variable} (facultatif)" oninput="stFormChange()"></label>'
    +'<label id="stf-gapw" style="display:'+(d.measure==='starts'?'':'none')+'">Silence minimum (h)<select id="stf-gap" onchange="stFormChange()">'+[1,2,4,6,12,24].map(h=>'<option value="'+h+'"'+(h===(d.gap||_stGap)?' selected':'')+'>'+h+' h</option>').join('')+'</select></label>'
    +'<label>Regrouper par<select id="stf-group" onchange="stFormChange()">'+stOpts(ST_DIMS,d.group)+'</select></label>'
    +'<label>Croiser avec<select id="stf-cross" onchange="stFormChange()">'+stOpts(ST_DIMS,d.cross,'Aucun')+'</select></label>'
    +'<label>Valeur<select id="stf-value" onchange="stFormChange()">'+stOpts(ST_VALS,d.value)+'</select></label>'
-   +'<label>Affichage<select id="stf-display" onchange="stFormChange()">'+stOpts(ST_DISP,d.display)+'</select></label></div>'
-   +'<div class="st-q"><button type="button" id="stf-save" onclick="stSave()">Enregistrer</button><button type="button" onclick="stCancel()">Annuler</button></div><div class="st-note">Courbe : regroupement par année, mois, jour de la semaine ou heure. Les statistiques portent sur la période affichée.</div><div id="stf-prev"></div></div>';
+   +'<label>Affichage<select id="stf-display" onchange="stFormChange()">'+stOpts(ST_DISP,d.display)+'</select></label></div><div id="stf-vars">'+stVarsHtml()+'</div>'
+   +'<div class="st-q"><button type="button" id="stf-save" onclick="stSave()">Enregistrer</button><button type="button" onclick="stCancel()">Annuler</button><button type="button" onclick="stSaveTpl()" title="Enregistre ce formulaire (variables {…} comprises) dans « Mes modèles »">☆ Enregistrer comme modèle</button></div><div class="st-note">Courbe : regroupement par année, mois, jour de la semaine ou heure. Les statistiques portent sur la période affichée.</div><div id="stf-prev"></div></div>';
 }
 function stCustomRender(){
   const body=document.getElementById('st-body');if(!body||!_stMsgs)return;
   let box=document.getElementById('st-custom');if(!box){box=document.createElement('div');box.id='st-custom';box.style.cssText='display:flex;flex-direction:column;gap:14px;flex-shrink:0;';body.appendChild(box);}
-  let h='<div class="st-card"><h3>Mes statistiques</h3><div class="st-q"><button type="button" id="st-new" onclick="stNew()">+ Nouvelle statistique</button><button type="button" onclick="stExportDefs()">Exporter</button><button type="button" onclick="document.getElementById(\'st-imp\').click()">Importer</button><input id="st-imp" type="file" accept=".json,application/json" style="display:none" onchange="stImportDefs(this)"></div><div class="st-note">'+(_stDefs.length?stFmt(_stDefs.length)+' statistique'+(_stDefs.length>1?'s':'')+' enregistrée'+(_stDefs.length>1?'s':'')+' dans ce navigateur.':'Créez vos propres statistiques : elles sont enregistrées dans ce navigateur ; « Exporter » les sauvegarde dans un fichier.')+'</div></div>';
+  let h='<div class="st-card" data-sid="mine"><h3>Mes statistiques</h3><div class="st-q"><button type="button" id="st-new" onclick="stNew()">+ Nouvelle statistique</button><button type="button" onclick="stExportDefs()">Exporter</button><button type="button" onclick="document.getElementById(\'st-imp\').click()">Importer</button><input id="st-imp" type="file" accept=".json,application/json" style="display:none" onchange="stImportDefs(this)"></div><div class="st-note">'+(_stDefs.length?stFmt(_stDefs.length)+' statistique'+(_stDefs.length>1?'s':'')+' enregistrée'+(_stDefs.length>1?'s':'')+' dans ce navigateur.':'Créez vos propres statistiques : elles sont enregistrées dans ce navigateur ; « Exporter » les sauvegarde dans un fichier.')+'</div></div>';
+  if(_stTpls.length)h=h.replace(/<\/div><\/div>$/,'</div><div class="st-tpls"><span>Mes modèles :</span>'+_stTpls.map(x=>'<span class="ai-chip" title="Créer une statistique à partir de ce modèle" onclick="stNewFromTpl(\''+x.id+'\')">'+stEsc(x.name)+'<button type="button" title="Supprimer ce modèle" onclick="event.stopPropagation();stDelTpl(\''+x.id+'\')">×</button></span>').join('')+'</div></div>');
   if(_stEdit)h+=stEditorHtml();
-  _stDefs.forEach((d,i)=>{h+='<div class="st-card" data-i="'+i+'"><h3>'+stEsc(d.name)+'<span class="st-tools"><button type="button" title="Modifier" onclick="stEditDef('+i+')">✎</button><button type="button" title="Dupliquer" onclick="stDupDef('+i+')">⧉</button><button type="button" title="Monter" onclick="stMove('+i+',-1)">↑</button><button type="button" title="Descendre" onclick="stMove('+i+',1)">↓</button><button type="button" title="Supprimer" onclick="stDelDef('+i+')">✕</button></span></h3><div class="st-desc">'+stEsc(stDescribe(d))+'</div>'+stCardHtml(d)+'</div>';});
+  _stDefs.forEach((d,i)=>{h+='<div class="st-card" data-i="'+i+'" data-sid="c-'+d.id+'"><h3>'+stEsc(d.name)+'<span class="st-tools"><button type="button" title="Modifier" onclick="stEditDef('+i+')">✎</button><button type="button" title="Enregistrer comme modèle" onclick="stCardTpl('+i+')">☆</button><button type="button" title="Dupliquer" onclick="stDupDef('+i+')">⧉</button><button type="button" title="Monter" onclick="stMove('+i+',-1)">↑</button><button type="button" title="Descendre" onclick="stMove('+i+',1)">↓</button><button type="button" title="Supprimer" onclick="stDelDef('+i+')">✕</button></span></h3><div class="st-desc">'+stEsc(stDescribe(d))+'</div>'+stCardHtml(d)+'</div>';});
   box.innerHTML=h;
   if(_stEdit){stPreview();}
+  stApplyFold();
   if(_stScrollLast){_stScrollLast=false;const cs=box.querySelectorAll('.st-card[data-i]');if(cs.length)cs[cs.length-1].scrollIntoView({block:'nearest'});}
 }
-function stNew(){_stEdit={id:'',name:'',measure:'messages',filter:'',gap:_stGap,group:'sender',cross:'',value:'count',display:'bars'};stCustomRender();const e=document.getElementById('st-editor');if(e)e.scrollIntoView({block:'nearest'});}
-function stEditDef(i){_stEdit=JSON.parse(JSON.stringify(_stDefs[i]));stCustomRender();const e=document.getElementById('st-editor');if(e)e.scrollIntoView({block:'nearest'});}
+function stNew(){_stEdit={id:'',name:'',measure:'messages',filter:'',gap:_stGap,group:'sender',cross:'',value:'count',display:'bars',vars:{}};stCustomRender();const e=document.getElementById('st-editor');if(e)e.scrollIntoView({block:'nearest'});}
+function stEditDef(i){_stEdit=JSON.parse(JSON.stringify(_stDefs[i]));_stEdit.vars={};stCustomRender();const e=document.getElementById('st-editor');if(e)e.scrollIntoView({block:'nearest'});}
 function stCancel(){_stEdit=null;stCustomRender();}
-function stApplyTpl(i){if(i==='')return;Object.assign(_stEdit,ST_TPL[+i],{id:_stEdit.id});stCustomRender();}
+function stApplyTpl(v){if(v==='')return;const d=stTplDef(v);if(!d)return;const keep=(_stEdit.name||'').trim();Object.assign(_stEdit,JSON.parse(JSON.stringify(d)),{id:_stEdit.id,vars:{}});if(keep&&!/\{/.test(d.name))_stEdit.name=d.name;else _stEdit.name=d.name.replace(ST_VAR,'…');stCustomRender();}
 function stFormRead(){
   const g=id=>document.getElementById(id),d=_stEdit;
   d.name=g('stf-name').value;d.measure=g('stf-measure').value;d.filter=g('stf-filter').value;d.gap=parseFloat(g('stf-gap').value)||4;
   d.group=g('stf-group').value;d.cross=g('stf-cross').value;if(d.cross===d.group){d.cross='';g('stf-cross').value='';}
   d.value=g('stf-value').value;d.display=g('stf-display').value;g('stf-gapw').style.display=d.measure==='starts'?'':'none';
 }
-function stFormChange(){if(!_stEdit)return;stFormRead();clearTimeout(_stPrevT);_stPrevT=setTimeout(stPreview,250);}
-function stPreview(){const e=document.getElementById('stf-prev');if(!e||!_stEdit||!_stMsgs)return;e.innerHTML=stDefHtml(_stEdit,stCompute(_stEdit,_stMsgs));}
+function stFormChange(){if(!_stEdit)return;stFormRead();const vn=stVarsOf(_stEdit.filter).join('|');if(vn!==_stVarKey){const e=document.getElementById('stf-vars');if(e)e.innerHTML=stVarsHtml();}clearTimeout(_stPrevT);_stPrevT=setTimeout(stPreview,250);}
+function stPreview(){
+  const e=document.getElementById('stf-prev');if(!e||!_stEdit||!_stMsgs)return;
+  const miss=stVarsOf(_stEdit.filter).filter(n=>!((_stEdit.vars||{})[n]));
+  if(miss.length){e.innerHTML='<div class="st-note">Renseignez : '+miss.map(x=>'{'+stEsc(x)+'}').join(', ')+'</div>';return;}
+  const d=stEffDef(_stEdit);e.innerHTML=stDefHtml(d,stCompute(d,_stMsgs));
+}
 function stSave(){
   if(!_stEdit)return;stFormRead();const d=JSON.parse(JSON.stringify(_stEdit));
+  const miss=stVarsOf(d.filter).filter(n=>!((d.vars||{})[n]));if(miss.length){showToast('Renseignez les variables : '+miss.map(x=>'{'+x+'}').join(', '));return;}
+  d.filter=stSubst(d.filter,d.vars);delete d.vars;
   if(!d.name.trim())d.name=stDescribe(d).slice(0,60);d.name=d.name.trim().slice(0,80);
   if(d.measure!=='starts')delete d.gap;
   if(d.id){const i=_stDefs.findIndex(x=>x.id===d.id);if(i>=0)_stDefs[i]=d;else _stDefs.push(d);}
@@ -2014,7 +2070,7 @@ function stFromSearch(){
   if(viewMode==='stats')stRender();else setViewMode('stats');
 }
 function stExportDefs(){
-  const blob=new Blob([JSON.stringify({waav:'statistiques',v:1,defs:_stDefs},null,1)],{type:'application/json'}),a=document.createElement('a');
+  const blob=new Blob([JSON.stringify({waav:'statistiques',v:2,defs:_stDefs,tpls:_stTpls},null,1)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='waav-statistiques.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
 function stImportDefs(inp){
@@ -2023,12 +2079,20 @@ function stImportDefs(inp){
     try{
       const j=JSON.parse(r.result),list=Array.isArray(j)?j:j.defs;if(!Array.isArray(list))throw new Error('format');let n=0;
       for(const x of list){if(x&&ST_MEAS[x.measure]&&ST_DIMS[x.group]){_stDefs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)+n,name:String(x.name||'Statistique').slice(0,80),measure:x.measure,filter:String(x.filter||'').slice(0,300),gap:x.measure==='starts'&&x.gap?+x.gap:undefined,group:x.group,cross:ST_DIMS[x.cross]?x.cross:'',value:ST_VALS[x.value]?x.value:'count',display:ST_DISP[x.display]?x.display:'bars'});n++;}}
-      stSaveDefs();stCustomRender();showToast(n+' statistique'+(n>1?'s':'')+' importée'+(n>1?'s':''));
+      let nt=0;if(!Array.isArray(j)&&Array.isArray(j.tpls)){for(const x of j.tpls){if(x&&x.def&&ST_MEAS[x.def.measure]&&ST_DIMS[x.def.group]){stAddTpl({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)+nt,name:String(x.name||'Modèle').slice(0,80),def:{measure:x.def.measure,filter:String(x.def.filter||'').slice(0,300),gap:x.def.measure==='starts'&&x.def.gap?+x.def.gap:undefined,group:x.def.group,cross:ST_DIMS[x.def.cross]?x.def.cross:'',value:ST_VALS[x.def.value]?x.def.value:'count',display:ST_DISP[x.def.display]?x.def.display:'bars'}});nt++;}}}
+      stSaveDefs();stCustomRender();showToast(n+' statistique'+(n>1?'s':'')+' importée'+(n>1?'s':'')+(nt?' · '+nt+' modèle'+(nt>1?'s':''):''));
     }catch(e){showToast('Fichier de statistiques invalide');}
     inp.value='';
   };
   r.readAsText(f);
 }
+
+let _stFold=new Set();try{_stFold=new Set(JSON.parse(localStorage.getItem('waav_st_fold')||'[]'));}catch(e){}
+function stFoldSave(){try{localStorage.setItem('waav_st_fold',JSON.stringify([..._stFold]));}catch(e){}}
+function stApplyFold(){document.querySelectorAll('#st-body .st-card[data-sid]').forEach(c=>c.classList.toggle('collapsed',_stFold.has(c.dataset.sid)));}
+function stToggleCard(sid){if(_stFold.has(sid))_stFold.delete(sid);else _stFold.add(sid);stFoldSave();stApplyFold();}
+function stFoldAll(fold){document.querySelectorAll('#st-body .st-card[data-sid]').forEach(c=>{if(fold)_stFold.add(c.dataset.sid);else _stFold.delete(c.dataset.sid);});stFoldSave();stApplyFold();}
+document.addEventListener('click',ev=>{const h=ev.target.closest&&ev.target.closest('#st-body .st-card[data-sid]>h3');if(h&&!ev.target.closest('.st-tools'))stToggleCard(h.parentElement.dataset.sid);});
 // ── Questions de calcul : orientées vers les statistiques (v2.4.2) ──
 function stLooksCalc(q){
   const n=aiNorm(q);
@@ -2061,6 +2125,7 @@ function kwApply(now){
     if(!expr&&!_kw.owns)return;          // ne jamais effacer une recherche saisie à la main
     _kw.owns=!!expr;
     if(typeof semMode!=='undefined'&&semMode==='sem')semSetMode('kw');
+    if(searchSem){searchSem=null;semViewSync();}
     input.value=expr;updateSearchClear();
     if(expr===searchQuery){searchAdvBadge();return;}
     searchQuery=expr;computeFiltered();
@@ -2147,6 +2212,11 @@ async function kwSem(){
 setTimeout(searchAdvBadge,0);
 function computeFiltered(){
   const base=selectedDays?calBase():(periodIndex[selectedPeriod]||periodIndex.all||[]);
+  if(searchSem){
+    const set=semPassSet();filteredMsgs=[];
+    for(const i of base){const m=allMessages[i];if(mutedSenders.has(m.sender))continue;if(set.has(m._i))filteredMsgs.push(m);}
+    searchSumUpdate();return;
+  }
   if(!searchQuery&&!mutedSenders.size){
     filteredMsgs=base.map(i=>allMessages[i]);
     searchSumUpdate();return;
@@ -3128,7 +3198,7 @@ async function applySearch(v,preserve){
     const input=document.getElementById('search-input');
     const prev=searchQuery;
     {const sm0=v?stMatcher(v):null;if(sm0&&sm0.err){showToast('Recherche invalide : '+sm0.err);return;}}
-    _kw.owns=false;
+    _kw.owns=false;if(searchSem){searchSem=null;semViewSync();}
     if(/^r\s*&\s*r$/i.test(v))startEasterEgg();
     searchQuery=v;
     computeFiltered();
@@ -3161,6 +3231,7 @@ function clearSearch(){
   const input=document.getElementById('search-input');
   input.value='';
   updateSearchClear();
+  if(searchSem){semClear();return;}
   if(searchQuery==='')return;
   searchQuery='';
   computeFiltered();if(rendered)renderMessages(false);
@@ -3452,7 +3523,7 @@ async function exportSQLite(){
 // Jamais concernés : base IndexedDB 'wa_archive' (versions 1.8 → 1.9.x) et clés 'waav_*' (réglages)
 // Une page ne peut voir que le stockage de SON origine : voir « Stockage lié à » dans ⚙ Réglages.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION='2.4.5';
+const APP_VERSION='2.4.6';
 // ═══════════════════════════════════════════════════════════
 // IA (v2.4.0) — optionnelle, désactivée par défaut
 // ═══════════════════════════════════════════════════════════
@@ -3565,6 +3636,7 @@ function setViewMode(m){
   if(m==='ai'){aiRefreshPanel();aiRenderThread();}
   else if(m==='stats')stRender();
   else{if(_searchStale){_searchStale=false;applySearch(searchQuery,true);}requestAnimationFrame(()=>{ma.style.scrollBehavior='auto';ma.scrollTop=_convScroll;ma.style.scrollBehavior='';});}
+  semViewSync();
   if(window.innerWidth<=600&&document.body.classList.contains('sidebar-visible'))toggleSidebar();
 }
 function openAI(){setViewMode('ai');}
@@ -3576,7 +3648,7 @@ function aiRefreshPanel(){
   document.getElementById('ai-quota').innerHTML=aiQuotaHtml(pl);
   document.getElementById('ai-warn').textContent=(pl.maxPart/aiCfg.ctx>0.85)?'⚠ Fenêtre de contexte trop petite : à augmenter dans les réglages.':'';
   document.getElementById('ai-prov-line').textContent=({ollama:'Ollama (local)',mistral:'Mistral AI',claude:'Claude'}[aiCfg.provider]||aiCfg.provider)+' · '+aiCfg.model;
-  document.getElementById('aiv-sub').textContent='Sélection : '+n+' messages';
+  document.getElementById('aiv-sub').textContent='Sélection : '+n+' messages'+(searchActive()?' · '+semSelLabel():'');
   const sg=document.getElementById('ai-sugg');
   if(!sg.children.length)AI_SUGG.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>{document.getElementById('ai-input').value=q[1];document.getElementById('ai-input').focus();};sg.appendChild(b);});
   
@@ -3842,7 +3914,7 @@ async function aiRun(){
   {const q0=document.getElementById('ai-input').value.trim();
     if(q0&&stLooksCalc(q0)){const go=await askConfirm({title:'Cette question demande un calcul',okLabel:'📊 Ouvrir les statistiques',cancelLabel:'✨ Continuer avec l\'IA',html:'Compter ou mesurer (qui écrit le plus, qui lance la discussion, à quelle heure, combien de fois…) se fait <b>exactement et gratuitement</b> sur toute l\'archive, sans IA. Envoyée à l\'IA, une telle question ne porterait que sur un extrait et la réponse serait peu fiable.'});
       if(go){setViewMode('stats');return;}}}
-  if(_aiScope==='tgt'){return aiTargetStart(false);}
+  if(searchActive()){return aiTargetStart(false);}
   const q=document.getElementById('ai-input').value.trim();
   if(!q){showToast('Saisissez une consigne ou choisissez une suggestion');return;}
   const lines=aiTranscript();if(!lines.length){showToast('Aucun message dans la sélection');return;}
@@ -3885,10 +3957,11 @@ function aiSetCtx(v){_aiCtx=!!v;try{localStorage.setItem('waav_ai_ctx',v?'1':'0'
 function aiSetScope(s){_aiScope=s;try{localStorage.setItem('waav_ai_scope',s);}catch(e){}aiScopeUI();}
 function aiSetSrc(s){_aiSrc=s;try{localStorage.setItem('waav_ai_src',s);}catch(e){}aiScopeUI();}
 function aiScopeUI(){
-  const sw=document.getElementById('ai-scope-sw');if(!sw)return;
-  sw.checked=_aiScope==='tgt';document.getElementById('ai-tgt-opts').style.display=_aiScope==='tgt'?'':'none';
+  const o=document.getElementById('ai-tgt-opts');if(!o)return;
+  o.style.display=(searchQuery&&!searchSem)?'':'none';
   const cx=document.getElementById('ai-selctx');if(cx)cx.checked=_aiCtx;
-  document.getElementById('ai-input').placeholder=_aiScope==='tgt'?'Votre question sur les messages de votre recherche…':'Votre consigne ou question sur la sélection…';
+  const inp=document.getElementById('ai-input');
+  if(inp)inp.placeholder=searchActive()?'Votre question sur la sélection ('+filteredMsgs.length.toLocaleString('fr-FR')+' messages : '+semSelLabel()+')…':'Votre consigne ou question sur la sélection…';
 }
 function aiNorm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function aiKwRegex(kw){
@@ -4037,9 +4110,9 @@ async function aiTargetStart(manual){
   if(_aiRunning){showToast('Une demande est en cours : suspendez-la ou attendez sa fin');return;}
   if(!filteredMsgs.length){showToast('Aucun message dans la sélection');return;}
   const src='sel';
-  if(!searchQuery){showToast('Cherchez d\'abord (colonne de gauche) : seuls les messages de votre recherche sont envoyés à l\'IA');return;}
+  if(!searchActive()){showToast('Aucune recherche active');return;}
   if(_aiTarget&&_aiTarget.ac)_aiTarget.ac.abort();
-  _aiTarget={q:q,src:src,sq:searchQuery,stage:'search',kws:[],err:null,ac:null,res:null,cnt:{},sim:{},off:new Set(),seen:new Set(),parked:[],nmsg:0};
+  _aiTarget={q:q,src:src,sq:searchQuery||('sens : '+searchSem.q),stage:'search',kws:[],err:null,ac:null,res:null,cnt:{},sim:{},off:new Set(),seen:new Set(),parked:[],nmsg:0};
   aiRenderThread();
   await aiTargetSearch();
 }
@@ -4082,7 +4155,7 @@ function aiMergeWins(list){
 function aiSelBack(){aiTargetClose();setViewMode('conv');const i=document.getElementById('search-input');if(i)i.focus();}
 async function aiSelSearch(T){
   T.stage='search';T.err=null;aiRenderThread();await new Promise(r=>setTimeout(r,30));
-  const ctx=_aiCtx?2:0,msgs=kwBase(),n=msgs.length,pos=new Map();
+  const ctx=(searchSem?0:(_aiCtx?2:0)),msgs=kwBase(),n=msgs.length,pos=new Map();
   msgs.forEach((m,i)=>pos.set(m._i,i));T.msgs=msgs;
   const perS={},perM={},mkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),list=[];let found=0;
   for(const m of filteredMsgs){
@@ -4355,39 +4428,74 @@ async function semQueryWins(q,msgs,rankMsgs){
 }
 // ── recherche seule (sans IA) : fenêtre de résultats
 function semSetMode(m){
+  if(m==='kw'&&searchSem)semClear();
+  if(m==='sem'&&searchQuery){searchQuery='';document.getElementById('search-input').value='';updateSearchClear();computeFiltered();if(rendered)renderMessages(false);}
   semMode=m;document.getElementById('sm-kw').classList.toggle('on',m==='kw');document.getElementById('sm-sem').classList.toggle('on',m==='sem');
   document.getElementById('search-input').placeholder=m==='sem'?'Idée ou question à chercher par le sens… (Entrée)':'Rechercher… (Entrée ou clic ailleurs)';
 }
 (function(){const k=handleSearchKey,b=handleSearchBlur;
-  handleSearchKey=function(e){if(semMode==='sem'){if(e.key==='Enter'){e.preventDefault();semSearchUI(e.target.value);}else if(e.key==='Escape'){e.target.value='';updateSearchClear();}return;}return k.apply(this,arguments);};
+  handleSearchKey=function(e){if(semMode==='sem'){if(e.key==='Enter'){e.preventDefault();semSearchUI(e.target.value);}else if(e.key==='Escape'){e.target.value='';updateSearchClear();if(searchSem)semClear();}return;}return k.apply(this,arguments);};
   handleSearchBlur=function(v){if(semMode==='sem')return;return b.apply(this,arguments);};})();
+// ── Recherche par le sens (v2.4.6) : les meilleurs passages forment la sélection, affichée à droite ──
+let searchSem=null,_semSearching=false;
+const SEM_KSTEPS=[25,50,100,200,300,500];
+function searchActive(){return !!searchQuery||!!searchSem;}
+function semSelLabel(){return searchQuery?'recherche « '+searchQuery+' »':(searchSem?'sens « '+searchSem.q+' »':'');}
+function kwKey(){
+  const base=selectedDays?calBase():(periodIndex[selectedPeriod]||periodIndex.all||[]);
+  return base.length+'|'+(base[0]||0)+'|'+(base[base.length-1]||0)+'|'+[...mutedSenders].join(',')+'|'+allMessages.length;
+}
+function semPassSet(){
+  const S=searchSem;if(S.set&&S.setK===S.K)return S.set;
+  const set=new Set();for(const w of S.all.slice(0,S.K))for(let i=w.a;i<=w.b;i++)set.add(i);
+  S.set=set;S.setK=S.K;return set;
+}
 async function semSearchUI(q){
   q=String(q||'').trim();if(!q)return;
   if(!semReady()){showToast('Recherche par le sens non prête : activez-la et indexez l\'archive dans les réglages ⚙');return;}
-  semResults={q:q,top:null,shown:25,err:null};document.getElementById('sem-modal').classList.add('show');semRender();
-  try{semResults.top=await semRank(q,200);}catch(e){semResults.err=e.message;}
-  semRender();
+  if(_semSearching)return;_semSearching=true;
+  const sum=document.getElementById('search-sum');if(sum){sum.style.display='flex';sum.textContent='Recherche par le sens en cours…';}
+  try{
+    const all=await semRank(q,500,kwBase());
+    searchQuery='';_kw.owns=false;
+    searchSem={q:q,all:all,K:100,order:(searchSem&&searchSem.order)||'time',bk:kwKey(),shown:60,set:null};
+    computeFiltered();if(rendered)renderMessages(false);semViewSync();
+  }catch(e){showToast('Recherche par le sens impossible : '+e.message);searchSumUpdate();}
+  _semSearching=false;
 }
-function closeSem(){document.getElementById('sem-modal').classList.remove('show');}
-function semMore(){if(semResults){semResults.shown+=25;semRender();}}
-function semRender(){
-  const R=semResults;if(!R)return;
-  document.getElementById('sem-q').textContent='« '+R.q+' » — classement par proximité de sens dans la sélection actuelle (période et participants) ; approximatif, sans comptage exact.';
-  const L=document.getElementById('sem-list');L.innerHTML='';const more=document.getElementById('sem-more');more.style.display='none';
+function semClear(){
+  if(!searchSem)return;searchSem=null;computeFiltered();if(rendered)renderMessages(false);semViewSync();
+}
+function semSetK(dir){
+  const S=searchSem;if(!S)return;let i=SEM_KSTEPS.indexOf(S.K);if(i<0)i=2;i=Math.max(0,Math.min(SEM_KSTEPS.length-1,i+dir));
+  if(SEM_KSTEPS[i]===S.K)return;S.K=SEM_KSTEPS[i];S.set=null;S.shown=60;computeFiltered();semViewSync();
+}
+function semSetOrder(o){if(searchSem){searchSem.order=o;semViewRender();}}
+function semMore(){if(searchSem){searchSem.shown+=60;semViewRender();}}
+function semViewSync(){
+  const mn=document.getElementById('main'),on=viewMode==='conv'&&!!searchSem;
+  mn.classList.toggle('semres-mode',on);if(on)semViewRender();
+}
+function semViewRender(){
+  const S=searchSem,L=document.getElementById('sem-list');if(!S||!L)return;
+  const sel=new Set(filteredMsgs.map(m=>m._i));
+  let ps=S.all.slice(0,S.K).filter(w=>{for(let i=w.a;i<=w.b;i++)if(sel.has(i))return true;return false});
+  ps=S.order==='sim'?ps.slice().sort((x,y)=>y.sim-x.sim):ps.slice().sort((x,y)=>x.a-y.a);
+  document.getElementById('sem-q').textContent='« '+S.q+' » — '+filteredMsgs.length.toLocaleString('fr-FR')+' messages dans '+ps.length+' passage'+(ps.length>1?'s':'')+' · proximité de sens, classement approximatif';
+  document.getElementById('sem-ctl').innerHTML='<span class="sem-seg"><button type="button" class="'+(S.order==='time'?'on':'')+'" onclick="semSetOrder(\'time\')">Chronologie</button><button type="button" class="'+(S.order==='sim'?'on':'')+'" onclick="semSetOrder(\'sim\')">Pertinence</button></span><span class="sem-seg"><button type="button" onclick="semSetK(-1)" title="Moins de passages">−</button><span>'+Math.min(S.K,S.all.length)+' passages</span><button type="button" onclick="semSetK(1)" title="Plus de passages">+</button></span>';
+  L.innerHTML='';
   const mk=(c,tx)=>{const d=document.createElement('div');d.className=c;if(tx!=null)d.textContent=tx;return d;};
-  if(R.err){const e=mk('ai-note2','⚠️ '+R.err);e.style.color='#ff8a80';L.appendChild(e);return;}
-  if(!R.top){L.appendChild(mk('ai-note2','Recherche en cours…'));return;}
-  if(!R.top.length){L.appendChild(mk('ai-note2','Aucun passage dans la sélection.'));return;}
-  R.top.slice(0,R.shown).forEach(w=>{
+  if(!ps.length){L.appendChild(mk('ai-note2','Aucun passage dans la période et les participants affichés.'));return;}
+  ps.slice(0,S.shown).forEach(w=>{
     const m0=allMessages[w.a],d=m0.date,key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    const it=mk('sem-item'),h=mk('sem-item-h'),l=document.createElement('span'),b=document.createElement('b');b.textContent=Math.round(w.sim*100)+' %';
+    const it=mk('sem-item'),h=mk('sem-item-h'),l=document.createElement('span'),b=document.createElement('b');it.dataset.a=w.a;it.dataset.sim=w.sim.toFixed(4);b.textContent=Math.round(w.sim*100)+' %';
     l.append(b,document.createTextNode(' · '+aiDateFr(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')));
-    const bt=document.createElement('button');bt.type='button';bt.textContent='Ouvrir le jour';bt.onclick=()=>{closeSem();try{openDayViewer(key);}catch(x){}};
+    const bt=document.createElement('button');bt.type='button';bt.textContent='Ouvrir le jour';bt.onclick=()=>{try{openDayViewer(key);}catch(x){}};
     h.append(l,bt);it.appendChild(h);
-    const lines=[];for(let i=w.a;i<=w.b;i++){const m=allMessages[i];if(!m.isDup&&m.text)lines.push(m.sender+': '+m.text);}
+    const lines=[];for(let i=w.a;i<=w.b;i++){const m=allMessages[i];if(!m.isDup&&m.text&&!mutedSenders.has(m.sender))lines.push(m.sender+': '+m.text);}
     it.appendChild(mk('sem-item-t',lines.join('\n')));L.appendChild(it);
   });
-  if(R.shown<R.top.length)more.style.display='';
+  if(S.shown<ps.length){const b=document.createElement('button');b.type='button';b.className='sem-more';b.textContent='Afficher plus ('+(ps.length-S.shown)+' restants)';b.onclick=semMore;L.appendChild(b);}
 }
 // ── réglages : activation, test, index, nettoyage
 const semFmtB=n=>n>=1e6?(n/1e6).toFixed(0)+' Mo':Math.round(n/1e3)+' Ko';
