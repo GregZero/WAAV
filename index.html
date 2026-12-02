@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WAAV — WhatsApp Archive Viewer v2.4.6
+  WAAV — WhatsApp Archive Viewer v2.4.7
   Copyright (C) 2026 R&R (Régori & Rabrielle)
 
   Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier
@@ -19,7 +19,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAAV v2.4.6</title>
+<title>WAAV v2.4.7</title>
 <script>(function(){try{var p=localStorage.getItem('waav_theme')||'dark';var l=p==='light'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');document.documentElement.setAttribute('data-font',localStorage.getItem('waav_font')==='system'?'system':'jakarta');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 /* ── POLICES INTÉGRÉES (v2.1.0) — aucun chargement externe ── */
@@ -555,7 +555,14 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     </div>
     <div class="changelog-body">
       <div class="cl-version current">
-        <div class="cl-ver-label">v2.4.6 <span>une seule sélection pour Conversations, IA et Stats</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-ver-label">v2.4.7 <span>recherche par le sens plus claire</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-items">
+          <div class="cl-item">Mode Sens : bouton « 🔍 Rechercher par le sens » dans les options (en plus de la touche Entrée) et consigne affichée ; la section « Mots ciblés » est masquée dans ce mode</div>
+          <div class="cl-item">Le bouton de suggestion de la section « Mots ciblés » devient « Suggérer des mots » (il ne lance pas de recherche) ; en revenant au mode Mots, les pastilles actives sont réappliquées à la recherche</div>
+        </div>
+      </div>
+      <div class="cl-version">
+        <div class="cl-ver-label">v2.4.6 <span>une seule sélection pour Conversations, IA et Stats</span></div>
         <div class="cl-items">
           <div class="cl-item">La recherche par le sens s'affiche dans le panneau de droite (plus de fenêtre) : passages en ordre chronologique ou par pertinence, boutons − / + pour le nombre de passages</div>
           <div class="cl-item">La recherche de gauche (mots ou sens) définit la sélection pour Conversations, Stats (les silences et les réponses restent repérés dans toute la période) et IA ; l'interrupteur « Extraits de ma sélection » disparaît</div>
@@ -919,7 +926,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <div class="help-item"><b>Pourquoi WAAV découpe.</b> Une IA ne peut lire qu'une quantité limitée de texte à la fois (sa « fenêtre de contexte », comme la taille d'une table de travail). Si la sélection est trop longue, WAAV procède comme pour relire un livre : <b>1.</b> il découpe les messages en parties ; <b>2.</b> il fait résumer chaque partie séparément ; <b>3.</b> il rassemble ces petits résumés et les fait fusionner, par étapes s'il y en a beaucoup, jusqu'à obtenir une seule réponse. Plus la période est longue, plus le résultat final est général : pour du détail, choisissez une période plus courte.</div>
         <div class="help-item"><b>Limites de vitesse.</b> Certains services, surtout leurs offres gratuites, limitent le nombre de requêtes ou de jetons par minute. WAAV espace donc ses envois et patiente automatiquement (un compte à rebours s'affiche) : une très longue période peut prendre plusieurs minutes. En cas d'échec, les résumés déjà obtenus sont conservés : le bouton « ↻ Reprendre » continue là où ça s'est arrêté, sans tout refaire. « ⏹ Annuler » interrompt la demande. Pendant l'attente, la bulle de réponse affiche l'étape en cours, une barre de progression, le temps écoulé et une estimation du temps restant (approximative, elle s'affine au fil des étapes).</div>
         <div class="help-item"><b>Recherche par le sens (option).</b> Dans ⚙ Réglages → « Recherche par le sens », vous pouvez activer une recherche qui trouve des messages par leur <b>sens</b>, pas seulement par leurs mots : « voyage » peut trouver « on part en vacances ». Principe : un petit modèle transforme chaque groupe d'environ 5 messages en une « empreinte » numérique ; chercher revient à comparer l'empreinte de votre phrase à toutes les autres. Étapes : <b>1.</b> « Activer… » : une fenêtre indique exactement ce qui est téléchargé (le moteur transformers.js depuis cdn.jsdelivr.net et le modèle depuis huggingface.co, avec leurs tailles) ; aucun message n'est envoyé ; <b>2.</b> « Tester le modèle » : vérifie que tout fonctionne et estime la durée de l'indexation sur votre ordinateur ; <b>3.</b> « Indexer » : calcule les empreintes de l'archive (de quelques minutes à plusieurs heures, avec pause et reprise ; l'index est enregistré dans une base séparée et à refaire seulement si l'archive change). Ensuite : la zone de recherche propose « Mots | Sens » (Entrée lance la recherche par le sens, résultats classés avec un pourcentage de proximité, dans la période et les participants sélectionnés, sans IA de langage), et la Recherche ciblée peut utiliser « Sens » ou « Les deux » comme source de passages. Limites : le classement est approximatif et ne permet pas de compter (« combien de fois ? » reste le rôle des mots-clés) ; la qualité dépend du modèle ; l'indexation de très grosses archives est longue sur un ordinateur ancien.</div>
-        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Une seule sélection (2.4.6).</b> La recherche de gauche (par mots ou par le sens) définit la sélection montrée à droite : « Conversations » l'affiche (la recherche par le sens s'y affiche aussi, par passages, en ordre chronologique ou par pertinence ; les boutons − et + règlent le nombre de passages retenus), « Stats » la calcule (les silences et les réponses restent repérés dans toute la période) et « IA » la reçoit (messages trouvés avec ±2 messages de contexte pour une recherche par mots). Dans « Stats », cliquez sur le titre d'une carte pour la replier. Vous pouvez enregistrer vos cartes comme modèles (« ☆ ») ; un modèle peut contenir des {variables} dans son filtre, par exemple <code>{mot}</code> : WAAV demande leur valeur à chaque utilisation.</div><div class="help-item"><b>Statistiques personnalisées (2.4.5).</b> Dans l'onglet « 📊 Stats », « Mes statistiques » permet de créer ses propres cartes sans code : choisissez une mesure (messages, mots, caractères, messages avec « ? », avec lien, avec média, débuts de discussion), un filtre facultatif (même syntaxe que la recherche : jokers, OU, -sans, « expression »), un regroupement (participant, année, mois, jour de la semaine, heure), un croisement facultatif, une valeur (nombre, % du total, moyenne par jour) et un affichage (barres, tableau, courbe). L'aperçu se met à jour pendant la saisie ; des modèles sont proposés. Chaque carte peut être modifiée, dupliquée, déplacée ou supprimée. Les cartes sont enregistrées dans ce navigateur : « Exporter » / « Importer » les sauvegarde dans un fichier. Depuis la recherche, « ➕ Aux statistiques » crée une carte à partir de la recherche en cours.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Par le sens » propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis posez votre question dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
+        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Une seule sélection (2.4.6).</b> La recherche de gauche (par mots ou par le sens) définit la sélection montrée à droite : « Conversations » l'affiche (la recherche par le sens s'y affiche aussi, par passages, en ordre chronologique ou par pertinence ; les boutons − et + règlent le nombre de passages retenus), « Stats » la calcule (les silences et les réponses restent repérés dans toute la période) et « IA » la reçoit (messages trouvés avec ±2 messages de contexte pour une recherche par mots). Dans « Stats », cliquez sur le titre d'une carte pour la replier. Vous pouvez enregistrer vos cartes comme modèles (« ☆ ») ; un modèle peut contenir des {variables} dans son filtre, par exemple <code>{mot}</code> : WAAV demande leur valeur à chaque utilisation. Pour une recherche par le sens : choisissez « Sens » dans les options, tapez votre idée ou votre question dans le champ, puis Entrée ou « 🔍 Rechercher par le sens » ; les résultats s'affichent à droite.</div><div class="help-item"><b>Statistiques personnalisées (2.4.5).</b> Dans l'onglet « 📊 Stats », « Mes statistiques » permet de créer ses propres cartes sans code : choisissez une mesure (messages, mots, caractères, messages avec « ? », avec lien, avec média, débuts de discussion), un filtre facultatif (même syntaxe que la recherche : jokers, OU, -sans, « expression »), un regroupement (participant, année, mois, jour de la semaine, heure), un croisement facultatif, une valeur (nombre, % du total, moyenne par jour) et un affichage (barres, tableau, courbe). L'aperçu se met à jour pendant la saisie ; des modèles sont proposés. Chaque carte peut être modifiée, dupliquée, déplacée ou supprimée. Les cartes sont enregistrées dans ce navigateur : « Exporter » / « Importer » les sauvegarde dans un fichier. Depuis la recherche, « ➕ Aux statistiques » crée une carte à partir de la recherche en cours.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Suggérer des mots » (en mode Mots) propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis posez votre question dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
         <div class="help-item"><b>Suspendre et reprendre.</b> Pour une très grosse demande, « ⏸ Suspendre » termine l'étape en cours puis s'arrête. Chaque étape terminée est enregistrée dans le navigateur au fur et à mesure : si vous éteignez l'ordinateur, fermez l'onglet ou manquez de quota, seule l'étape en cours est perdue. Au retour, une carte « Demande en pause » affiche l'avancement, avec « ↻ Reprendre » (qui ne refait pas ce qui est fait), « Exporter l'état » et « Supprimer la demande ». WAAV ne travaille que page ouverte : suspendre n'exécute rien en arrière-plan. Une seule demande en pause à la fois. « Exporter l'état » enregistre la demande (parties et résultats déjà obtenus) dans un zip, que « Importer un état » peut recharger plus tard, y compris sur un autre ordinateur.</div>
         <div class="help-item"><b>Réglages avancés.</b> « Fenêtre de contexte » : taille maximale lisible par le modèle (elle détermine la taille des parties). « Quota mensuel de référence » : simple repère pour la jauge (par exemple l'offre gratuite d'un service). « Limite de jetons par minute » et « Délai minimal entre requêtes » : pour respecter les limites du service. Ces valeurs sont des repères modifiables, à ajuster selon votre modèle.</div>
         <div class="help-item"><b>Recherche.</b> La zone de recherche se trouve maintenant sous la période et les participants. Elle continue de filtrer les messages affichés, et donc aussi ceux que l'IA reçoit.</div>
@@ -998,7 +1005,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <h3>✨ Crédits</h3>
         <div class="help-item">Concept original : <span class="rr-link" onclick="startEasterEgg()" title="…">R&amp;R</span> (Régori &amp; Rabrielle)</div>
         <div class="help-item">Développement : Claude (Anthropic)</div>
-        <div class="help-item">WAAV v2.4.6 — WhatsApp Archive Viewer</div>
+        <div class="help-item">WAAV v2.4.7 — WhatsApp Archive Viewer</div>
       </div>
 
     </div>
@@ -1178,7 +1185,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <h1>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" onclick="openHelp()" style="cursor:pointer;flex-shrink:0;" title="Aide à l'utilisation"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       WAAV
-      <span class="version-badge" onclick="openChangelog()">v2.4.6</span>
+      <span class="version-badge" onclick="openChangelog()">v2.4.7</span>
       <button class="settings-btn" type="button" onclick="openSettings()" title="Réglages" aria-label="Réglages">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -1261,15 +1268,16 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
       <button type="button" id="sm-kw" class="on" onclick="semSetMode('kw')">Mots</button>
       <button type="button" id="sm-sem" onclick="semSetMode('sem')" title="Recherche par le sens (Entrée pour lancer)">Sens</button>
     </div>
+      <div id="sem-go" style="display:none"><div class="kw-note">Tapez une idée ou une question dans le champ de recherche, puis Entrée ou :</div><div class="kw-act"><button type="button" id="sem-go-btn" onclick="semGo()">🔍 Rechercher par le sens</button></div></div>
       <div class="search-opts" id="search-opts"><button type="button" id="so-cs" title="Respecter les majuscules et les accents" onclick="searchOptToggle('cs')">Aa</button><button type="button" id="so-ww" title="Mot entier seulement" onclick="searchOptToggle('ww')">Mot entier</button><button type="button" title="Aide de la recherche" onclick="searchHelpToggle()">? Aide</button></div>
       <div id="search-help" style="display:none"><b>mot1 mot2</b> : les deux mots · <b>mot1 | mot2</b> ou <b>mot1 OU mot2</b> : l'un ou l'autre · <b>-mot</b> ou <b>SAUF mot</b> : sans ce mot · <b>"expression exacte"</b> · <b>vac*</b> : commence par vac · <b>v?ndre</b> : une lettre quelconque · <b>/expr/</b> : expression régulière · <b>Aa</b> : majuscules et accents respectés.</div>
-      <div class="sa-title">Mots ciblés</div>
+      <div id="kw-sec"><div class="sa-title">Mots ciblés</div>
       <div class="kw-add"><input id="kw-add" type="text" placeholder="Ajouter un mot ou une « expression »" onkeydown="if(event.key==='Enter')kwAddInput()"><button type="button" onclick="kwAddInput()">+</button></div>
       <div id="kw-chips" class="ai-chips"></div>
       <div id="kw-offnote" class="kw-note" style="display:none"></div>
-      <div class="kw-sem"><input id="kw-q" type="text" placeholder="Sujet (pour trouver des mots proches par le sens)" onkeydown="if(event.key==='Enter')kwSem()"><button type="button" id="kw-btn-sem" onclick="kwSem()">Par le sens</button></div>
+      <div class="kw-sem"><input id="kw-q" type="text" placeholder="Sujet (pour suggérer des mots proches par le sens)" onkeydown="if(event.key==='Enter')kwSem()"><button type="button" id="kw-btn-sem" onclick="kwSem()">Suggérer des mots</button></div>
       <div id="kw-sug"></div>
-      <div class="kw-note">Les mots actifs s'écrivent dans le champ de recherche (<b>mot1 | mot2</b>) ; cliquez un mot pour le mettre de côté. Rien n'est envoyé à l'IA.</div>
+      <div class="kw-note">Les mots actifs s'écrivent dans le champ de recherche (<b>mot1 | mot2</b>) ; cliquez un mot pour le mettre de côté. Rien n'est envoyé à l'IA.</div></div>
     </div>
   </div>
 
@@ -3523,7 +3531,7 @@ async function exportSQLite(){
 // Jamais concernés : base IndexedDB 'wa_archive' (versions 1.8 → 1.9.x) et clés 'waav_*' (réglages)
 // Une page ne peut voir que le stockage de SON origine : voir « Stockage lié à » dans ⚙ Réglages.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION='2.4.6';
+const APP_VERSION='2.4.7';
 // ═══════════════════════════════════════════════════════════
 // IA (v2.4.0) — optionnelle, désactivée par défaut
 // ═══════════════════════════════════════════════════════════
@@ -3635,7 +3643,7 @@ function setViewMode(m){
   const ms=document.getElementById('mode-stats');if(ms)ms.classList.toggle('on',m==='stats');
   if(m==='ai'){aiRefreshPanel();aiRenderThread();}
   else if(m==='stats')stRender();
-  else{if(_searchStale){_searchStale=false;applySearch(searchQuery,true);}requestAnimationFrame(()=>{ma.style.scrollBehavior='auto';ma.scrollTop=_convScroll;ma.style.scrollBehavior='';});}
+  else{if(_searchStale){_searchStale=false;if(!searchSem&&searchActive())applySearch(searchQuery,true);}requestAnimationFrame(()=>{ma.style.scrollBehavior='auto';ma.scrollTop=_convScroll;ma.style.scrollBehavior='';});}
   semViewSync();
   if(window.innerWidth<=600&&document.body.classList.contains('sidebar-visible'))toggleSidebar();
 }
@@ -4431,7 +4439,14 @@ function semSetMode(m){
   if(m==='kw'&&searchSem)semClear();
   if(m==='sem'&&searchQuery){searchQuery='';document.getElementById('search-input').value='';updateSearchClear();computeFiltered();if(rendered)renderMessages(false);}
   semMode=m;document.getElementById('sm-kw').classList.toggle('on',m==='kw');document.getElementById('sm-sem').classList.toggle('on',m==='sem');
-  document.getElementById('search-input').placeholder=m==='sem'?'Idée ou question à chercher par le sens… (Entrée)':'Rechercher… (Entrée ou clic ailleurs)';
+  document.getElementById('search-input').placeholder=m==='sem'?'Idée ou question… (Entrée)':'Rechercher… (Entrée ou clic ailleurs)';
+  document.getElementById('sem-go').style.display=m==='sem'?'':'none';document.getElementById('kw-sec').style.display=m==='sem'?'none':'';
+  if(m==='kw'&&_kw.kws.length&&!searchQuery&&!searchSem)kwApply(true);
+}
+function semGo(){
+  const i=document.getElementById('search-input'),v=i.value.trim();
+  if(!v){showToast('Tapez d\'abord une idée ou une question dans le champ de recherche');i.focus();return;}
+  semSearchUI(v);
 }
 (function(){const k=handleSearchKey,b=handleSearchBlur;
   handleSearchKey=function(e){if(semMode==='sem'){if(e.key==='Enter'){e.preventDefault();semSearchUI(e.target.value);}else if(e.key==='Escape'){e.target.value='';updateSearchClear();if(searchSem)semClear();}return;}return k.apply(this,arguments);};
@@ -4457,7 +4472,7 @@ async function semSearchUI(q){
   const sum=document.getElementById('search-sum');if(sum){sum.style.display='flex';sum.textContent='Recherche par le sens en cours…';}
   try{
     const all=await semRank(q,500,kwBase());
-    searchQuery='';_kw.owns=false;
+    searchQuery='';_kw.owns=false;_searchStale=false;
     searchSem={q:q,all:all,K:100,order:(searchSem&&searchSem.order)||'time',bk:kwKey(),shown:60,set:null};
     computeFiltered();if(rendered)renderMessages(false);semViewSync();
   }catch(e){showToast('Recherche par le sens impossible : '+e.message);searchSumUpdate();}
