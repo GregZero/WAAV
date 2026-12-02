@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WAAV — WhatsApp Archive Viewer v2.4.7
+  WAAV — WhatsApp Archive Viewer v2.4.8
   Copyright (C) 2026 R&R (Régori & Rabrielle)
 
   Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le modifier
@@ -19,7 +19,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAAV v2.4.7</title>
+<title>WAAV v2.4.8</title>
 <script>(function(){try{var p=localStorage.getItem('waav_theme')||'dark';var l=p==='light'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');document.documentElement.setAttribute('data-font',localStorage.getItem('waav_font')==='system'?'system':'jakarta');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 /* ── POLICES INTÉGRÉES (v2.1.0) — aucun chargement externe ── */
@@ -128,6 +128,10 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 #search-input::placeholder{color:var(--text3);}
 #search-input:focus{border-color:var(--green-dim);box-shadow:0 0 0 3px var(--green-glow);}
 #search-input{padding-right:30px;}
+#search-go{position:absolute;right:30px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:1px solid var(--green-dim);background:var(--surface);color:var(--green);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:all .2s;}
+#search-go.show{display:flex;}
+#search-go:hover{background:var(--green-glow);border-color:var(--green);}
+#search-input{padding-right:58px !important;}
 #search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:1px solid var(--green-dim);background:var(--surface);color:var(--green);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:all .2s;}
 #search-clear.show{display:flex;}
 #search-clear:hover{background:var(--green-glow);border-color:var(--green);}
@@ -493,7 +497,8 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 .sem-mode{display:flex;gap:4px;margin-top:6px;}
 .sem-mode button{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:3px 6px;color:var(--text2);font-family:inherit;font-size:.7rem;cursor:pointer;}
 .sem-mode button.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);font-weight:600;}
-#sem-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.semres-mode #sem-view{display:flex;} #main.semres-mode #messages-area,#main.semres-mode #empty-state{display:none !important;} #sem-list{overflow:auto;padding:14px 18px;flex:1;min-height:0;} .sem-seg{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:.72rem;color:var(--text2);} .sem-seg button,.sem-more{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:2px 9px;color:var(--text2);font-family:inherit;font-size:.7rem;cursor:pointer;} .sem-seg button.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);font-weight:600;} .sem-more{display:block;margin:10px auto;padding:5px 16px;}
+#sem-view{display:none;flex:1;min-height:0;flex-direction:column;} #main.semres-mode #sem-view{display:flex;} #main.semres-mode #messages-area,#main.semres-mode #empty-state{display:none !important;} #sem-list{overflow:auto;padding:14px 18px;flex:1;min-height:0;} .sem-seg{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:.72rem;color:var(--text2);} .sem-seg button,.sem-more{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:2px 9px;color:var(--text2);font-family:inherit;font-size:.7rem;cursor:pointer;} .sem-seg button.on{background:var(--green-glow);border-color:var(--green-dim);color:var(--green);font-weight:600;} #sem-words{padding:8px 18px 10px;border-bottom:1px solid var(--border);} #sem-words .sw-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;} #sem-words .sw-lab{font-size:.7rem;color:var(--text2);} #sem-words button.ai-chip{cursor:pointer;}
+ .sem-more{display:block;margin:10px auto;padding:5px 16px;}
 .sem-item{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:8px 12px;margin:8px 0;}
 .sem-item-h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.72rem;color:var(--text3);margin-bottom:4px;}
 .sem-item-h b{color:var(--green);}
@@ -555,7 +560,14 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     </div>
     <div class="changelog-body">
       <div class="cl-version current">
-        <div class="cl-ver-label">v2.4.7 <span>recherche par le sens plus claire</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-ver-label">v2.4.8 <span>mots surlignés et bouton de recherche</span> <span class="cl-badge-current">ACTUEL</span></div>
+        <div class="cl-items">
+          <div class="cl-item">Recherche par le sens : bouton « 🔎 Mots pris en compte » (mots de la question et mots les plus présents dans les passages retenus, calcul local) ; ces mots sont surlignés dans les passages, un clic sur un mot active ou désactive son surlignage</div>
+          <div class="cl-item">Bouton rond « → » dans le champ de recherche (à côté de ✕) : lance la recherche comme la touche Entrée, par mots ou par le sens</div>
+        </div>
+      </div>
+      <div class="cl-version">
+        <div class="cl-ver-label">v2.4.7 <span>recherche par le sens plus claire</span></div>
         <div class="cl-items">
           <div class="cl-item">Mode Sens : bouton « 🔍 Rechercher par le sens » dans les options (en plus de la touche Entrée) et consigne affichée ; la section « Mots ciblés » est masquée dans ce mode</div>
           <div class="cl-item">Le bouton de suggestion de la section « Mots ciblés » devient « Suggérer des mots » (il ne lance pas de recherche) ; en revenant au mode Mots, les pastilles actives sont réappliquées à la recherche</div>
@@ -926,7 +938,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <div class="help-item"><b>Pourquoi WAAV découpe.</b> Une IA ne peut lire qu'une quantité limitée de texte à la fois (sa « fenêtre de contexte », comme la taille d'une table de travail). Si la sélection est trop longue, WAAV procède comme pour relire un livre : <b>1.</b> il découpe les messages en parties ; <b>2.</b> il fait résumer chaque partie séparément ; <b>3.</b> il rassemble ces petits résumés et les fait fusionner, par étapes s'il y en a beaucoup, jusqu'à obtenir une seule réponse. Plus la période est longue, plus le résultat final est général : pour du détail, choisissez une période plus courte.</div>
         <div class="help-item"><b>Limites de vitesse.</b> Certains services, surtout leurs offres gratuites, limitent le nombre de requêtes ou de jetons par minute. WAAV espace donc ses envois et patiente automatiquement (un compte à rebours s'affiche) : une très longue période peut prendre plusieurs minutes. En cas d'échec, les résumés déjà obtenus sont conservés : le bouton « ↻ Reprendre » continue là où ça s'est arrêté, sans tout refaire. « ⏹ Annuler » interrompt la demande. Pendant l'attente, la bulle de réponse affiche l'étape en cours, une barre de progression, le temps écoulé et une estimation du temps restant (approximative, elle s'affine au fil des étapes).</div>
         <div class="help-item"><b>Recherche par le sens (option).</b> Dans ⚙ Réglages → « Recherche par le sens », vous pouvez activer une recherche qui trouve des messages par leur <b>sens</b>, pas seulement par leurs mots : « voyage » peut trouver « on part en vacances ». Principe : un petit modèle transforme chaque groupe d'environ 5 messages en une « empreinte » numérique ; chercher revient à comparer l'empreinte de votre phrase à toutes les autres. Étapes : <b>1.</b> « Activer… » : une fenêtre indique exactement ce qui est téléchargé (le moteur transformers.js depuis cdn.jsdelivr.net et le modèle depuis huggingface.co, avec leurs tailles) ; aucun message n'est envoyé ; <b>2.</b> « Tester le modèle » : vérifie que tout fonctionne et estime la durée de l'indexation sur votre ordinateur ; <b>3.</b> « Indexer » : calcule les empreintes de l'archive (de quelques minutes à plusieurs heures, avec pause et reprise ; l'index est enregistré dans une base séparée et à refaire seulement si l'archive change). Ensuite : la zone de recherche propose « Mots | Sens » (Entrée lance la recherche par le sens, résultats classés avec un pourcentage de proximité, dans la période et les participants sélectionnés, sans IA de langage), et la Recherche ciblée peut utiliser « Sens » ou « Les deux » comme source de passages. Limites : le classement est approximatif et ne permet pas de compter (« combien de fois ? » reste le rôle des mots-clés) ; la qualité dépend du modèle ; l'indexation de très grosses archives est longue sur un ordinateur ancien.</div>
-        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Une seule sélection (2.4.6).</b> La recherche de gauche (par mots ou par le sens) définit la sélection montrée à droite : « Conversations » l'affiche (la recherche par le sens s'y affiche aussi, par passages, en ordre chronologique ou par pertinence ; les boutons − et + règlent le nombre de passages retenus), « Stats » la calcule (les silences et les réponses restent repérés dans toute la période) et « IA » la reçoit (messages trouvés avec ±2 messages de contexte pour une recherche par mots). Dans « Stats », cliquez sur le titre d'une carte pour la replier. Vous pouvez enregistrer vos cartes comme modèles (« ☆ ») ; un modèle peut contenir des {variables} dans son filtre, par exemple <code>{mot}</code> : WAAV demande leur valeur à chaque utilisation. Pour une recherche par le sens : choisissez « Sens » dans les options, tapez votre idée ou votre question dans le champ, puis Entrée ou « 🔍 Rechercher par le sens » ; les résultats s'affichent à droite.</div><div class="help-item"><b>Statistiques personnalisées (2.4.5).</b> Dans l'onglet « 📊 Stats », « Mes statistiques » permet de créer ses propres cartes sans code : choisissez une mesure (messages, mots, caractères, messages avec « ? », avec lien, avec média, débuts de discussion), un filtre facultatif (même syntaxe que la recherche : jokers, OU, -sans, « expression »), un regroupement (participant, année, mois, jour de la semaine, heure), un croisement facultatif, une valeur (nombre, % du total, moyenne par jour) et un affichage (barres, tableau, courbe). L'aperçu se met à jour pendant la saisie ; des modèles sont proposés. Chaque carte peut être modifiée, dupliquée, déplacée ou supprimée. Les cartes sont enregistrées dans ce navigateur : « Exporter » / « Importer » les sauvegarde dans un fichier. Depuis la recherche, « ➕ Aux statistiques » crée une carte à partir de la recherche en cours.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Suggérer des mots » (en mode Mots) propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis posez votre question dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
+        <div class="help-item"><b>Recherche avancée et statistiques (2.4.2).</b> La recherche par mots n'utilise plus l'IA : « Aa » respecte majuscules et accents, « Mot entier » évite les mots plus longs, <code>vac*</code> et <code>v?ndre</code> sont des jokers, <code>mot1 | mot2</code> (ou OU) cherche l'un ou l'autre, <code>-mot</code> exclut, <code>"expression exacte"</code> et <code>/regex/</code> sont acceptés. Sous la recherche, « Analyser avec l'IA » envoie à l'IA exactement les messages trouvés. L'onglet « 📊 Stats » calcule, sans IA et sans erreur d'échantillonnage : qui lance les discussions, les temps de réponse, l'activité par heure et le nombre de messages contenant une expression, par personne et par année. Une question de calcul posée à l'IA propose d'ouvrir ces statistiques.</div><div class="help-item"><b>Une seule sélection (2.4.6).</b> La recherche de gauche (par mots ou par le sens) définit la sélection montrée à droite : « Conversations » l'affiche (la recherche par le sens s'y affiche aussi, par passages, en ordre chronologique ou par pertinence ; les boutons − et + règlent le nombre de passages retenus), « Stats » la calcule (les silences et les réponses restent repérés dans toute la période) et « IA » la reçoit (messages trouvés avec ±2 messages de contexte pour une recherche par mots). Dans « Stats », cliquez sur le titre d'une carte pour la replier. Vous pouvez enregistrer vos cartes comme modèles (« ☆ ») ; un modèle peut contenir des {variables} dans son filtre, par exemple <code>{mot}</code> : WAAV demande leur valeur à chaque utilisation. Pour une recherche par le sens : choisissez « Sens » dans les options, tapez votre idée ou votre question dans le champ, puis Entrée ou « 🔍 Rechercher par le sens » ; les résultats s'affichent à droite. Le bouton rond → du champ lance aussi la recherche (comme Entrée). « 🔎 Mots pris en compte », en haut des résultats, affiche les mots surlignés dans les passages : ceux de votre question et ceux qui reviennent le plus dans les passages retenus ; cliquez un mot pour activer ou désactiver son surlignage.</div><div class="help-item"><b>Statistiques personnalisées (2.4.5).</b> Dans l'onglet « 📊 Stats », « Mes statistiques » permet de créer ses propres cartes sans code : choisissez une mesure (messages, mots, caractères, messages avec « ? », avec lien, avec média, débuts de discussion), un filtre facultatif (même syntaxe que la recherche : jokers, OU, -sans, « expression »), un regroupement (participant, année, mois, jour de la semaine, heure), un croisement facultatif, une valeur (nombre, % du total, moyenne par jour) et un affichage (barres, tableau, courbe). L'aperçu se met à jour pendant la saisie ; des modèles sont proposés. Chaque carte peut être modifiée, dupliquée, déplacée ou supprimée. Les cartes sont enregistrées dans ce navigateur : « Exporter » / « Importer » les sauvegarde dans un fichier. Depuis la recherche, « ➕ Aux statistiques » crée une carte à partir de la recherche en cours.</div><div class="help-item"><b>Options de recherche avancées et envoi à l'IA (2.4.4).</b> Le bouton à droite du champ de recherche déplie les options, sans IA : type de recherche (Mots ou Sens, si l'index existe), « Aa » (majuscules et accents), « Mot entier », l'aide de la syntaxe (jokers, OU, SAUF, « expression », /regex/) et les « mots ciblés » : ajoutez des mots, chacun affiche son nombre de messages sur la période (bordure orange au-delà de 5 % des messages) ; un clic sur un mot le met de côté ; les mots actifs s'écrivent dans la recherche (<code>mot1 | mot2</code>). « Suggérer des mots » (en mode Mots) propose des mots tirés de votre conversation (calcul local, rien n'est envoyé). Les résultats peuvent être envoyés à l'IA : « Analyser avec l'IA » sous la recherche, puis posez votre question dans l'espace IA (±2 messages de contexte en option ; s'ils sont trop nombreux, WAAV propose de garder les meilleurs ou de tout traiter par parties).</div>
         <div class="help-item"><b>Suspendre et reprendre.</b> Pour une très grosse demande, « ⏸ Suspendre » termine l'étape en cours puis s'arrête. Chaque étape terminée est enregistrée dans le navigateur au fur et à mesure : si vous éteignez l'ordinateur, fermez l'onglet ou manquez de quota, seule l'étape en cours est perdue. Au retour, une carte « Demande en pause » affiche l'avancement, avec « ↻ Reprendre » (qui ne refait pas ce qui est fait), « Exporter l'état » et « Supprimer la demande ». WAAV ne travaille que page ouverte : suspendre n'exécute rien en arrière-plan. Une seule demande en pause à la fois. « Exporter l'état » enregistre la demande (parties et résultats déjà obtenus) dans un zip, que « Importer un état » peut recharger plus tard, y compris sur un autre ordinateur.</div>
         <div class="help-item"><b>Réglages avancés.</b> « Fenêtre de contexte » : taille maximale lisible par le modèle (elle détermine la taille des parties). « Quota mensuel de référence » : simple repère pour la jauge (par exemple l'offre gratuite d'un service). « Limite de jetons par minute » et « Délai minimal entre requêtes » : pour respecter les limites du service. Ces valeurs sont des repères modifiables, à ajuster selon votre modèle.</div>
         <div class="help-item"><b>Recherche.</b> La zone de recherche se trouve maintenant sous la période et les participants. Elle continue de filtrer les messages affichés, et donc aussi ceux que l'IA reçoit.</div>
@@ -1005,7 +1017,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
         <h3>✨ Crédits</h3>
         <div class="help-item">Concept original : <span class="rr-link" onclick="startEasterEgg()" title="…">R&amp;R</span> (Régori &amp; Rabrielle)</div>
         <div class="help-item">Développement : Claude (Anthropic)</div>
-        <div class="help-item">WAAV v2.4.7 — WhatsApp Archive Viewer</div>
+        <div class="help-item">WAAV v2.4.8 — WhatsApp Archive Viewer</div>
       </div>
 
     </div>
@@ -1185,7 +1197,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <h1>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" onclick="openHelp()" style="cursor:pointer;flex-shrink:0;" title="Aide à l'utilisation"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       WAAV
-      <span class="version-badge" onclick="openChangelog()">v2.4.7</span>
+      <span class="version-badge" onclick="openChangelog()">v2.4.8</span>
       <button class="settings-btn" type="button" onclick="openSettings()" title="Réglages" aria-label="Réglages">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -1256,6 +1268,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
     <div class="search-inner">
       <svg class="search-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="text" id="search-input" placeholder="Rechercher… (Entrée ou clic ailleurs)" onkeydown="handleSearchKey(event)" oninput="updateSearchClear()" onblur="handleSearchBlur(this.value)">
+      <button id="search-go" type="button" title="Lancer la recherche (Entrée)" aria-label="Lancer la recherche" onmousedown="event.preventDefault()" onclick="searchGo()"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button>
       <button id="search-clear" type="button" title="Réinitialiser la recherche (Échap)" aria-label="Réinitialiser la recherche" onmousedown="event.preventDefault()" onclick="clearSearch()">
         <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -1359,6 +1372,7 @@ body.sidebar-hidden #sidebar{width:0;min-width:0;border-right:none;overflow:hidd
 
   <div id="sem-view">
   <div class="aiv-head"><div><div class="aiv-title">🧭 Recherche par le sens</div><div class="aiv-sub" id="sem-q"></div></div><div class="aiv-btns" id="sem-ctl"></div></div>
+  <div id="sem-words" style="display:none"></div>
   <div id="sem-list"></div>
   </div>
 
@@ -3247,6 +3261,13 @@ function clearSearch(){
 function updateSearchClear(){
   const input=document.getElementById('search-input');
   document.getElementById('search-clear').classList.toggle('show',input.value.length>0);
+  document.getElementById('search-go').classList.toggle('show',input.value.trim().length>0);
+}
+function searchGo(){
+  const i=document.getElementById('search-input'),v=i.value.trim();if(!v)return;
+  if(typeof semMode!=='undefined'&&semMode==='sem'){semSearchUI(v);return;}
+  if(v===searchQuery)return;
+  applySearch(v,true);
 }
 function handleSearchBlur(v){
   const trimmed=v.trim();
@@ -3531,7 +3552,7 @@ async function exportSQLite(){
 // Jamais concernés : base IndexedDB 'wa_archive' (versions 1.8 → 1.9.x) et clés 'waav_*' (réglages)
 // Une page ne peut voir que le stockage de SON origine : voir « Stockage lié à » dans ⚙ Réglages.
 // ═══════════════════════════════════════════════════════════
-const APP_VERSION='2.4.7';
+const APP_VERSION='2.4.8';
 // ═══════════════════════════════════════════════════════════
 // IA (v2.4.0) — optionnelle, désactivée par défaut
 // ═══════════════════════════════════════════════════════════
@@ -4473,7 +4494,8 @@ async function semSearchUI(q){
   try{
     const all=await semRank(q,500,kwBase());
     searchQuery='';_kw.owns=false;_searchStale=false;
-    searchSem={q:q,all:all,K:100,order:(searchSem&&searchSem.order)||'time',bk:kwKey(),shown:60,set:null};
+    searchSem={q:q,all:all,K:100,order:(searchSem&&searchSem.order)||'time',bk:kwKey(),shown:60,set:null,off:new Set(),showWords:!!(searchSem&&searchSem.showWords),qw:[],aw:undefined,rx:null};
+    semTermsInit(searchSem);
     computeFiltered();if(rendered)renderMessages(false);semViewSync();
   }catch(e){showToast('Recherche par le sens impossible : '+e.message);searchSumUpdate();}
   _semSearching=false;
@@ -4483,9 +4505,37 @@ function semClear(){
 }
 function semSetK(dir){
   const S=searchSem;if(!S)return;let i=SEM_KSTEPS.indexOf(S.K);if(i<0)i=2;i=Math.max(0,Math.min(SEM_KSTEPS.length-1,i+dir));
-  if(SEM_KSTEPS[i]===S.K)return;S.K=SEM_KSTEPS[i];S.set=null;S.shown=60;computeFiltered();semViewSync();
+  if(SEM_KSTEPS[i]===S.K)return;S.K=SEM_KSTEPS[i];S.set=null;S.shown=60;semTermsInit(S);computeFiltered();semViewSync();
 }
 function semSetOrder(o){if(searchSem){searchSem.order=o;semViewRender();}}
+// ── Mots pris en compte (v2.4.8) : mots de la question + mots les plus présents dans les passages retenus ──
+const SEM_STOP2=new Set('chez dans avec pour sans sous vers entre depuis cette cela celui celle ces ses leur leurs mais donc alors aussi tout tous toute toutes quand comme quoi'.split(' '));
+function semQueryWords(q){
+  const seen=new Set(),out=[];
+  for(const raw of String(q).split(/[^\p{L}\p{N}]+/u)){const n=aiNorm(raw);if(n.length<3||AI_STOP.has(n)||SEM_STOP2.has(n)||seen.has(n))continue;seen.add(n);out.push(raw.toLowerCase());}
+  return out;
+}
+function semTermsInit(S){
+  S.qw=semQueryWords(S.q);S.rx=null;const tk=S.tk=(S.tk||0)+1;
+  setTimeout(async()=>{
+    try{
+      const base=kwBase(),pos=new Map();base.forEach((m,i)=>pos.set(m._i,i));
+      const wins=[];for(const w of S.all.slice(0,S.K)){let lo=null,hi=null;for(let i=w.a;i<=w.b;i++){const p=pos.get(i);if(p!==undefined){if(lo===null)lo=p;hi=p;}}if(lo!==null)wins.push({a:lo,b:hi});}
+      await aiVocab(base);if(searchSem!==S||S.tk!==tk)return;
+      S.aw=aiAssocWords({kws:S.qw},wins,base).filter(x=>!SEM_STOP2.has(aiNorm(x[0])));S.rx=null;semViewRender();
+    }catch(e){if(searchSem===S){S.aw=[];semViewRender();}}
+  },30);
+}
+function semHlRx(S){
+  if(S.rx!==null&&S.rx!==undefined)return S.rx||null;
+  const ws=(S.qw||[]).concat((S.aw||[]).map(x=>x[0])).filter(w=>!S.off.has(aiNorm(w)));
+  if(!ws.length){S.rx=false;return null;}
+  const L='\\p{L}\\p{N}',src=ws.map(w=>Array.from(w).map(stAccChar).join('')).join('|');
+  try{S.rx=new RegExp('(?<!['+L+'])(?:'+src+')['+L+']*','giu');}catch(e){S.rx=false;}
+  return S.rx||null;
+}
+function semToggleWords(){if(searchSem){searchSem.showWords=!searchSem.showWords;semViewRender();}}
+function semWordFlip(w){const S=searchSem;if(!S)return;const n=aiNorm(w);if(S.off.has(n))S.off.delete(n);else S.off.add(n);S.rx=null;semViewRender();}
 function semMore(){if(searchSem){searchSem.shown+=60;semViewRender();}}
 function semViewSync(){
   const mn=document.getElementById('main'),on=viewMode==='conv'&&!!searchSem;
@@ -4497,9 +4547,18 @@ function semViewRender(){
   let ps=S.all.slice(0,S.K).filter(w=>{for(let i=w.a;i<=w.b;i++)if(sel.has(i))return true;return false});
   ps=S.order==='sim'?ps.slice().sort((x,y)=>y.sim-x.sim):ps.slice().sort((x,y)=>x.a-y.a);
   document.getElementById('sem-q').textContent='« '+S.q+' » — '+filteredMsgs.length.toLocaleString('fr-FR')+' messages dans '+ps.length+' passage'+(ps.length>1?'s':'')+' · proximité de sens, classement approximatif';
-  document.getElementById('sem-ctl').innerHTML='<span class="sem-seg"><button type="button" class="'+(S.order==='time'?'on':'')+'" onclick="semSetOrder(\'time\')">Chronologie</button><button type="button" class="'+(S.order==='sim'?'on':'')+'" onclick="semSetOrder(\'sim\')">Pertinence</button></span><span class="sem-seg"><button type="button" onclick="semSetK(-1)" title="Moins de passages">−</button><span>'+Math.min(S.K,S.all.length)+' passages</span><button type="button" onclick="semSetK(1)" title="Plus de passages">+</button></span>';
+  document.getElementById('sem-ctl').innerHTML='<span class="sem-seg"><button type="button" class="'+(S.order==='time'?'on':'')+'" onclick="semSetOrder(\'time\')">Chronologie</button><button type="button" class="'+(S.order==='sim'?'on':'')+'" onclick="semSetOrder(\'sim\')">Pertinence</button></span><span class="sem-seg"><button type="button" class="'+(S.showWords?'on':'')+'" onclick="semToggleWords()" title="Afficher les mots pris en compte (surlignés dans les passages)">🔎 Mots pris en compte</button></span><span class="sem-seg"><button type="button" onclick="semSetK(-1)" title="Moins de passages">−</button><span>'+Math.min(S.K,S.all.length)+' passages</span><button type="button" onclick="semSetK(1)" title="Plus de passages">+</button></span>';
   L.innerHTML='';
   const mk=(c,tx)=>{const d=document.createElement('div');d.className=c;if(tx!=null)d.textContent=tx;return d;};
+  const sw=document.getElementById('sem-words');sw.style.display=S.showWords?'block':'none';
+  if(S.showWords){
+    sw.innerHTML='';sw.appendChild(mk('kw-note','La recherche par le sens compare le sens de votre question à celui des passages : elle ne produit pas de mots-clés. Les mots ci-dessous servent au surlignage : ceux de votre question et ceux qui reviennent le plus dans les passages retenus (calcul local). Cliquez un mot pour activer ou désactiver son surlignage.'));
+    const row=(label,items,dash)=>{const r=mk('sw-row');r.appendChild(mk('sw-lab',label));if(!items.length){r.appendChild(mk('sw-lab','—'));}items.forEach(([w,c])=>{const b=document.createElement('button');b.type='button';b.className='ai-chip'+(dash?' sug':'')+(S.off.has(aiNorm(w))?' off':'');b.textContent=w+(c?' · '+c:'');b.title='Cliquer pour activer ou désactiver le surlignage';b.onclick=()=>semWordFlip(w);r.appendChild(b);});sw.appendChild(r);};
+    row('Mots de votre question :',(S.qw||[]).map(w=>[w,0]),false);
+    row('Mots les plus présents dans les passages retenus :',S.aw===undefined?[]:S.aw,true);
+    if(S.aw===undefined)sw.lastChild.lastChild.textContent='calcul en cours…';
+  }
+  const rxh=semHlRx(S);
   if(!ps.length){L.appendChild(mk('ai-note2','Aucun passage dans la période et les participants affichés.'));return;}
   ps.slice(0,S.shown).forEach(w=>{
     const m0=allMessages[w.a],d=m0.date,key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -4508,7 +4567,10 @@ function semViewRender(){
     const bt=document.createElement('button');bt.type='button';bt.textContent='Ouvrir le jour';bt.onclick=()=>{try{openDayViewer(key);}catch(x){}};
     h.append(l,bt);it.appendChild(h);
     const lines=[];for(let i=w.a;i<=w.b;i++){const m=allMessages[i];if(!m.isDup&&m.text&&!mutedSenders.has(m.sender))lines.push(m.sender+': '+m.text);}
-    it.appendChild(mk('sem-item-t',lines.join('\n')));L.appendChild(it);
+    const tx=mk('sem-item-t'),full=lines.join('\n');
+    if(rxh){let last=0;for(const m of full.matchAll(rxh)){if(!m[0])break;if(m.index>last)tx.appendChild(document.createTextNode(full.slice(last,m.index)));const mm=document.createElement('mark');mm.textContent=m[0];tx.appendChild(mm);last=m.index+m[0].length;}tx.appendChild(document.createTextNode(full.slice(last)));}
+    else tx.textContent=full;
+    it.appendChild(tx);L.appendChild(it);
   });
   if(S.shown<ps.length){const b=document.createElement('button');b.type='button';b.className='sem-more';b.textContent='Afficher plus ('+(ps.length-S.shown)+' restants)';b.onclick=semMore;L.appendChild(b);}
 }
